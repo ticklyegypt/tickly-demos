@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tickly study space demo</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Try a working study space booking page for seats and rooms, with the owner dashboard. Sample space and data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tickly study space demo">
+<meta property="og:description" content="Try a working study space booking page for seats and rooms, with the owner dashboard. Sample space and data.">
+<meta property="og:image" content="https://ticklyegypt.github.io/tickly-demos/assets/og.png">
+<meta property="og:url" content="https://ticklyegypt.github.io/tickly-demos/demo/study/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Cairo:wght@400;600;800&family=Sora:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08140f);--ink:light-dark(#0c1b2a,#e6eef6);--mute:light-dark(#566879,#9cb0c3);--court:#1f5f4a;--courtd:light-dark(#e6f2ec,#0f2a20);--line:light-dark(#dbe5df,#1d3a2e);--lime:#f2c14e;--limei:#3a2a00;--card:light-dark(#ffffff,#0d1d16);--taken:light-dark(#eef3f0,#14291f);--red:light-dark(#b4231c,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+h2{font-size:22px;font-weight:800}
+h3{font-size:17px;font-weight:600}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--court);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.club{display:flex;gap:12px;align-items:center}
+.ball{width:34px;height:34px;border-radius:50%;background:var(--lime);box-shadow:inset -5px -5px 0 rgba(0,0,0,.12);flex:none;position:relative}
+.ball:after{content:"";position:absolute;inset:6px 13px;border:2px solid rgba(26,36,0,.55);border-radius:50%}
+.club b{font-family:Archivo,sans-serif;font-size:19px}
+.club small{display:block;opacity:.8;font-size:13px}
+nav{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:4px;border-radius:999px}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#fff;color:var(--court)}
+.hero{background:var(--court);color:#fff;padding-block:8px 28px}
+.hero p{margin:10px 0 0;opacity:.85;max-width:60ch}
+.days{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;min-width:68px;min-height:56px;text-align:center}
+.days button span{display:block;font-size:13px;color:var(--mute)}
+.days button b{font-size:18px}
+.days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button.on span{color:inherit;opacity:.75}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-block:20px 48px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;gap:4px}
+.grid .h{font-size:13px;color:var(--mute);font-weight:600;text-align:center;padding:4px 0}
+.grid .t{font-size:13px;color:var(--mute);padding-top:12px;text-align:end;padding-inline-end:6px}
+.cell{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:46px;padding:4px 6px;font-size:13px;line-height:1.2;text-align:start}
+.cell.free:hover{border-color:var(--court)}
+.cell.peak{background:light-dark(#f5fbdc,#16260f)}
+.cell.taken{background:repeating-linear-gradient(135deg,var(--taken) 0 8px,transparent 8px 14px);color:var(--mute);cursor:default}
+.cell.sel{background:var(--lime);color:var(--limei);border-color:var(--lime);font-weight:600}
+.cell.bk{background:var(--courtd);border-color:transparent;cursor:pointer}
+.cell.bk.unpaid{box-shadow:inset 4px 0 0 var(--red)}
+.cell.bk.paid{box-shadow:inset 4px 0 0 #2a9d58}
+.cell.cont{border-top-left-radius:0;border-top-right-radius:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start;position:sticky;top:16px}
+@media(max-width:900px){.panel{position:static}}
+.panel p{margin:8px 0;color:var(--mute)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;padding:6px}
+.seg button.on{border-color:var(--court);background:var(--courtd);font-weight:600}
+.go{width:100%;margin-top:18px;background:var(--court);color:#fff;border:0;border-radius:12px;min-height:50px;font-weight:600}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.sec{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:8px 14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.total b{font-family:Archivo,sans-serif;font-size:26px}
+.ok{text-align:center;padding:10px 0}
+.ok .ball{margin:0 auto 12px;width:52px;height:52px}
+.ok .ball:after{inset:9px 20px}
+.code{font-family:Archivo,sans-serif;font-size:28px;letter-spacing:.04em;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}
+.kpi span{font-size:13px;opacity:.85}
+.kpi b{display:block;font-family:Archivo,sans-serif;font-size:clamp(24px,3.4vw,34px)}
+.kpi.alert b{color:var(--lime)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:8px 48px}
+@media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
+.bars div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars s{display:block;height:14px;background:var(--courtd);border-radius:8px;text-decoration:none;overflow:hidden}
+.bars s i{display:block;height:100%;background:var(--court);border-radius:8px}
+.bars .on s i{background:var(--lime)}
+.list{width:100%;border-collapse:collapse;font-size:14px}
+.list th{text-align:start;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+.list td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.tag.paid{background:light-dark(#dff3e6,#123322);color:light-dark(#17693a,#7fe0a4)}
+.tag.unpaid{background:light-dark(#fbe3e1,#3a1714);color:var(--red)}
+.tag.dep{background:light-dark(#fff3cf,#352a0c);color:light-dark(#7a5a00,#f2cf63)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts a,.acts button{flex:1 1 140px;text-align:center;text-decoration:none}
+.wa{background:#1f9d55;color:#fff;border:0;border-radius:10px;min-height:44px;padding:10px;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+.hide{display:none}
+@media(max-width:600px){.list{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.cell,.days button{transition:background .15s,border-color .15s}}
+.lng{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:600;font-family:Cairo,Inter,sans-serif}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+[lang=ar] body,[lang=ar] button,[lang=ar] input,[lang=ar] select{font-family:Cairo,Inter,system-ui,sans-serif}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .club b{font-family:Cairo,Archivo,sans-serif;line-height:1.3}
+[dir=rtl] .cell.bk.unpaid{box-shadow:inset -4px 0 0 var(--red)}
+[dir=rtl] .cell.bk.paid{box-shadow:inset -4px 0 0 #2a9d58}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.ball.desk{border-radius:10px;background:var(--lime);box-shadow:none}.ball.desk:after{inset:9px 7px auto 7px;height:4px;border:0;background:rgba(58,42,0,.6);border-radius:2px}
+.cell.low{background:light-dark(#fff6dc,#2a220c)}
+.cell.full{background:repeating-linear-gradient(135deg,var(--taken) 0 8px,transparent 8px 14px);color:var(--mute)}
+.cell.hall{cursor:pointer}
+.list tr.click{cursor:pointer}.list tr.click:hover td{background:var(--courtd)}
+.list tr.sel td{background:var(--courtd)}
+.tag.in{background:light-dark(#e1ecff,#16233d);color:light-dark(#1d4fa8,#9dbcff)}
+.step{display:flex;gap:6px;align-items:center}.step button{width:44px;flex:none}.step b{flex:1;text-align:center;font-size:18px}
+.lng{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:600;font-family:Cairo,Inter,sans-serif}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+[lang=ar] body,[lang=ar] button,[lang=ar] input,[lang=ar] select{font-family:Cairo,Inter,system-ui,sans-serif}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .club b{font-family:Cairo,Archivo,sans-serif;line-height:1.3}
+[dir=rtl] .cell.bk.unpaid{box-shadow:inset -4px 0 0 var(--red)}
+[dir=rtl] .cell.bk.paid{box-shadow:inset -4px 0 0 #2a9d58}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block}
+</style>
+<style>
+#tk-bar{position:relative;z-index:50;background:#16181d;color:#f3f1ee;font:600 14px/1.3 Inter,Cairo,system-ui,sans-serif;border-bottom:1px solid #2e3139}
+#tk-bar .in{max-width:1160px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+#tk-bar a{color:inherit;text-decoration:none}
+#tk-bar .home{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+#tk-bar .home b{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em}
+#tk-bar .pill{background:#2a2d35;color:#c6ea2c;border-radius:999px;padding:3px 10px;font-size:12px}
+#tk-bar .sp{flex:1}
+#tk-bar .cta{background:#ff5b24;color:#fff;border-radius:999px;padding:8px 16px;min-height:36px;display:inline-flex;align-items:center}
+#tk-bar .cta:hover{background:#e0461a}
+html[lang=ar] #tk-bar .en,html:not([lang=ar]) #tk-bar .ar{display:none}
+@media(max-width:480px){#tk-bar .pill{display:none}}
+</style>
+</head>
+<body>
+<script>try{if(!localStorage.getItem('studydemo_lang')){var s=localStorage.getItem('tickly_site_lang');if(s)localStorage.setItem('studydemo_lang',s)}}catch(e){}</script>
+<div id="tk-bar"><div class="in"><a class="home" href="../../"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a><span class="pill"><span class="ar">ديمو ببيانات تجريبية</span><span class="en">Demo with sample data</span></span><span class="sp"></span><a class="cta ar" href="https://wa.me/201555277994?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D9%85%D9%83%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%8A%D9%83%D9%84%D9%8A." target="_blank" rel="noopener">عايز ده لمكاني</a><a class="cta en" href="https://wa.me/201555277994?text=Hi%2C%20I%20tried%20the%20study%20space%20demo%20and%20I%27d%20like%20to%20know%20more%20about%20Tickly." target="_blank" rel="noopener">Get this for my place</a></div></div>
+<header class="band"><div class="wrap">
+  <div class="club"><div class="ball desk"></div><div><b data-i="club">The Quiet Desk</b><small data-i="clubSub">New Cairo · study hall and rooms · 9 AM to midnight</small></div></div>
+  <div class="tools">
+    <nav><a href="#book" id="tb" data-i="navBook">Book a seat</a><a href="#dashboard" id="td" data-i="navDash">Owner dashboard</a></nav>
+    <button class="lng" id="lng" type="button">عربي</button>
+  </div>
+</div></header>
+
+<section id="vBook">
+  <div class="hero band"><div class="wrap">
+    <h1 data-i="bookH">Book your seat before you leave home</h1>
+    <p data-i="bookP">Pick a day and an hour. Book a seat in the silent hall or a whole room for your group. The space sees it straight away and confirms on WhatsApp.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="days" id="daysB"></div>
+    <div class="main">
+      <div>
+        <div class="grid" id="gridB"></div>
+        <div class="legend"><span><i></i><span data-i="lgFree">Free</span></span><span><i style="background:light-dark(#fff6dc,#2a220c)"></i><span data-i="lgLow">Few seats left</span></span><span><i style="background:repeating-linear-gradient(135deg,var(--taken) 0 4px,transparent 4px 7px)"></i><span data-i="lgBooked">Booked or full</span></span><span><i style="background:var(--lime);border-color:var(--lime)"></i><span data-i="lgPick">Your pick</span></span></div>
+      </div>
+      <aside class="panel" id="panelB"></aside>
+    </div>
+  </div></div>
+</section>
+
+<section id="vDash" class="hide">
+  <div class="hero band"><div class="wrap">
+    <h1 id="dTitle">Today at the space</h1>
+    <div class="kpis" id="kpis"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="days" id="daysD"></div>
+    <div class="main">
+      <div>
+        <div class="grid" id="gridD"></div>
+        <div class="legend"><span><i style="background:var(--courtd);box-shadow:inset 3px 0 0 #2a9d58"></i><span data-i="lgPaid">Paid</span></span><span><i style="background:var(--courtd);box-shadow:inset 3px 0 0 var(--red)"></i><span data-i="lgUnpaid">Not paid yet</span></span><span data-i="lgTip">The hall column shows seats taken. Tap any hour to add a walk-in, or a row below to manage a booking.</span></div>
+      </div>
+      <aside class="panel" id="panelD"></aside>
+    </div>
+    <div class="row2">
+      <div><h2 data-i="listH">Bookings this day</h2><div style="overflow-x:auto;margin-top:10px"><table class="list stack" id="listD"></table></div></div>
+      <div><h2 data-i="weekH">How full the space was this week</h2><div class="bars" id="bars" style="margin-top:10px"></div>
+        <p class="note" data-i="weekNote">Share of seat hours and room hours booked, 9 AM to midnight.</p>
+        <button class="sec" id="reset" style="margin-top:16px" data-i="reset">Reset demo data</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap" style="padding-block:18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between">
+<span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)"><span data-i="powered">Powered by</span> <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-family:Sora,Archivo,sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.02em">tickly</b></span>
+<span class="note" data-i="footNote">Sample space, prices and bookings for this demo. Bookings you make here stay in this browser only.</span></div></footer>
+
+<script>
+{
+const H0=9,H1=24;
+const R=[{en:'Silent hall',ar:'القاعة الهادية',cap:30,price:40,seat:true},{en:'Room A · 4',ar:'غرفة A · 4',cap:4,price:160},{en:'Room B · 6',ar:'غرفة B · 6',cap:6,price:220},{en:'Meeting room · 10',ar:'قاعة اجتماعات · 10',cap:10,price:350}];
+const KEY='studydemo_v1',LKEY='studydemo_lang';
+const NAMES=['Omar Khaled','Nour Adel','Karim Samy','Mariam Fouad','Youssef Ali','Hana Tarek','Ahmed Mostafa','Salma Hassan','Ziad Wael','Laila Nabil','Mostafa Gamal','Farida Sherif'];
+const NAR={'Omar Khaled':'عمر خالد','Nour Adel':'نور عادل','Karim Samy':'كريم سامي','Mariam Fouad':'مريم فؤاد','Youssef Ali':'يوسف علي','Hana Tarek':'هنا طارق','Ahmed Mostafa':'أحمد مصطفى','Salma Hassan':'سلمى حسن','Ziad Wael':'زياد وائل','Laila Nabil':'ليلى نبيل','Mostafa Gamal':'مصطفى جمال','Farida Sherif':'فريدة شريف'};
+const L={
+en:{club:'The Quiet Desk',clubSub:'New Cairo · study hall and rooms · 9 AM to midnight',navBook:'Book a seat',navDash:'Owner dashboard',other:'عربي',otherLabel:'التحويل للعربي',
+bookH:'Book your seat before you leave home',bookP:'Pick a day and an hour. Book a seat in the silent hall or a whole room for your group. The space sees it straight away and confirms on WhatsApp.',
+lgFree:'Free',lgLow:'Few seats left',lgBooked:'Booked or full',lgPick:'Your pick',lgPaid:'Paid',lgUnpaid:'Not paid yet',lgTip:'The hall column shows seats taken. Tap any hour to add a walk-in, or a row below to manage a booking.',
+listH:'Bookings this day',weekH:'How full the space was this week',weekNote:'Share of seat hours and room hours booked, 9 AM to midnight.',reset:'Reset demo data',powered:'Powered by',
+footNote:'Sample space, prices and bookings for this demo. Bookings you make here stay in this browser only.',
+today:'Today',egp:'EGP',am:'AM',pm:'PM',to:'to',yourPick:'Your pick',booked:'Booked',full:'Full',left:n=>`${n} left`,
+doneH:"You're booked",doneP:ph=>`The space will send the confirmation to ${ph} on WhatsApp.`,again:'Book again',seeD:'See it on the owner dashboard',
+yourB:'Your booking',intro:'Tap a free hour to start. The hall is priced per person per hour; rooms are priced per room per hour.',perSeat:'per person, per hour',perRoom:'per room, per hour',from:'from',
+howLong:'How long',hrs:n=>n===1?'1 hour':`${n} hours`,seats:'Seats',people:n=>n===1?'1 person':`${n} people`,yourName:'Your name',namePh:'Name on the booking',wa:'WhatsApp number',
+howPay:"How you'll pay",payClub:'At the desk',payDep:'Pay now by InstaPay',total:'Total',depNote:'In the demo nothing is charged.',confirm:'Confirm booking',
+todayClub:'Today at the space',kBookings:'Bookings',kPeople:'People expected',kValue:'Booked value',kDue:'Still to collect',
+thTime:'Time',thPlace:'Place',thName:'Name',thAmt:'Amount',thSt:'Status',paid:'Paid',unpaid:'Not paid',inside:'Checked in',
+addH:'Add a walk-in',name:'Name',phone:'Phone',add:'Add booking',cancel:'Cancel',noNum:'No number',
+toCollect:n=>`${n} bookings to collect`,dashTip:'Tap a booking in the list to check someone in, mark it paid, cancel it or send the WhatsApp confirmation.',
+hallNow:'Hall seats taken at peak',roomsB:'Room hours booked',Online:'Online',Phone:'Walk-in',srcB:s=>`${s} booking`,isNew:'new',
+checkIn:'Check in',markPaid:'Mark paid',waConf:'WhatsApp confirmation',cxB:'Cancel booking',cxSure:'Tap again to cancel',waNote:"The WhatsApp button opens a ready message for you to send from the space's own number.",
+msg:(n,p,w,a,b,c,t,id)=>`Hi ${n}, your booking at The Quiet Desk is confirmed: ${p}, ${c}, ${w}, ${a} to ${b}. Total ${t}. Booking code ${id}. Bring your charger, the Wi-Fi is on us!`},
+ar:{club:'ذا كوايت ديسك',clubSub:'القاهرة الجديدة · قاعة مذاكرة وغرف · من 9 الصبح لحد نص الليل',navBook:'احجز مكانك',navDash:'لوحة صاحب المكان',other:'English',otherLabel:'Switch to English',
+bookH:'احجز مكانك قبل ما تنزل من البيت',bookP:'اختار اليوم والساعة. احجز كرسي في القاعة الهادية أو غرفة كاملة لمجموعتك. المكان بيشوف الحجز على طول وبيأكدلك على واتساب.',
+lgFree:'متاح',lgLow:'كراسي قليلة فاضية',lgBooked:'محجوز أو كامل',lgPick:'اختيارك',lgPaid:'مدفوع',lgUnpaid:'لسه ما اتدفعش',lgTip:'عمود القاعة بيوضّح الكراسي المحجوزة. دوس على أي ساعة عشان تضيف حجز من الكاونتر، أو على حجز في الجدول تحت عشان تديره.',
+listH:'حجوزات اليوم',weekH:'المكان كان مليان قد إيه الأسبوع ده',weekNote:'نسبة ساعات الكراسي والغرف المحجوزة، من 9 الصبح لحد نص الليل.',reset:'رجّع بيانات التجربة',powered:'مدعوم من',
+footNote:'المكان والأسعار والحجوزات هنا للتجربة بس. أي حجز تعمله بيفضل على المتصفح ده بس.',
+today:'النهارده',egp:'ج.م',am:'ص',pm:'م',to:'لحد',yourPick:'اختيارك',booked:'محجوز',full:'كامل',left:n=>`فاضي ${n}`,
+doneH:'تم الحجز',doneP:ph=>`المكان هيبعت التأكيد على واتساب لرقم ${ph}.`,again:'احجز تاني',seeD:'شوفه على لوحة صاحب المكان',
+yourB:'حجزك',intro:'دوس على أي ساعة فاضية عشان تبدأ. القاعة بالفرد في الساعة، والغرف بالغرفة كلها في الساعة.',perSeat:'للفرد في الساعة',perRoom:'للغرفة في الساعة',from:'من',
+howLong:'المدة',hrs:n=>n===1?'ساعة':n===2?'ساعتين':`${n} ساعات`,seats:'عدد الكراسي',people:n=>n===1?'فرد واحد':n===2?'فردين':`${n} أفراد`,yourName:'اسمك',namePh:'الاسم اللي على الحجز',wa:'رقم الواتساب',
+howPay:'هتدفع إزاي',payClub:'على الكاونتر',payDep:'ادفع دلوقتي على إنستاباي',total:'الإجمالي',depNote:'في التجربة مفيش أي فلوس بتتدفع.',confirm:'أكّد الحجز',
+todayClub:'النهارده في المكان',kBookings:'الحجوزات',kPeople:'الناس اللي جاية',kValue:'قيمة الحجوزات',kDue:'لسه هيتحصّل',
+thTime:'الوقت',thPlace:'المكان',thName:'الاسم',thAmt:'المبلغ',thSt:'الحالة',paid:'مدفوع',unpaid:'مش مدفوع',inside:'وصل',
+addH:'إضافة حجز من الكاونتر',name:'الاسم',phone:'التليفون',add:'أضف الحجز',cancel:'إلغاء',noNum:'من غير رقم',
+toCollect:n=>`${n} حجوزات لسه ما اتحصّلتش`,dashTip:'دوس على أي حجز في الجدول عشان تسجّل وصوله، أو تعلّمه مدفوع، أو تلغيه، أو تبعت تأكيد واتساب.',
+hallNow:'أعلى نسبة كراسي في القاعة',roomsB:'ساعات الغرف المحجوزة',Online:'أونلاين',Phone:'من الكاونتر',srcB:s=>`حجز ${s}`,isNew:'جديد',
+checkIn:'سجّل الوصول',markPaid:'علّمه مدفوع',waConf:'تأكيد واتساب',cxB:'إلغاء الحجز',cxSure:'دوس تاني للإلغاء',waNote:'زرار الواتساب بيفتح رسالة جاهزة تبعتها من رقم المكان.',
+msg:(n,p,w,a,b,c,t,id)=>`أهلاً ${n}، حجزك في ذا كوايت ديسك اتأكد: ${p}، ${c}، ${w}، من ${a} لحد ${b}. الإجمالي ${t}. كود الحجز ${id}. هات الشاحن، والواي فاي علينا!`}
+};
+let lang;try{lang=localStorage.getItem(LKEY)}catch(e){}
+if(lang!=='ar'&&lang!=='en')lang=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
+const t=k=>L[lang][k];
+const loc=()=>lang==='ar'?'ar-EG-u-nu-latn':'en-US';
+const sep=()=>lang==='ar'?'، ':', ';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();today.setHours(0,0,0,0);
+const days=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const hours=[...Array(H1-H0)].map((_,i)=>H0+i);
+const fmtH=h=>{const x=h%24;return (x%12||12)+' '+(x<12?t('am'):t('pm'))};
+const rn=r=>R[r][lang];
+const egp=n=>n.toLocaleString('en-US')+' '+t('egp');
+const nmx=n=>lang==='ar'&&NAR[n]||n;
+const phx=p=>p==='No number'?t('noNum'):p;
+const dlong=k=>new Date(k+'T00:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+const dshort=d=>d.toLocaleDateString(loc(),{weekday:'short'});
+const cost=(r,len,n)=>R[r].seat?R[r].price*len*n:R[r].price*len;
+const who=b=>R[b.r].seat?t('people')(b.n):rn(b.r);
+
+function seed(){
+  let s=11;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  const out=[];let k=1;
+  const mk=(d,r,h,len,n)=>{const st=rnd()<0.55?'paid':'unpaid';out.push({id:'QD-'+(1000+k++),day:key(d),r,h,len,n,name:NAMES[Math.floor(rnd()*NAMES.length)],phone:'0111 444 '+pad(Math.floor(rnd()*90)+10)+pad(Math.floor(rnd()*90)+10),amt:cost(r,len,n),st,src:rnd()<0.65?'Online':'Phone',inside:false})};
+  days.forEach((d,di)=>{
+    hours.forEach(h=>{
+      const busy=(h>=13&&h<=21?0.9:0.45)-di*0.06;
+      const groups=Math.floor(rnd()*7*busy)+(busy>0.6?2:0);
+      for(let g=0;g<groups;g++){const n=rnd()<0.6?1:rnd()<0.6?2:3;const len=rnd()<0.5?3:rnd()<0.5?2:4;if(h+len<=H1&&seatsUsed(out,key(d),h,len)+n<=R[0].cap)mk(d,0,h,len,n)}
+      for(let r=1;r<R.length;r++){
+        if(out.some(b=>b.day===key(d)&&b.r===r&&h>=b.h&&h<b.h+b.len))continue;
+        if(rnd()<busy*(r===3?0.25:0.45)){const len=rnd()<0.5?2:3;if(h+len<=H1&&roomFree(out,key(d),r,h,len))mk(d,r,h,len,R[r].cap)}
+      }
+    });
+  });
+  return out;
+}
+function seatsAt(list,day,h){return list.filter(b=>b.day===day&&b.r===0&&h>=b.h&&h<b.h+b.len).reduce((a,b)=>a+b.n,0)}
+function seatsUsed(list,day,h,len){let m=0;for(let i=0;i<len;i++)m=Math.max(m,seatsAt(list,day,h+i));return m}
+function roomFree(list,day,r,h,len){for(let i=0;i<len;i++){if(h+i>=H1||list.some(b=>b.day===day&&b.r===r&&h+i>=b.h&&h+i<b.h+b.len))return false}return true}
+
+let store;
+try{store=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=null}
+if(!store||store.base!==key(today))store={base:key(today),bk:seed()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+save();
+
+const roomAt=(day,r,h)=>store.bk.find(b=>b.day===day&&b.r===r&&h>=b.h&&h<b.h+b.len);
+const maxLen=(day,r,h,n)=>{let l=0;while(l<6&&h+l<H1){if(r===0?seatsAt(store.bk,day,h+l)+n>R[0].cap:roomAt(day,r,h+l))break;l++}return l};
+let dayB=key(today),dayD=key(today),pick=null,len=2,seatsN=1,pay='club',done=null,selD=null,walk=null;
+
+function applyLang(){
+  const r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});
+  const b=document.getElementById('lng');b.textContent=t('other');b.setAttribute('aria-label',t('otherLabel'));
+  document.title=lang==='ar'?'تجربة حجز مكان المذاكرة من تيكلي':'Tickly study space demo';
+}
+document.getElementById('lng').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem(LKEY,lang)}catch(e){}applyLang();route()};
+
+function dayStrip(el,cur,fn){
+  el.innerHTML=days.map(d=>{const k=key(d);return `<button data-k="${k}" class="${k===cur?'on':''}"><span>${k===key(today)?t('today'):dshort(d)}</span><b>${d.getDate()}</b></button>`}).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)};
+}
+function gridHead(){return `<div></div>`+R.map((_,r)=>`<div class="h">${rn(r)}</div>`).join('')}
+function setCols(g){g.style.gridTemplateColumns=`52px repeat(${R.length},minmax(0,1fr))`}
+
+/* Visitor side */
+function renderB(){
+  dayStrip(document.getElementById('daysB'),dayB,k=>{dayB=k;pick=null;done=null;renderB()});
+  const g=document.getElementById('gridB');setCols(g);
+  const nowH=new Date().getHours();
+  g.innerHTML=gridHead()+hours.map(h=>`<div class="t">${fmtH(h)}</div>`+R.map((x,r)=>{
+    const past=dayB===key(today)&&h<=nowH;
+    const sel=pick&&pick.r===r&&h>=pick.h&&h<pick.h+len;
+    if(sel)return `<button class="cell sel" data-r="${r}" data-h="${h}">${t('yourPick')}</button>`;
+    if(past)return `<div class="cell taken"></div>`;
+    if(x.seat){const left=x.cap-seatsAt(store.bk,dayB,h);if(left<=0)return `<div class="cell full">${t('full')}</div>`;return `<button class="cell free${left<=6?' low':''}" data-r="${r}" data-h="${h}" aria-label="${rn(r)}, ${fmtH(h)}, ${t('left')(left)}">${t('left')(left)}</button>`}
+    if(roomAt(dayB,r,h))return `<div class="cell taken">${t('booked')}</div>`;
+    return `<button class="cell free" data-r="${r}" data-h="${h}" aria-label="${rn(r)}, ${fmtH(h)}, ${egp(x.price)}">${egp(x.price)}</button>`;
+  }).join('')).join('');
+  g.onclick=e=>{const b=e.target.closest('button.cell');if(!b)return;const r=+b.dataset.r,h=+b.dataset.h;pick={r,h};done=null;if(r!==0)seatsN=1;fix();renderB()};
+  panelB();
+}
+function fix(){const m=maxLen(dayB,pick.r,pick.h,pick.r===0?seatsN:1);if(len>m)len=Math.max(1,m);if(pick.r===0){while(seatsN>1&&maxLen(dayB,0,pick.h,seatsN)<1)seatsN--}}
+function panelB(){
+  const p=document.getElementById('panelB');
+  if(done){
+    p.innerHTML=`<div class="ok"><div class="ball desk" style="margin:0 auto 12px;width:52px;height:52px"></div><h2>${t('doneH')}</h2><div class="code">${esc(done.id)}</div><p>${esc(rn(done.r))}${sep()}${esc(who(done))}${sep()}${esc(dlong(done.day))}${sep()}${fmtH(done.h)} ${t('to')} ${fmtH(done.h+done.len)}</p><p>${t('doneP')('<span class="num">'+esc(done.phone)+'</span>')}</p><button class="sec" id="again" style="width:100%;margin-top:10px">${t('again')}</button><button class="sec" id="seeD" style="width:100%;margin-top:8px">${t('seeD')}</button></div>`;
+    document.getElementById('again').onclick=()=>{done=null;pick=null;renderB()};
+    document.getElementById('seeD').onclick=()=>{dayD=done.day;selD=done.id;location.hash='dashboard'};
+    return;
+  }
+  if(!pick){p.innerHTML=`<h2>${t('yourB')}</h2><p>${t('intro')}</p>`+R.map((x,r)=>`<div class="total"${r?' style="border:0;margin:0;padding-top:4px"':''}><span>${rn(r)}<br><small class="note">${x.seat?t('perSeat'):t('perRoom')}</small></span><b>${egp(x.price)}</b></div>`).join('');return}
+  const r=pick.r,mx=maxLen(dayB,r,pick.h,r===0?seatsN:1);
+  const amt=cost(r,len,r===0?seatsN:R[r].cap);
+  const leftNow=R[0].cap-seatsUsed(store.bk,dayB,pick.h,len);
+  p.innerHTML=`<h2>${t('yourB')}</h2><p>${rn(r)}${sep()}${new Date(dayB+'T00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})}${sep()}${t('from')} ${fmtH(pick.h)}</p>
+  <label>${t('howLong')}</label><div class="step"><button class="sec" id="lm" ${len<=1?'disabled':''} aria-label="-">−</button><b>${t('hrs')(len)}</b><button class="sec" id="lp" ${len>=mx?'disabled':''} aria-label="+">+</button></div>
+  ${r===0?`<label>${t('seats')}</label><div class="step"><button class="sec" id="sm" ${seatsN<=1?'disabled':''} aria-label="-">−</button><b>${t('people')(seatsN)}</b><button class="sec" id="sp" ${seatsN>=Math.min(6,leftNow)?'disabled':''} aria-label="+">+</button></div>`:''}
+  <label for="nm">${t('yourName')}</label><input id="nm" autocomplete="name" placeholder="${t('namePh')}">
+  <label for="ph">${t('wa')}</label><input id="ph" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01x xxxx xxxx">
+  <label>${t('howPay')}</label><div class="seg" id="payS"><button data-p="club" class="${pay==='club'?'on':''}">${t('payClub')}</button><button data-p="now" class="${pay==='now'?'on':''}">${t('payDep')}</button></div>
+  <div class="total"><span>${t('total')}</span><b>${egp(amt)}</b></div>
+  ${pay==='now'?`<p class="note">${t('depNote')}</p>`:''}
+  <button class="go" id="bookB" disabled>${t('confirm')}</button>`;
+  const nm=document.getElementById('nm'),ph=document.getElementById('ph'),go=document.getElementById('bookB');
+  const chk=()=>{go.disabled=!(nm.value.trim().length>1&&ph.value.replace(/\D/g,'').length>=10)};
+  nm.oninput=ph.oninput=chk;
+  const keep=fn=>()=>{const a=nm.value,c=ph.value;fn();renderB();document.getElementById('nm').value=a;document.getElementById('ph').value=c;document.getElementById('nm').dispatchEvent(new Event('input'))};
+  document.getElementById('lm').onclick=keep(()=>{len--});
+  document.getElementById('lp').onclick=keep(()=>{len++});
+  if(r===0){document.getElementById('sm').onclick=keep(()=>{seatsN--});document.getElementById('sp').onclick=keep(()=>{seatsN++;fix()})}
+  document.getElementById('payS').onclick=e=>{const b=e.target.closest('button');if(b)keep(()=>{pay=b.dataset.p})()};
+  go.onclick=()=>{
+    if(maxLen(dayB,r,pick.h,r===0?seatsN:1)<len)return;
+    const b={id:'QD-'+(3000+Math.floor(Math.random()*6999)),day:dayB,r,h:pick.h,len,n:r===0?seatsN:R[r].cap,name:nm.value.trim().slice(0,40),phone:ph.value.trim().slice(0,20),amt,st:pay==='now'?'paid':'unpaid',src:'Online',isNew:true,inside:false};
+    store.bk.push(b);save();done=b;pick=null;len=2;seatsN=1;renderB();
+  };
+}
+
+/* Owner side */
+function dayStats(day){
+  const list=store.bk.filter(b=>b.day===day);
+  const seatH=list.filter(b=>b.r===0).reduce((a,b)=>a+b.len*b.n,0);
+  const roomH=list.filter(b=>b.r>0).reduce((a,b)=>a+b.len,0);
+  const capH=hours.length*(R[0].cap+R.length-1);
+  return {list,people:list.reduce((a,b)=>a+b.n,0),pct:Math.round((seatH+roomH)/capH*100),peak:Math.max(...hours.map(h=>seatsAt(store.bk,day,h))),roomPct:Math.round(roomH/(hours.length*(R.length-1))*100),rev:list.reduce((a,b)=>a+b.amt,0),due:list.filter(b=>b.st!=='paid').reduce((a,b)=>a+b.amt,0)};
+}
+const stTag=b=>(b.st==='paid'?`<span class="tag paid">${t('paid')}</span>`:`<span class="tag unpaid">${t('unpaid')}</span>`)+(b.inside?` <span class="tag in">${t('inside')}</span>`:'');
+function renderD(){
+  dayStrip(document.getElementById('daysD'),dayD,k=>{dayD=k;selD=null;walk=null;renderD()});
+  document.getElementById('dTitle').textContent=dayD===key(today)?t('todayClub'):dlong(dayD);
+  const s=dayStats(dayD);
+  document.getElementById('kpis').innerHTML=[[t('kBookings'),s.list.length],[t('kPeople'),s.people],[t('kValue'),egp(s.rev)],[t('kDue'),egp(s.due)]].map((k,i)=>`<div class="kpi${i===3&&s.due?' alert':''}"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const g=document.getElementById('gridD');setCols(g);
+  g.innerHTML=gridHead()+hours.map(h=>`<div class="t">${fmtH(h)}</div>`+R.map((x,r)=>{
+    if(x.seat){const u=seatsAt(store.bk,dayD,h);return `<button class="cell hall${u>=x.cap?' full':u>=x.cap-6?' low':''}" data-r="0" data-h="${h}" aria-label="${rn(0)}, ${fmtH(h)}"><span class="num">${u}/${x.cap}</span></button>`}
+    const b=roomAt(dayD,r,h);
+    if(!b)return `<button class="cell free" data-r="${r}" data-h="${h}" aria-label="${rn(r)}, ${fmtH(h)}"></button>`;
+    const first=b.h===h;
+    return `<button class="cell bk ${b.st==='paid'?'paid':'unpaid'}${first?'':' cont'}" data-id="${esc(b.id)}">${first?esc(nmx(b.name).split(' ')[0])+(b.isNew?' · '+t('isNew'):''):''}</button>`;
+  }).join('')).join('');
+  g.onclick=e=>{const b=e.target.closest('button.cell');if(!b)return;if(b.dataset.id){selD=b.dataset.id;walk=null}else{walk={r:+b.dataset.r,h:+b.dataset.h};selD=null}renderList();panelD()};
+  renderList();
+  document.getElementById('bars').innerHTML=days.map(x=>{const k=key(x),p=dayStats(k).pct;return `<div class="${k===dayD?'on':''}"><span>${k===key(today)?t('today'):dshort(x)}</span><s><i style="width:${Math.min(100,p)}%"></i></s><span>${p}%</span></div>`}).join('');
+  panelD();
+}
+function renderList(){
+  const s=dayStats(dayD);
+  const el=document.getElementById('listD');
+  el.innerHTML=`<thead><tr><th>${t('thTime')}</th><th>${t('thPlace')}</th><th>${t('thName')}</th><th>${t('thAmt')}</th><th>${t('thSt')}</th></tr></thead><tbody>`+s.list.sort((a,b)=>a.h-b.h||a.r-b.r).map(b=>`<tr class="click${b.id===selD?' sel':''}" data-id="${esc(b.id)}" tabindex="0"><td data-l="${t('thTime')}">${fmtH(b.h)} ${t('to')} ${fmtH(b.h+b.len)}</td><td data-l="${t('thPlace')}">${b.r===0?rn(0)+' · '+b.n:rn(b.r)}</td><td data-l="${t('thName')}">${esc(nmx(b.name))}</td><td data-l="${t('thAmt')}">${egp(b.amt)}</td><td data-l="${t('thSt')}">${stTag(b)}</td></tr>`).join('')+`</tbody>`;
+  const pickRow=tr=>{if(!tr)return;selD=tr.dataset.id;walk=null;renderList();panelD();document.getElementById('panelD').scrollIntoView({block:'nearest',behavior:'smooth'})};
+  el.onclick=e=>pickRow(e.target.closest('tr.click'));
+  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickRow(e.target.closest('tr.click'))}};
+}
+function panelD(){
+  const p=document.getElementById('panelD');
+  if(walk){
+    const r=walk.r,mx=maxLen(dayD,r,walk.h,1);
+    if(mx<1){walk=null;return panelD()}
+    p.innerHTML=`<h2>${t('addH')}</h2><p>${rn(r)}${sep()}${fmtH(walk.h)}</p><label for="wn">${t('name')}</label><input id="wn"><label for="wp">${t('phone')}</label><input id="wp" inputmode="tel" dir="ltr"><label for="wl">${t('howLong')}</label><select id="wl">${[...Array(mx)].map((_,i)=>`<option value="${i+1}"${i===Math.min(1,mx-1)?' selected':''}>${t('hrs')(i+1)}</option>`).join('')}</select>${r===0?`<label for="ws">${t('seats')}</label><select id="ws">${[1,2,3,4].filter(n=>maxLen(dayD,0,walk.h,n)>=1).map(n=>`<option value="${n}">${t('people')(n)}</option>`).join('')}</select>`:''}<button class="go" id="wadd">${t('add')}</button><button class="sec" id="wx" style="width:100%;margin-top:8px">${t('cancel')}</button>`;
+    document.getElementById('wx').onclick=()=>{walk=null;panelD()};
+    document.getElementById('wadd').onclick=()=>{
+      const n=document.getElementById('wn').value.trim();if(n.length<2){document.getElementById('wn').focus();return}
+      const l=+document.getElementById('wl').value,ns=r===0?+document.getElementById('ws').value:R[r].cap;
+      if(maxLen(dayD,r,walk.h,r===0?ns:1)<l)return;
+      const b={id:'QD-'+(2000+Math.floor(Math.random()*7999)),day:dayD,r,h:walk.h,len:l,n:ns,name:n.slice(0,40),phone:document.getElementById('wp').value.trim().slice(0,20)||'No number',amt:cost(r,l,ns),st:'unpaid',src:'Phone',inside:true};
+      store.bk.push(b);save();selD=b.id;walk=null;renderD();
+    };
+    return;
+  }
+  const b=store.bk.find(x=>x.id===selD);
+  if(!b){const s=dayStats(dayD);p.innerHTML=`<h2>${t('toCollect')(s.list.filter(x=>x.st!=='paid').length)}</h2><p>${t('dashTip')}</p><div class="total"><span>${t('hallNow')}</span><b><span class="num">${s.peak}/${R[0].cap}</span></b></div><div class="total" style="border:0;margin:0;padding-top:4px"><span>${t('roomsB')}</span><b>${s.roomPct}%</b></div>`;return}
+  const when=dlong(b.day);
+  const msg=t('msg')(nmx(b.name).split(' ')[0],rn(b.r),when,fmtH(b.h),fmtH(b.h+b.len),who(b),egp(b.amt),b.id);
+  p.innerHTML=`<h2>${esc(nmx(b.name))}</h2><p>${esc(b.id)} · ${t('srcB')(t(b.src)||b.src)}</p>
+  <div class="total"><span>${rn(b.r)}${sep()}${fmtH(b.h)} ${t('to')} ${fmtH(b.h+b.len)}</span></div>
+  <p><span class="num">${esc(phx(b.phone))}</span> · ${esc(t('people')(b.n))}</p>
+  <div class="total"><span>${stTag(b)}</span><b>${egp(b.amt)}</b></div>
+  <div class="acts">${b.inside?'':`<button class="go" id="ci" style="margin:0">${t('checkIn')}</button>`}${b.st!=='paid'?`<button class="go" id="mp" style="margin:0">${t('markPaid')}</button>`:''}<a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t('waConf')}</a><button class="sec" id="cx">${t('cxB')}</button></div>
+  <p class="note">${t('waNote')}</p>`;
+  const ci=document.getElementById('ci');if(ci)ci.onclick=()=>{b.inside=true;save();renderD()};
+  const mp=document.getElementById('mp');if(mp)mp.onclick=()=>{b.st='paid';save();renderD()};
+  document.getElementById('cx').onclick=e=>{if(e.target.dataset.sure){store.bk=store.bk.filter(x=>x!==b);selD=null;save();renderD()}else{e.target.dataset.sure=1;e.target.textContent=t('cxSure');e.target.style.color='var(--red)'}};
+}
+document.getElementById('reset').onclick=()=>{store={base:key(today),bk:seed()};save();selD=null;walk=null;renderD()};
+
+function route(){
+  const d=location.hash==='#dashboard';
+  document.getElementById('vBook').classList.toggle('hide',d);
+  document.getElementById('vDash').classList.toggle('hide',!d);
+  document.getElementById('tb').classList.toggle('on',!d);
+  document.getElementById('td').classList.toggle('on',d);
+  d?renderD():renderB();
+}
+window.addEventListener('hashchange',route);
+applyLang();
+route();
+}
+</script>
+</body>
+</html>

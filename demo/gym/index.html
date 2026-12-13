@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tickly gym demo</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Try a working gym booking page for classes and personal training, with the owner dashboard. Sample gym and data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tickly gym demo">
+<meta property="og:description" content="Try a working gym booking page for classes and personal training, with the owner dashboard. Sample gym and data.">
+<meta property="og:image" content="https://ticklyegypt.github.io/tickly-demos/assets/og.png">
+<meta property="og:url" content="https://ticklyegypt.github.io/tickly-demos/demo/gym/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Cairo:wght@400;600;800&family=Sora:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a10);--ink:light-dark(#1d1218,#f3e9ee);--mute:light-dark(#6b5a63,#b9a5b0);--court:#5b1a35;--courtd:light-dark(#f6e8ee,#2c1320);--line:light-dark(#eadce3,#3a1f2d);--lime:#ffb48c;--limei:#3d1400;--card:light-dark(#ffffff,#1c0f16);--taken:light-dark(#f2ecef,#24141c);--red:light-dark(#b4231c,#ff7a70);--green:light-dark(#17693a,#7fe0a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+h2{font-size:22px;font-weight:800}
+h3{font-size:17px;font-weight:600}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--court);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.club{display:flex;gap:12px;align-items:center}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;flex:none}
+.club b{font-family:Archivo,sans-serif;font-size:19px}
+.club small{display:block;opacity:.8;font-size:13px}
+nav{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:4px;border-radius:999px}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#fff;color:var(--court)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lng{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:600;font-family:Cairo,Inter,sans-serif}
+.hero{background:var(--court);color:#fff;padding-block:8px 28px}
+.hero p{margin:10px 0 0;opacity:.85;max-width:62ch}
+.tabs{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.tabs button{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:600}
+.tabs button.on{background:var(--lime);color:var(--limei);border-color:var(--lime)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;min-width:68px;min-height:56px;text-align:center}
+.days button span{display:block;font-size:13px;color:var(--mute)}
+.days button b{font-size:18px}
+.days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button.on span{color:inherit;opacity:.75}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-block:20px 48px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.cls{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:6px 16px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.cls.mine{border-color:var(--court);box-shadow:inset 0 0 0 1px var(--court)}
+.cls.past{opacity:.55}
+.cls .tm b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.cls .tm span{font-size:13px;color:var(--mute)}
+.cls h3{margin-bottom:2px}
+.cls .sub{font-size:14px;color:var(--mute)}
+.meter{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mute)}
+.meter s{flex:1;max-width:220px;height:8px;background:var(--courtd);border-radius:8px;overflow:hidden;text-decoration:none}
+.meter s i{display:block;height:100%;background:var(--court);border-radius:8px}
+.meter.low s i{background:#d9822b}.meter.full s i{background:var(--red)}
+@media(max-width:560px){.cls{grid-template-columns:minmax(0,1fr) auto}.cls .tm{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}.cls .tm b{display:inline}}
+.btn{background:var(--court);color:#fff;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:600}
+.btn.alt{background:var(--lime);color:var(--limei)}
+.sec{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:8px 14px}
+.go{width:100%;margin-top:18px;background:var(--court);color:#fff;border:0;border-radius:12px;min-height:50px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start;position:sticky;top:16px}
+@media(max-width:900px){.panel{position:static}}
+.panel p{margin:8px 0;color:var(--mute)}
+.mcard{background:var(--court);color:#fff;border-radius:16px;padding:18px;margin:-4px -4px 16px}
+.mcard small{opacity:.8;font-size:13px}
+.mcard b.big{display:block;font-family:Archivo,sans-serif;font-size:22px;margin:2px 0 10px}
+.mcard .bar{height:8px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden;margin:8px 0}
+.mcard .bar i{display:block;height:100%;background:var(--lime)}
+.mcard .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:6px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lime)}.dots i.f{background:var(--lime)}
+.myb{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.myb small{display:block;color:var(--mute);font-size:13px}
+.flash{background:var(--courtd);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.flash b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;padding:8px 10px;text-align:start}
+.seg button small{display:block;color:var(--mute);font-size:13px}
+.seg button.on{border-color:var(--court);background:var(--courtd);font-weight:600}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:14px}
+.hrs button,.hrs div{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:48px;padding:6px;font-size:14px;text-align:center}
+.hrs div{background:repeating-linear-gradient(135deg,var(--taken) 0 8px,transparent 8px 14px);color:var(--mute)}
+.hrs button.sel{background:var(--lime);color:var(--limei);border-color:var(--lime);font-weight:600}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;background:var(--card)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.total b{font-family:Archivo,sans-serif;font-size:24px}
+.note{font-size:13px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}
+.kpi span{font-size:13px;opacity:.85}
+.kpi b{display:block;font-family:Archivo,sans-serif;font-size:clamp(24px,3.4vw,34px)}
+.kpi.alert b{color:var(--lime)}
+.list{width:100%;border-collapse:collapse;font-size:14px}
+.list th{text-align:start;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+.list td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.list tr.click{cursor:pointer}.list tr.click:hover td,.list tr.sel td{background:var(--courtd)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:light-dark(#dff3e6,#123322);color:var(--green)}
+.tag.bad{background:light-dark(#fbe3e1,#3a1714);color:var(--red)}
+.tag.warn{background:light-dark(#fff1dc,#35240c);color:light-dark(#8a4b00,#f2c06a)}
+.tag.in{background:light-dark(#e1ecff,#16233d);color:light-dark(#1d4fa8,#9dbcff)}
+.tag.mem{background:var(--courtd);color:var(--ink)}
+.ppl{list-style:none;margin:10px 0 0;padding:0}
+.ppl li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.ppl li .sm{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ppl li button{min-height:36px;padding:4px 10px;font-size:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding-block:8px 48px}
+@media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
+.sched{margin-top:12px}
+.sched .ax{display:grid;grid-template-columns:110px minmax(0,1fr);font-size:12px;color:var(--mute)}
+.sched .ax div{position:relative;height:18px}
+.sched .ax span{position:absolute;transform:translateX(-50%)}
+[dir=rtl] .sched .ax span{transform:translateX(50%)}
+.lane{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:0;border-top:1px solid var(--line);min-height:58px}
+.lane b{font-size:14px}.lane small{display:block;color:var(--mute);font-size:12px}
+.track{position:relative;height:42px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/9 - 1px),var(--line) calc(100%/9 - 1px) calc(100%/9))}
+.blk{position:absolute;top:4px;bottom:4px;border:0;border-radius:8px;font-size:12px;line-height:1.15;padding:3px 5px;overflow:hidden;text-align:start;color:#fff;background:var(--court);white-space:nowrap}
+.blk.pt{background:var(--lime);color:var(--limei)}
+.blk.on{outline:3px solid var(--ink);outline-offset:1px}
+.bars div{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars s{display:block;height:14px;background:var(--courtd);border-radius:8px;text-decoration:none;overflow:hidden}
+.bars s i{display:block;height:100%;background:var(--court);border-radius:8px}
+.bars .on s i{background:var(--lime)}
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 14px;font-size:14px}
+.fil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts a,.acts button{min-height:36px;padding:6px 10px;font-size:13px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center}
+.wa{background:#1f9d55;color:#fff;border:0;font-weight:600}
+.warnbox{background:light-dark(#fbe3e1,#3a1714);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.okbox{background:light-dark(#dff3e6,#123322);color:var(--green);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.hide{display:none}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block}
+[lang=ar] body,[lang=ar] button,[lang=ar] input,[lang=ar] select{font-family:Cairo,Inter,system-ui,sans-serif}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .club b,[lang=ar] .kpi b,[lang=ar] .cls .tm b,[lang=ar] .mcard b.big,[lang=ar] .total b{font-family:Cairo,Archivo,sans-serif;line-height:1.3}
+@media(max-width:600px){.list{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.lane,.sched .ax{grid-template-columns:76px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.days button,.cls,.seg button{transition:background .15s,border-color .15s}}
+</style>
+<style>
+#tk-bar{position:relative;z-index:50;background:#16181d;color:#f3f1ee;font:600 14px/1.3 Inter,Cairo,system-ui,sans-serif;border-bottom:1px solid #2e3139}
+#tk-bar .in{max-width:1160px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+#tk-bar a{color:inherit;text-decoration:none}
+#tk-bar .home{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+#tk-bar .home b{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em}
+#tk-bar .pill{background:#2a2d35;color:#c6ea2c;border-radius:999px;padding:3px 10px;font-size:12px}
+#tk-bar .sp{flex:1}
+#tk-bar .cta{background:#ff5b24;color:#fff;border-radius:999px;padding:8px 16px;min-height:36px;display:inline-flex;align-items:center}
+#tk-bar .cta:hover{background:#e0461a}
+html[lang=ar] #tk-bar .en,html:not([lang=ar]) #tk-bar .ar{display:none}
+@media(max-width:480px){#tk-bar .pill{display:none}}
+</style>
+</head>
+<body>
+<script>try{if(!localStorage.getItem('gymdemo_lang')){var s=localStorage.getItem('tickly_site_lang');if(s)localStorage.setItem('gymdemo_lang',s)}}catch(e){}</script>
+<div id="tk-bar"><div class="in"><a class="home" href="../../"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a><span class="pill"><span class="ar">ديمو ببيانات تجريبية</span><span class="en">Demo with sample data</span></span><span class="sp"></span><a class="cta ar" href="https://wa.me/201555277994?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%8A%D9%83%D9%84%D9%8A." target="_blank" rel="noopener">عايز ده لمكاني</a><a class="cta en" href="https://wa.me/201555277994?text=Hi%2C%20I%20tried%20the%20gym%20demo%20and%20I%27d%20like%20to%20know%20more%20about%20Tickly." target="_blank" rel="noopener">Get this for my place</a></div></div>
+<header class="band"><div class="wrap">
+  <div class="club"><div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g fill="#3d1400"><rect x="3" y="10" width="5" height="12" rx="1.5"/><rect x="24" y="10" width="5" height="12" rx="1.5"/><rect x="8" y="7" width="4" height="18" rx="1.5"/><rect x="20" y="7" width="4" height="18" rx="1.5"/><rect x="12" y="14.5" width="8" height="3" rx="1"/></g></svg></div><div><b data-i="club">Basalt Gym</b><small data-i="clubSub">Sherouk City · classes, weights and personal training · 6 AM to midnight</small></div></div>
+  <div class="tools">
+    <nav><a href="#book" id="tb" data-i="navBook">Book a class</a><a href="#dashboard" id="td" data-i="navDash">Owner dashboard</a></nav>
+    <button class="lng" id="lng" type="button">عربي</button>
+  </div>
+</div></header>
+
+<section id="vBook">
+  <div class="hero band"><div class="wrap">
+    <h1 data-i="bookH">Save your spot before you leave home</h1>
+    <p data-i="bookP">Book a class or a personal training session in seconds. Every class has a limited number of spots and closes by itself once it's full.</p>
+    <div class="tabs" id="tabsB"><button data-t="cls" data-i="tabCls">Classes</button><button data-t="pt" data-i="tabPt">Personal training</button></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="days" id="daysB"></div>
+    <div class="main">
+      <div id="leftB"></div>
+      <aside class="panel" id="panelB"></aside>
+    </div>
+  </div></div>
+</section>
+
+<section id="vDash" class="hide">
+  <div class="hero band"><div class="wrap">
+    <h1 id="dTitle">Today at the gym</h1>
+    <div class="kpis" id="kpis"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="days" id="daysD"></div>
+    <div class="main">
+      <div>
+        <h2 data-i="clsH">Classes this day</h2>
+        <div style="overflow-x:auto;margin-top:10px"><table class="list stack" id="clsD"></table></div>
+        <h2 style="margin-top:32px" data-i="coachH">Coach schedule</h2>
+        <p class="note" data-i="coachNote">Classes in dark, personal training in peach. Tap a block to open it.</p>
+        <div class="sched" id="sched"></div>
+      </div>
+      <aside class="panel" id="panelD"></aside>
+    </div>
+    <div class="row2">
+      <div>
+        <h2 data-i="memH">Memberships</h2>
+        <div class="fil" id="fil"></div>
+        <div style="overflow-x:auto;margin-top:10px"><table class="list stack" id="memD"></table></div>
+      </div>
+      <div>
+        <h2 data-i="weekH">Check-ins over the last 7 days</h2>
+        <div class="bars" id="bars" style="margin-top:10px"></div>
+        <p class="note" data-i="weekNote">Members who came through the front desk each day.</p>
+        <button class="sec" id="reset" style="margin-top:16px" data-i="reset">Reset demo data</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap" style="padding-block:18px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between">
+<span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)"><span data-i="powered">Powered by</span> <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-family:Sora,Archivo,sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.02em">tickly</b></span>
+<span class="note" data-i="footNote">Sample gym, members, prices and bookings for this demo. Anything you change here stays in this browser only.</span></div></footer>
+
+<script>
+{
+const OPEN=6,CLOSE=24,KEY='gymdemo_v1',LKEY='gymdemo_lang';
+const DROPIN=150,PTPRICE=500,DEPOSIT=150;
+const ROOMS=[{en:'Studio 1',ar:'ستوديو 1'},{en:'Studio 2',ar:'ستوديو 2'},{en:'Cycle room',ar:'غرفة العجل'},{en:'Fight zone',ar:'منطقة البوكس'}];
+const COACH=[{en:'Coach Hady',ar:'كوتش هادي',sp:{en:'Strength, boxing',ar:'قوة وبوكس'}},{en:'Coach Rana',ar:'كوتش رنا',sp:{en:'Yoga, mobility',ar:'يوجا ومرونة'}},{en:'Coach Tamer',ar:'كوتش تامر',sp:{en:'Fat loss, cycling',ar:'حرق دهون وعجل'}},{en:'Coach Dina',ar:'كوتش دينا',sp:{en:'Ladies, pilates',ar:'سيدات وبيلاتس'}}];
+const TYPES=[{en:'Spinning',ar:'سبينينج',room:2,cap:16,dur:45,co:[2,3]},{en:'HIIT',ar:'HIIT',room:0,cap:20,dur:45,co:[0,2]},{en:'CrossFit',ar:'كروس فيت',room:3,cap:14,dur:60,co:[0]},{en:'Yoga flow',ar:'يوجا',room:1,cap:18,dur:60,co:[1]},{en:'Pilates mat',ar:'بيلاتس',room:1,cap:15,dur:50,co:[1,3]},{en:'Boxing',ar:'بوكسينج',room:3,cap:12,dur:60,co:[0]},{en:'Body pump',ar:'بودي بامب',room:0,cap:22,dur:55,co:[2]},{en:'Ladies functional',ar:'فانكشنال سيدات',room:0,cap:16,dur:50,co:[3]}];
+const PLANS=[{en:'1 month',ar:'شهر',days:30,price:1200},{en:'3 months',ar:'3 شهور',days:90,price:3200},{en:'6 months',ar:'6 شهور',days:180,price:5800},{en:'12 months',ar:'سنة',days:365,price:10500}];
+const SLOTS=[[7,0],[9,0],[10,30],[17,0],[18,0],[19,0],[20,0],[21,0]];
+const FIRST=['Omar','Nour','Karim','Hana','Youssef','Salma','Ahmed','Laila','Ziad','Farida','Mostafa','Jana','Seif','Malak','Tarek','Yasmin','Adham','Rawan','Hassan','Habiba'];
+const LAST=['Khaled','Adel','Samy','Ali','Tarek','Mostafa','Hassan','Wael','Nabil','Gamal','Sherif','Fawzy'];
+const AR={Mariam:'مريم',Fouad:'فؤاد',Omar:'عمر',Nour:'نور',Karim:'كريم',Hana:'هنا',Youssef:'يوسف',Salma:'سلمى',Ahmed:'أحمد',Laila:'ليلى',Ziad:'زياد',Farida:'فريدة',Mostafa:'مصطفى',Jana:'جنى',Seif:'سيف',Malak:'ملك',Tarek:'طارق',Yasmin:'ياسمين',Adham:'أدهم',Rawan:'روان',Hassan:'حسن',Habiba:'حبيبة',Khaled:'خالد',Adel:'عادل',Samy:'سامي',Ali:'علي',Wael:'وائل',Nabil:'نبيل',Gamal:'جمال',Sherif:'شريف',Fawzy:'فوزي'};
+const L={
+en:{club:'Basalt Gym',clubSub:'Sherouk City · classes, weights and personal training · 6 AM to midnight',navBook:'Book a class',navDash:'Owner dashboard',other:'عربي',otherLabel:'التحويل للعربي',
+bookH:'Save your spot before you leave home',bookP:"Book a class or a personal training session in seconds. Every class has a limited number of spots and closes by itself once it's full.",tabCls:'Classes',tabPt:'Personal training',
+clsH:'Classes this day',coachH:'Coach schedule',coachNote:'Classes in dark, personal training in peach. Tap a block to open it.',memH:'Memberships',weekH:'Check-ins over the last 7 days',weekNote:'Members who came through the front desk each day.',reset:'Reset demo data',powered:'Powered by',
+footNote:'Sample gym, members, prices and bookings for this demo. Anything you change here stays in this browser only.',
+today:'Today',egp:'EGP',am:'AM',pm:'PM',min:'min',
+spots:(n,c)=>`${n} of ${c} spots left`,full:'Full, class closed',book:'Book',booked:'Booked',waitJoin:'Join waitlist',onWait:'On the waitlist',done:'Finished',noCls:'No classes this day.',fri:'Friday is a short day: evening classes only.',
+waitNo:n=>`${n} on the waitlist`,
+hi:'Your membership',ends:(d,n)=>n>=0?`Ends ${d} · ${n} days left`:`Ended ${d}`,ptLeft:(a,b)=>`Personal training: ${a} of ${b} sessions left`,code:'Member code',
+myH:'Your bookings',none:'Nothing booked yet. Tap Book on any class.',cancel:'Cancel',cxSure:'Tap again',
+okCls:'You have a spot',okWait:"You're on the waitlist",okWaitP:'If someone cancels, you move in automatically and get a WhatsApp message.',okPt:'Session booked',okP:'Show your member code at the front desk.',
+ptIntro:'Pick a coach, then a free hour. Each session is 60 minutes.',ptFree:'Free',ptBusy:'Taken',ptPick:'Your session',ptHow:"How you'll pay",
+usePkg:'From my package',usePkgS:n=>`${n} sessions left`,single:'Single session',singleS:`${PTPRICE} EGP`,
+pkgRule:'Cancel at least 12 hours before, or the session counts as used.',depRule:`A ${DEPOSIT} EGP deposit by InstaPay holds the slot. It comes off the session price, and covers the coach if you don't show.`,
+depNow:'Deposit now',payLater:'Pay at the gym',demoPay:'In the demo nothing is charged.',confirm:'Confirm session',noPkg:'Your package is used up. Book a single session, or ask the desk about a new package.',
+ptTag:'Personal training',
+todayH:'Today at the gym',kIn:'Check-ins today',kSpots:'Class spots booked',kEnd:'Memberships ending this week',kDue:'Membership payments due',
+thTime:'Time',thClass:'Class',thCoach:'Coach',thBooked:'Booked',thIn:'Arrived',
+deskH:'Front desk check-in',deskP:'Pick the member at the door. You get a warning if their membership has ended or is not paid.',pickM:'Member',checkIn:'Check in',checked:n=>`${n} is in`,
+already:t=>`Already checked in today at ${t}`,expW:d=>`Membership ended on ${d}. Ask them to renew before training.`,dueW:a=>`${a} still unpaid on this membership.`,recent:'Latest check-ins',
+member:'Member',dropPaid:'Drop-in, paid',dropDue:'Drop-in, not paid',markIn:'Arrived',undo:'Undo',paidBtn:'Paid',waitlist:'Waitlist',nobody:'Nobody booked yet.',arrived:(a,b)=>`${a} of ${b} arrived`,closedTag:'Full, closed',
+deposit:a=>`Deposit ${a} paid`,depDue:'Deposit not paid',pkgSes:(a,b)=>`Package session, ${a} of ${b} left after this`,single1:'Single session',noShow:'Mark no-show',noShowDone:'No-show: deposit kept for the coach',noShowPkg:'No-show: session counted as used',cxPt:'Cancel session',
+filEnd:'Ending soon',filDue:'Not paid',filAway:'Not seen in 2+ weeks',filAll:'All',
+thMem:'Member',thPlan:'Plan',thEnds:'Ends',thPay:'Payment',thSeen:'Last visit',
+paid:'Paid',due:a=>`${a} due`,left:n=>n===0?'Today':n>0?`In ${n} days`:`${-n} days ago`,seen:n=>n===0?'Today':n===1?'Yesterday':`${n} days ago`,
+renew:'Renew',renewed:'Renewed',markPaid:'Mark paid',remind:'WhatsApp',noRows:'Nobody here right now.',
+msgEnd:(n,d)=>`Hi ${n}, your Basalt Gym membership ends on ${d}. Reply here to renew and keep your spot in classes.`,
+msgDue:(n,a)=>`Hi ${n}, a quick reminder that ${a} is still due on your Basalt Gym membership. You can pay at the desk or by InstaPay.`,
+msgAway:n=>`Hi ${n}, we miss you at Basalt Gym! This week's evening classes still have spots. Want us to save you one?`},
+ar:{club:'بازلت جيم',clubSub:'مدينة الشروق · كلاسات وحديد وبرسونال ترينينج · من 6 الصبح لحد نص الليل',navBook:'احجز كلاس',navDash:'لوحة صاحب الجيم',other:'English',otherLabel:'Switch to English',
+bookH:'احجز مكانك قبل ما تنزل من البيت',bookP:'احجز كلاس أو سيشن برسونال ترينينج في ثواني. كل كلاس ليه عدد أماكن محدود، ولما يتملى بيقفل لوحده.',tabCls:'الكلاسات',tabPt:'برسونال ترينينج',
+clsH:'كلاسات اليوم',coachH:'جدول الكوتشز',coachNote:'الكلاسات باللون الغامق، والبرسونال باللون الخوخي. دوس على أي مربع تفتحه.',memH:'الاشتراكات',weekH:'الحضور آخر 7 أيام',weekNote:'عدد الأعضاء اللي دخلوا من الريسبشن كل يوم.',reset:'رجّع بيانات التجربة',powered:'مدعوم من',
+footNote:'الجيم والأعضاء والأسعار والحجوزات هنا للتجربة بس. أي تغيير بتعمله بيفضل على المتصفح ده بس.',
+today:'النهارده',egp:'ج.م',am:'ص',pm:'م',min:'دقيقة',
+spots:(n,c)=>`فاضي ${n} من ${c}`,full:'كامل، الكلاس قفل',book:'احجز',booked:'محجوز',waitJoin:'قائمة الانتظار',onWait:'في قائمة الانتظار',done:'خلص',noCls:'مفيش كلاسات اليوم ده.',fri:'الجمعة يوم قصير: كلاسات بالليل بس.',
+waitNo:n=>`${n} مستنيين`,
+hi:'اشتراكك',ends:(d,n)=>n>=0?`بيخلص ${d} · فاضل ${n} يوم`:`خلص ${d}`,ptLeft:(a,b)=>`البرسونال: فاضل ${a} من ${b} سيشن`,code:'كود العضوية',
+myH:'حجوزاتك',none:'مفيش حجوزات لسه. دوس احجز على أي كلاس.',cancel:'إلغاء',cxSure:'دوس تاني',
+okCls:'مكانك محجوز',okWait:'إنت في قائمة الانتظار',okWaitP:'لو حد لغى، هتدخل مكانه أوتوماتيك وهيوصلك واتساب.',okPt:'السيشن اتحجز',okP:'وري كود العضوية في الريسبشن.',
+ptIntro:'اختار الكوتش، وبعدين ساعة فاضية. السيشن 60 دقيقة.',ptFree:'فاضي',ptBusy:'محجوز',ptPick:'السيشن بتاعك',ptHow:'هتدفع إزاي',
+usePkg:'من الباكدج بتاعي',usePkgS:n=>`فاضل ${n} سيشن`,single:'سيشن واحدة',singleS:`${PTPRICE} ج.م`,
+pkgRule:'الإلغاء قبلها بـ 12 ساعة على الأقل، غير كده السيشن بتتحسب.',depRule:`عربون ${DEPOSIT} ج.م على إنستاباي بيحجز الميعاد. بيتخصم من تمن السيشن، ولو مجتش بيروح للكوتش.`,
+depNow:'ادفع العربون دلوقتي',payLater:'ادفع في الجيم',demoPay:'في التجربة مفيش أي فلوس بتتدفع.',confirm:'أكّد السيشن',noPkg:'الباكدج بتاعك خلص. احجز سيشن واحدة أو اسأل الريسبشن عن باكدج جديدة.',
+ptTag:'برسونال ترينينج',
+todayH:'النهارده في الجيم',kIn:'الحضور النهارده',kSpots:'أماكن الكلاسات المحجوزة',kEnd:'اشتراكات بتخلص الأسبوع ده',kDue:'فلوس اشتراكات لسه',
+thTime:'الوقت',thClass:'الكلاس',thCoach:'الكوتش',thBooked:'محجوز',thIn:'حضر',
+deskH:'تسجيل الدخول في الريسبشن',deskP:'اختار العضو اللي على الباب. هيطلعلك تنبيه لو اشتراكه خلص أو مش مدفوع.',pickM:'العضو',checkIn:'سجّل الدخول',checked:n=>`${n} دخل`,
+already:t=>`دخل النهارده الساعة ${t}`,expW:d=>`الاشتراك خلص يوم ${d}. اطلب منه يجدد قبل ما يتمرن.`,dueW:a=>`لسه ${a} مش مدفوعين على الاشتراك ده.`,recent:'آخر اللي دخلوا',
+member:'عضو',dropPaid:'زيارة، مدفوعة',dropDue:'زيارة، مش مدفوعة',markIn:'حضر',undo:'تراجع',paidBtn:'دفع',waitlist:'قائمة الانتظار',nobody:'مفيش حد حاجز لسه.',arrived:(a,b)=>`حضر ${a} من ${b}`,closedTag:'كامل، مقفول',
+deposit:a=>`العربون ${a} مدفوع`,depDue:'العربون مش مدفوع',pkgSes:(a,b)=>`سيشن من الباكدج، فاضل ${a} من ${b} بعدها`,single1:'سيشن واحدة',noShow:'مجاش',noShowDone:'مجاش: العربون راح للكوتش',noShowPkg:'مجاش: السيشن اتحسبت',cxPt:'إلغاء السيشن',
+filEnd:'بتخلص قريب',filDue:'مش مدفوعة',filAway:'مجاش من أسبوعين',filAll:'الكل',
+thMem:'العضو',thPlan:'الاشتراك',thEnds:'بيخلص',thPay:'الدفع',thSeen:'آخر زيارة',
+paid:'مدفوع',due:a=>`باقي ${a}`,left:n=>n===0?'النهارده':n>0?`بعد ${n} يوم`:`من ${-n} يوم`,seen:n=>n===0?'النهارده':n===1?'إمبارح':`من ${n} يوم`,
+renew:'جدّد',renewed:'اتجدد',markPaid:'علّمه مدفوع',remind:'واتساب',noRows:'مفيش حد هنا دلوقتي.',
+msgEnd:(n,d)=>`أهلاً ${n}، اشتراكك في بازلت جيم بيخلص يوم ${d}. رد هنا عشان تجدد وتفضل محجوزلك مكان في الكلاسات.`,
+msgDue:(n,a)=>`أهلاً ${n}، بنفكرك إن لسه ${a} على اشتراكك في بازلت جيم. تقدر تدفع في الريسبشن أو على إنستاباي.`,
+msgAway:n=>`أهلاً ${n}، وحشتنا في بازلت جيم! لسه في أماكن في كلاسات الليل الأسبوع ده. تحب نحجزلك مكان؟`}
+};
+let lang;try{lang=localStorage.getItem(LKEY)}catch(e){}
+if(lang!=='ar'&&lang!=='en')lang=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
+const t=k=>L[lang][k];
+const loc=()=>lang==='ar'?'ar-EG-u-nu-latn':'en-US';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();today.setHours(0,0,0,0);
+const TK=key(today);
+const addDays=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return key(d)};
+const diff=k=>Math.round((new Date(k+'T00:00')-today)/864e5);
+const days=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const fmtT=mins=>{const h=Math.floor(mins/60)%24,m=mins%60;return (h%12||12)+(m?':'+pad(m):'')+' '+(h<12?t('am'):t('pm'))};
+const egp=n=>n.toLocaleString('en-US')+' '+t('egp');
+const tr=o=>o[lang];
+const dlong=k=>new Date(k+'T00:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+const dmed=k=>new Date(k+'T00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+const dshort=k=>new Date(k+'T00:00').toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const nm=i=>{const m=S.mem[i];return lang==='ar'?(AR[m.f]||m.f)+' '+(AR[m.l]||m.l):m.f+' '+m.l};
+const first=i=>{const m=S.mem[i];return lang==='ar'?(AR[m.f]||m.f):m.f};
+const gname=g=>lang==='ar'?g.split(' ').map(w=>AR[w]||w).join(' '):g;
+const ename=e=>e.mid!=null?nm(e.mid):gname(e.g);
+
+function seed(){
+  let s=23;const r=()=>(s=(s*9301+49297)%233280)/233280;const ri=n=>Math.floor(r()*n);
+  const mem=[];
+  for(let i=0;i<60;i++){
+    const me=i===0,plan=me?1:ri(4);
+    let off=me?23:ri(150)-6;if(!me&&i%6===0)off=ri(10)-3;
+    const ptTot=me?8:(r()<0.35?[4,8,12][ri(3)]:0);
+    const dueAmt=!me&&r()<0.16?[400,600,800,1200][ri(4)]:0;
+    mem.push({id:'BG-'+(1100+i*7),f:me?'Mariam':FIRST[ri(FIRST.length)],l:me?'Fouad':LAST[ri(LAST.length)],ph:'010'+(10000000+ri(89999999)),plan,end:addDays(TK,off),pt:me?5:ri(ptTot+1),ptTot,due:dueAmt,seen:me?2:(r()<0.15?14+ri(20):ri(6))});
+  }
+  const cls=[],pts=[];let k=1;
+  const busy=(day,c,st,dur)=>cls.some(x=>x.day===day&&x.coach===c&&st<x.st+TYPES[x.ty].dur&&x.st<st+dur)||pts.some(p=>p.day===day&&p.coach===c&&st<p.h*60+60&&p.h*60<st+dur);
+  const pickG=()=>FIRST[ri(FIRST.length)]+' '+LAST[ri(LAST.length)];
+  days.forEach((d,di)=>{
+    const dk=key(d),fri=d.getDay()===5;
+    SLOTS.forEach(([h,m])=>{
+      if(fri&&h<17)return;
+      const n=h>=18&&h<=20?2:1,rooms=new Set();
+      for(let j=0;j<n;j++){
+        let ty=null;for(let x=0;x<12;x++){const c=ri(TYPES.length);if(!rooms.has(TYPES[c].room)){ty=c;break}}
+        if(ty===null)continue;
+        const T=TYPES[ty],st=h*60+m,ok=T.co.filter(c=>!busy(dk,c,st,T.dur));
+        if(!ok.length)continue;
+        rooms.add(T.room);
+        const pop=(h>=18&&h<=20?1:h===7||h===17||h===21?0.72:0.5)-di*0.08+r()*0.25;
+        const nb=Math.max(0,Math.min(T.cap,Math.round(T.cap*pop)));
+        const pool=[...Array(59)].map((_,i)=>i+1).sort(()=>r()-0.5);
+        const bk=[];for(let q=0;q<nb;q++){if(r()<0.15)bk.push({g:pickG(),st:r()<0.6?'paid':'unpaid',inn:false});else bk.push({mid:pool[q],inn:false})}
+        const wt=nb>=T.cap?pool.slice(nb,nb+1+ri(4)):[];
+        cls.push({id:'C'+(k++),day:dk,st,ty,coach:ok[ri(ok.length)],bk,wt});
+      }
+    });
+    COACH.forEach((_,c)=>{
+      const n=1+ri(3);
+      for(let q=0;q<n;q++){
+        const h=7+ri(15);if(busy(dk,c,h*60,60))continue;
+        const pk=[...Array(59)].map((_,i)=>i+1).filter(i=>mem[i].ptTot>0&&mem[i].pt>0);
+        const usePkg=r()<0.7&&pk.length;
+        const mid=usePkg?pk[ri(pk.length)]:1+ri(59);
+        pts.push({id:'P'+(k++),day:dk,h,coach:c,mid,pay:usePkg?'pkg':(r()<0.75?'dep':'none'),st:'ok'});
+      }
+    });
+  });
+  const nm0=nowMin();
+  cls.forEach(c=>{if(c.day===TK&&c.st<nm0)c.bk.forEach(e=>{e.inn=r()<0.85})});
+  const fut=cls.filter(c=>c.day!==TK&&c.st>=17*60&&c.bk.length<TYPES[c.ty].cap);
+  [fut[1],fut[6]].forEach(c=>{if(c)c.bk.push({mid:0,inn:false})});
+  if(!pts.some(p=>p.day===days[3]&&p.coach===1)){const dk=key(days[3]);let h=18;while(busy(dk,1,h*60,60)&&h<22)h++;pts.push({id:'P'+(k++),day:dk,h,coach:1,mid:0,pay:'pkg',st:'ok'})}
+  const door=[];
+  for(let h=OPEN;h<CLOSE;h++){if(h*60>nm0)break;const n=Math.round((h>=17&&h<=21?13:h<=9?8:4)*(0.7+r()*0.6));for(let q=0;q<n;q++){const tm=h*60+ri(60);if(tm<=nm0)door.push({tm,mid:1+ri(59)})}}
+  door.sort((a,b)=>b.tm-a.tm);
+  const hist={};for(let i=1;i<7;i++)hist[addDays(TK,-i)]=Math.round(95+r()*70-(addDays(TK,-i)&&new Date(addDays(TK,-i)+'T00:00').getDay()===5?45:0));
+  return {base:TK,mem,cls,pts,door,hist,flt:'end'};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||S.base!==TK||!S.mem)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();
+
+const capOf=c=>TYPES[c.ty].cap;
+const isFull=c=>c.bk.length>=capOf(c);
+const coachBusy=(day,c,st,dur,skip)=>S.cls.some(x=>x.day===day&&x.coach===c&&st<x.st+TYPES[x.ty].dur&&x.st<st+dur)||S.pts.some(p=>p!==skip&&p.st!=='cx'&&p.day===day&&p.coach===c&&st<p.h*60+60&&p.h*60<st+dur);
+const past=(day,st)=>day===TK&&st<=nowMin();
+let tab='cls',dayB=TK,dayD=TK,coachB=1,ptH=null,ptPay='pkg',ptDep=true,flash=null,selC=null,selP=null,deskMsg=null,deskSel=null,cxArm=null;
+
+function applyLang(){
+  const r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});
+  const b=document.getElementById('lng');b.textContent=t('other');b.setAttribute('aria-label',t('otherLabel'));
+  document.title=lang==='ar'?'تجربة حجز الجيم من تيكلي':'Tickly gym demo';
+}
+document.getElementById('lng').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem(LKEY,lang)}catch(e){}applyLang();route()};
+
+function dayStrip(el,cur,fn){
+  el.innerHTML=days.map(d=>{const k=key(d);return `<button data-k="${k}" class="${k===cur?'on':''}"><span>${k===TK?t('today'):d.toLocaleDateString(loc(),{weekday:'short'})}</span><b>${d.getDate()}</b></button>`}).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)};
+}
+
+/* Member side */
+function renderB(){
+  document.querySelectorAll('#tabsB button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  dayStrip(document.getElementById('daysB'),dayB,k=>{dayB=k;ptH=null;renderB()});
+  const el=document.getElementById('leftB');
+  if(tab==='cls'){
+    const list=S.cls.filter(c=>c.day===dayB).sort((a,b)=>a.st-b.st);
+    const fri=new Date(dayB+'T00:00').getDay()===5;
+    el.innerHTML=(fri?`<p class="note">${t('fri')}</p>`:'')+(list.length?list.map(c=>{
+      const T=TYPES[c.ty],cap=T.cap,n=c.bk.length,leftN=cap-n,mine=c.bk.some(e=>e.mid===0),wait=c.wt.includes(0),ps=past(c.day,c.st);
+      const pct=Math.round(n/cap*100),cl=leftN<=0?'full':leftN<=3?'low':'';
+      let act;
+      if(ps)act=`<button class="sec" disabled>${t('done')}</button>`;
+      else if(mine)act=`<button class="btn alt" data-x="cx" data-id="${c.id}">${t('booked')} · ${t('cancel')}</button>`;
+      else if(wait)act=`<button class="sec" data-x="lw" data-id="${c.id}">${t('onWait')} · ${t('cancel')}</button>`;
+      else if(leftN<=0)act=`<button class="sec" data-x="wt" data-id="${c.id}">${t('waitJoin')}</button>`;
+      else act=`<button class="btn" data-x="bk" data-id="${c.id}">${t('book')}</button>`;
+      return `<div class="cls${mine?' mine':''}${ps?' past':''}"><div class="tm"><b>${fmtT(c.st)}</b><span>${T.dur} ${t('min')}</span></div><div><h3>${tr(T)}</h3><div class="sub">${tr(COACH[c.coach])} · ${tr(ROOMS[T.room])}</div><div class="meter ${cl}"><s><i style="width:${pct}%"></i></s><span>${leftN<=0?t('full')+(c.wt.length?' · '+t('waitNo')(c.wt.length):''):t('spots')(leftN,cap)}</span></div></div><div>${act}</div></div>`;
+    }).join(''):`<p>${t('noCls')}</p>`);
+    el.onclick=e=>{const b=e.target.closest('button[data-x]');if(!b)return;const c=S.cls.find(x=>x.id===b.dataset.id);if(!c)return;const x=b.dataset.x;
+      if(x==='bk'){if(isFull(c)||past(c.day,c.st))return;c.bk.push({mid:0,inn:false});flash={k:'okCls',txt:tr(TYPES[c.ty])+' · '+dmed(c.day)+' · '+fmtT(c.st)}}
+      else if(x==='wt'){c.wt.push(0);flash={k:'okWait',txt:tr(TYPES[c.ty])+' · '+dmed(c.day)+' · '+fmtT(c.st)}}
+      else if(x==='cx'){cancelMine(c)}
+      else if(x==='lw'){c.wt=c.wt.filter(i=>i!==0)}
+      save();renderB()};
+  }else{
+    const me=S.mem[0];
+    const hrs=[...Array(16)].map((_,i)=>7+i);
+    el.innerHTML=`<p>${t('ptIntro')}</p><div class="seg" id="coachS">${COACH.map((c,i)=>`<button data-c="${i}" class="${i===coachB?'on':''}">${tr(c)}<small>${tr(c.sp)}</small></button>`).join('')}</div>
+    <div class="hrs" id="hrsB">${hrs.map(h=>{const taken=past(dayB,h*60)||coachBusy(dayB,coachB,h*60,60);return taken?`<div>${fmtT(h*60)}<br><small>${t('ptBusy')}</small></div>`:`<button data-h="${h}" class="${ptH===h?'sel':''}">${fmtT(h*60)}<br><small>${ptH===h?t('ptPick'):t('ptFree')}</small></button>`}).join('')}</div>
+    ${ptH!==null?ptForm(me):''}`;
+    document.getElementById('coachS').onclick=e=>{const b=e.target.closest('button');if(b){coachB=+b.dataset.c;ptH=null;renderB()}};
+    document.getElementById('hrsB').onclick=e=>{const b=e.target.closest('button');if(b){ptH=+b.dataset.h;if(me.pt<1)ptPay='single';renderB()}};
+    const ps=document.getElementById('paySeg');if(ps)ps.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){ptPay=b.dataset.p;renderB()}};
+    const ds=document.getElementById('depSeg');if(ds)ds.onclick=e=>{const b=e.target.closest('button');if(b){ptDep=b.dataset.d==='1';renderB()}};
+    const go=document.getElementById('ptGo');if(go)go.onclick=()=>{
+      if(coachBusy(dayB,coachB,ptH*60,60)||past(dayB,ptH*60))return;
+      const pkg=ptPay==='pkg'&&me.pt>0;if(pkg)me.pt--;
+      S.pts.push({id:'P'+Date.now(),day:dayB,h:ptH,coach:coachB,mid:0,pay:pkg?'pkg':(ptDep?'dep':'none'),st:'ok'});
+      flash={k:'okPt',txt:tr(COACH[coachB])+' · '+dmed(dayB)+' · '+fmtT(ptH*60)};ptH=null;save();renderB()};
+  }
+  panelB();
+}
+function ptForm(me){
+  const pkg=ptPay==='pkg'&&me.pt>0;
+  return `<div class="box"><h3>${tr(COACH[coachB])} · ${dmed(dayB)} · ${fmtT(ptH*60)}</h3>
+  <label>${t('ptHow')}</label><div class="seg" id="paySeg"><button data-p="pkg" class="${pkg?'on':''}" ${me.pt<1?'disabled':''}>${t('usePkg')}<small>${t('usePkgS')(me.pt)}</small></button><button data-p="single" class="${pkg?'':'on'}">${t('single')}<small>${t('singleS')}</small></button></div>
+  ${me.pt<1?`<p class="note">${t('noPkg')}</p>`:''}
+  ${pkg?`<p class="note">${t('pkgRule')}</p>`:`<p class="note">${t('depRule')}</p><div class="seg" id="depSeg"><button data-d="1" class="${ptDep?'on':''}">${t('depNow')}<small>${egp(DEPOSIT)}</small></button><button data-d="0" class="${ptDep?'':'on'}">${t('payLater')}<small>${egp(PTPRICE)}</small></button></div>
+  <div class="total"><span>${ptDep?t('depNow'):t('payLater')}</span><b>${egp(ptDep?DEPOSIT:PTPRICE)}</b></div><p class="note">${t('demoPay')}</p>`}
+  <button class="go" id="ptGo">${t('confirm')}</button></div>`;
+}
+function cancelMine(c){
+  c.bk=c.bk.filter(e=>e.mid!==0);
+  if(c.wt.length&&!isFull(c)){const nx=c.wt.shift();c.bk.push({mid:nx,inn:false})}
+}
+function panelB(){
+  const p=document.getElementById('panelB'),me=S.mem[0],dl=diff(me.end),pl=PLANS[me.plan];
+  const used=Math.max(0,Math.min(100,Math.round((pl.days-dl)/pl.days*100)));
+  const mine=[...S.cls.filter(c=>c.bk.some(e=>e.mid===0)&&!past(c.day,c.st+TYPES[c.ty].dur)).map(c=>({c,k:c.day+pad(c.st)})),...S.cls.filter(c=>c.wt.includes(0)).map(c=>({c,w:1,k:c.day+pad(c.st)})),...S.pts.filter(x=>x.mid===0&&x.st==='ok'&&!past(x.day,x.h*60+60)).map(x=>({p:x,k:x.day+pad(x.h*60)}))].sort((a,b)=>a.k<b.k?-1:1);
+  p.innerHTML=`<div class="mcard"><small>${t('hi')} · ${esc(tr(pl))}</small><b class="big">${esc(nm(0))}</b><small>${t('ends')(dshort(me.end),dl)}</small><div class="bar"><i style="width:${used}%"></i></div>
+  <div class="row"><span>${t('ptLeft')(me.pt,me.ptTot)}</span></div><div class="dots">${[...Array(me.ptTot)].map((_,i)=>`<i class="${i<me.pt?'f':''}"></i>`).join('')}</div>
+  <div class="row"><span>${t('code')}</span><b class="num">${me.id}</b></div></div>
+  ${flash?`<div class="flash"><b>${t(flash.k)}</b>${esc(flash.txt)}<br><span class="note">${flash.k==='okWait'?t('okWaitP'):t('okP')}</span></div>`:''}
+  <h2>${t('myH')}</h2>${mine.length?mine.map(o=>{
+    if(o.p)return `<div class="myb"><div><b>${t('ptTag')}</b><small>${tr(COACH[o.p.coach])} · ${dmed(o.p.day)} · ${fmtT(o.p.h*60)}</small></div><button class="sec" data-p="${o.p.id}">${cxArm===o.p.id?t('cxSure'):t('cancel')}</button></div>`;
+    return `<div class="myb"><div><b>${tr(TYPES[o.c.ty])}${o.w?' · '+t('onWait'):''}</b><small>${dmed(o.c.day)} · ${fmtT(o.c.st)} · ${tr(ROOMS[TYPES[o.c.ty].room])}</small></div><button class="sec" data-c="${o.c.id}" data-w="${o.w?1:''}">${cxArm===o.c.id?t('cxSure'):t('cancel')}</button></div>`;
+  }).join(''):`<p>${t('none')}</p>`}`;
+  p.onclick=e=>{const b=e.target.closest('button[data-c],button[data-p]');if(!b)return;const id=b.dataset.c||b.dataset.p;
+    if(cxArm!==id){cxArm=id;panelB();return}
+    cxArm=null;flash=null;
+    if(b.dataset.c){const c=S.cls.find(x=>x.id===id);if(c){if(b.dataset.w)c.wt=c.wt.filter(i=>i!==0);else cancelMine(c)}}
+    else{const x=S.pts.find(q=>q.id===id);if(x){x.st='cx';if(x.pay==='pkg')S.mem[0].pt++}}
+    save();renderB()};
+}
+document.getElementById('tabsB').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;ptH=null;renderB()}};
+
+/* Owner side */
+const payTag=e=>e.mid!=null?`<span class="tag mem">${t('member')}</span>`:e.st==='paid'?`<span class="tag ok">${t('dropPaid')}</span>`:`<span class="tag bad">${t('dropDue')}</span>`;
+function renderD(){
+  dayStrip(document.getElementById('daysD'),dayD,k=>{dayD=k;selC=null;selP=null;renderD()});
+  document.getElementById('dTitle').textContent=dayD===TK?t('todayH'):dlong(dayD);
+  const list=S.cls.filter(c=>c.day===dayD).sort((a,b)=>a.st-b.st);
+  const bk=list.reduce((a,c)=>a+c.bk.length,0),cap=list.reduce((a,c)=>a+capOf(c),0);
+  const ending=S.mem.filter(m=>{const d=diff(m.end);return d>=0&&d<=7}).length;
+  const due=S.mem.reduce((a,m)=>a+m.due,0);
+  document.getElementById('kpis').innerHTML=[[t('kIn'),S.door.length],[t('kSpots'),`<span class="num">${bk}/${cap}</span>`],[t('kEnd'),ending],[t('kDue'),egp(due)]].map((k,i)=>`<div class="kpi${i>=2?' alert':''}"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const tb=document.getElementById('clsD');
+  tb.innerHTML=`<thead><tr><th>${t('thTime')}</th><th>${t('thClass')}</th><th>${t('thCoach')}</th><th>${t('thBooked')}</th><th>${t('thIn')}</th></tr></thead><tbody>`+list.map(c=>{const n=c.bk.length,cp=capOf(c),inn=c.bk.filter(e=>e.inn).length;return `<tr class="click${c.id===selC?' sel':''}" data-id="${c.id}" tabindex="0"><td data-l="${t('thTime')}">${fmtT(c.st)}</td><td data-l="${t('thClass')}">${tr(TYPES[c.ty])}</td><td data-l="${t('thCoach')}">${tr(COACH[c.coach])}</td><td data-l="${t('thBooked')}"><span class="num">${n}/${cp}</span> ${n>=cp?`<span class="tag bad">${t('closedTag')}</span>`:''}</td><td data-l="${t('thIn')}">${past(c.day,c.st)||inn?`<span class="num">${inn}/${n}</span>`:'·'}</td></tr>`}).join('')+'</tbody>';
+  const pick=tr=>{if(!tr)return;selC=tr.dataset.id;selP=null;renderD();document.getElementById('panelD').scrollIntoView({block:'nearest',behavior:'smooth'})};
+  tb.onclick=e=>pick(e.target.closest('tr.click'));
+  tb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr.click'))}};
+  renderSched();renderMem();
+  const bars=[...Array(7)].map((_,i)=>{const k=addDays(TK,i-6);return {k,n:k===TK?S.door.length:(S.hist[k]||0)}});
+  const mx=Math.max(1,...bars.map(b=>b.n));
+  document.getElementById('bars').innerHTML=bars.map(b=>`<div class="${b.k===TK?'on':''}"><span>${b.k===TK?t('today'):new Date(b.k+'T00:00').toLocaleDateString(loc(),{weekday:'short'})}</span><s><i style="width:${Math.round(b.n/mx*100)}%"></i></s><span>${b.n}</span></div>`).join('');
+  panelD();
+}
+function renderSched(){
+  const A=OPEN*60,W=(CLOSE-OPEN)*60,pos=m=>((m-A)/W*100).toFixed(2)+'%';
+  const ax=[6,8,10,12,14,16,18,20,22].map(h=>`<span style="inset-inline-start:${pos(h*60)}">${(h%12||12)}${h<12?t('am'):t('pm')}</span>`).join('');
+  document.getElementById('sched').innerHTML=`<div class="ax"><span></span><div>${ax}</div></div>`+COACH.map((c,i)=>{
+    const bl=[...S.cls.filter(x=>x.day===dayD&&x.coach===i).map(x=>`<button class="blk${x.id===selC?' on':''}" data-c="${x.id}" style="inset-inline-start:${pos(x.st)};width:${(TYPES[x.ty].dur/W*100).toFixed(2)}%" title="${esc(tr(TYPES[x.ty])+' · '+fmtT(x.st))}">${esc(tr(TYPES[x.ty]))}</button>`),
+      ...S.pts.filter(x=>x.day===dayD&&x.coach===i&&x.st!=='cx').map(x=>`<button class="blk pt${x.id===selP?' on':''}" data-p="${x.id}" style="inset-inline-start:${pos(x.h*60)};width:${(60/W*100).toFixed(2)}%" title="${esc(t('ptTag')+' · '+nm(x.mid)+' · '+fmtT(x.h*60))}">PT</button>`)].join('');
+    return `<div class="lane"><div><b>${tr(c).replace(/^(Coach |كوتش )/,'')}</b><small>${tr(c.sp)}</small></div><div class="track">${bl}</div></div>`}).join('');
+  document.getElementById('sched').onclick=e=>{const b=e.target.closest('button.blk');if(!b)return;if(b.dataset.c){selC=b.dataset.c;selP=null}else{selP=b.dataset.p;selC=null}renderD();document.getElementById('panelD').scrollIntoView({block:'nearest',behavior:'smooth'})};
+}
+function memState(m){return {dl:diff(m.end)}}
+function renderMem(){
+  const F=[['end','filEnd'],['due','filDue'],['away','filAway'],['all','filAll']];
+  const fl=document.getElementById('fil');
+  fl.innerHTML=F.map(f=>`<button data-f="${f[0]}" class="${S.flt===f[0]?'on':''}">${t(f[1])}</button>`).join('');
+  fl.onclick=e=>{const b=e.target.closest('button');if(b){S.flt=b.dataset.f;save();renderMem()}};
+  let rows=S.mem.map((m,i)=>({m,i,dl:diff(m.end)}));
+  if(S.flt==='end')rows=rows.filter(o=>o.dl>=-7&&o.dl<=10).sort((a,b)=>a.dl-b.dl);
+  else if(S.flt==='due')rows=rows.filter(o=>o.m.due>0).sort((a,b)=>b.m.due-a.m.due);
+  else if(S.flt==='away')rows=rows.filter(o=>o.m.seen>=14).sort((a,b)=>b.m.seen-a.m.seen);
+  else rows=rows.sort((a,b)=>a.dl-b.dl);
+  const tb=document.getElementById('memD');
+  if(!rows.length){tb.innerHTML=`<tbody><tr><td>${t('noRows')}</td></tr></tbody>`;return}
+  tb.innerHTML=`<thead><tr><th>${t('thMem')}</th><th>${t('thPlan')}</th><th>${t('thEnds')}</th><th>${t('thPay')}</th><th>${t('thSeen')}</th><th></th></tr></thead><tbody>`+rows.slice(0,40).map(({m,i,dl})=>{
+    const msg=S.flt==='due'||(S.flt!=='end'&&m.due)?t('msgDue')(first(i),egp(m.due)):S.flt==='away'?t('msgAway')(first(i)):t('msgEnd')(first(i),dlong(m.end));
+    return `<tr><td data-l="${t('thMem')}"><b>${esc(nm(i))}</b><br><span class="note num">${m.id}</span></td><td data-l="${t('thPlan')}">${tr(PLANS[m.plan])}</td><td data-l="${t('thEnds')}">${dshort(m.end)} <span class="tag ${dl<0?'bad':dl<=7?'warn':'mem'}">${t('left')(dl)}</span></td><td data-l="${t('thPay')}">${m.due?`<span class="tag bad">${t('due')(egp(m.due))}</span>`:`<span class="tag ok">${t('paid')}</span>`}</td><td data-l="${t('thSeen')}">${m.seen>=14?`<span class="tag warn">${t('seen')(m.seen)}</span>`:t('seen')(m.seen)}</td><td data-l=""><div class="acts">${dl<=10?`<button class="btn" data-r="${i}">${t('renew')}</button>`:''}${m.due?`<button class="sec" data-pd="${i}">${t('markPaid')}</button>`:''}<a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t('remind')}</a></div></td></tr>`}).join('')+'</tbody>';
+  tb.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.r){const m=S.mem[+b.dataset.r],base=diff(m.end)<0?TK:m.end;m.end=addDays(base,PLANS[m.plan].days);m.due+=PLANS[m.plan].price}
+    if(b.dataset.pd){S.mem[+b.dataset.pd].due=0}
+    save();renderD()};
+}
+function panelD(){
+  const p=document.getElementById('panelD');
+  const c=S.cls.find(x=>x.id===selC);
+  if(c){
+    const T=TYPES[c.ty],n=c.bk.length;
+    p.innerHTML=`<h2>${tr(T)}</h2><p>${dmed(c.day)} · ${fmtT(c.st)} · ${tr(COACH[c.coach])} · ${tr(ROOMS[T.room])}</p>
+    <div class="total"><span>${t('arrived')(c.bk.filter(e=>e.inn).length,n)}</span><b><span class="num">${n}/${T.cap}</span></b></div>${n>=T.cap?`<span class="tag bad">${t('closedTag')}</span>`:''}
+    ${n?`<ul class="ppl">${c.bk.map((e,i)=>`<li><span>${esc(ename(e))}${e.mid===0?' ★':''}<br>${payTag(e)}${e.inn?` <span class="tag in">${t('markIn')}</span>`:''}</span><span class="sm">${e.mid==null&&e.st!=='paid'?`<button class="sec" data-pay="${i}">${t('paidBtn')}</button>`:''}<button class="${e.inn?'sec':'btn'}" data-in="${i}">${e.inn?t('undo'):t('markIn')}</button></span></li>`).join('')}</ul>`:`<p>${t('nobody')}</p>`}
+    ${c.wt.length?`<h3 style="margin-top:16px">${t('waitlist')}</h3><ul class="ppl">${c.wt.map(i=>`<li><span>${esc(nm(i))}</span></li>`).join('')}</ul>`:''}`;
+    p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.in){const x=c.bk[+b.dataset.in];x.inn=!x.inn}if(b.dataset.pay){c.bk[+b.dataset.pay].st='paid'}save();renderD()};
+    return;
+  }
+  const s=S.pts.find(x=>x.id===selP);
+  if(s){
+    const m=S.mem[s.mid];
+    const payLine=s.pay==='pkg'?`<span class="tag mem">${t('pkgSes')(m.pt,m.ptTot)}</span>`:s.pay==='dep'?`<span class="tag ok">${t('deposit')(egp(DEPOSIT))}</span>`:`<span class="tag bad">${t('depDue')}</span>`;
+    p.innerHTML=`<h2>${t('ptTag')}</h2><p>${esc(nm(s.mid))}${s.mid===0?' ★':''} · <span class="num">${m.id}</span></p><p>${dmed(s.day)} · ${fmtT(s.h*60)} · ${tr(COACH[s.coach])}</p>
+    <div class="total"><span>${s.pay==='pkg'?t('usePkg'):t('single1')}</span><b>${s.pay==='pkg'?'':egp(PTPRICE)}</b></div><p>${payLine}</p>
+    ${s.st==='ns'?`<div class="warnbox">${s.pay==='pkg'?t('noShowPkg'):t('noShowDone')}</div>`:`<div class="acts" style="margin-top:12px">${s.pay==='none'?`<button class="btn" id="pdep">${t('paidBtn')}</button>`:''}<button class="sec" id="pns">${t('noShow')}</button><button class="sec" id="pcx">${cxArm===s.id?t('cxSure'):t('cxPt')}</button></div>`}
+    <p class="note">${s.pay==='pkg'?t('pkgRule'):t('depRule')}</p>`;
+    const g=id=>document.getElementById(id);
+    if(g('pdep'))g('pdep').onclick=()=>{s.pay='dep';save();renderD()};
+    if(g('pns'))g('pns').onclick=()=>{s.st='ns';save();renderD()};
+    if(g('pcx'))g('pcx').onclick=()=>{if(cxArm!==s.id){cxArm=s.id;panelD();return}cxArm=null;s.st='cx';if(s.pay==='pkg')m.pt++;selP=null;save();renderD()};
+    p.onclick=null;return;
+  }
+  const opts=S.mem.map((m,i)=>({i,n:nm(i)})).sort((a,b)=>a.n.localeCompare(b.n,loc()));
+  p.innerHTML=`<h2>${t('deskH')}</h2><p>${t('deskP')}</p><label for="dm">${t('pickM')}</label><select id="dm">${opts.map(o=>`<option value="${o.i}">${esc(o.n)} · ${S.mem[o.i].id}</option>`).join('')}</select><div id="dw"></div><button class="go" id="dgo">${t('checkIn')}</button>
+  ${deskMsg?`<div class="okbox">${esc(t('checked')(nm(deskMsg)))}</div>`:''}
+  <h3 style="margin-top:20px">${t('recent')}</h3><ul class="ppl">${S.door.slice(0,7).map(d=>{const m=S.mem[d.mid],dl=diff(m.end);return `<li><span>${esc(nm(d.mid))}${dl<0?` <span class="tag bad">${t('left')(dl)}</span>`:m.due?` <span class="tag bad">${t('due')(egp(m.due))}</span>`:''}</span><span class="note">${fmtT(d.tm)}</span></li>`}).join('')}</ul>`;
+  const sel=document.getElementById('dm'),dw=document.getElementById('dw');
+  const warn=()=>{const i=+sel.value,m=S.mem[i],dl=diff(m.end),inT=S.door.find(d=>d.mid===i);
+    dw.innerHTML=(dl<0?`<div class="warnbox">${t('expW')(dlong(m.end))}</div>`:'')+(m.due?`<div class="warnbox">${t('dueW')(egp(m.due))}</div>`:'')+(inT?`<div class="okbox">${t('already')(fmtT(inT.tm))}</div>`:'')};
+  if(deskSel!=null)sel.value=String(deskSel);sel.onchange=()=>{deskSel=+sel.value;deskMsg=null;panelD()};warn();
+  document.getElementById('dgo').onclick=()=>{const i=+sel.value;S.door.unshift({tm:nowMin(),mid:i});S.mem[i].seen=0;deskMsg=i;deskSel=i;save();renderD()};
+  p.onclick=null;
+}
+document.getElementById('reset').onclick=()=>{S=seed();save();selC=null;selP=null;deskMsg=null;flash=null;renderD()};
+
+function route(){
+  const d=location.hash==='#dashboard';
+  document.getElementById('vBook').classList.toggle('hide',d);
+  document.getElementById('vDash').classList.toggle('hide',!d);
+  document.getElementById('tb').classList.toggle('on',!d);
+  document.getElementById('td').classList.toggle('on',d);
+  cxArm=null;
+  d?renderD():renderB();
+}
+window.addEventListener('hashchange',route);
+applyLang();
+route();
+}
+</script>
+</body>
+</html>
