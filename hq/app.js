@@ -821,7 +821,7 @@ function ftLabel(name, mime) {
 function bytes(n) { if (n == null) return ''; const u = ['B', 'KB', 'MB', 'GB']; let i = 0; n = +n; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(n < 10 ? 1 : 0) : n) + ' ' + u[i]; }
 
 // ---------- leads list (Instagram + WhatsApp only) ----------
-const reachable = d => !!(safeUrl(d.instagram) && waLink(d.whatsapp));
+const reachable = d => !!(safeUrl(d.instagram) || waLink(d.whatsapp));
 VIEWS.reach = v => {
   S.rf = S.rf || {q: '', kind: 'all'};
   const all = deals().filter(d => d.stage !== 'lost');
