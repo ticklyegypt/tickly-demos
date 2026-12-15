@@ -418,7 +418,7 @@ function kpi(icon, tone, label, value, small, onclick) { return h('div.card.kpi'
 VIEWS.home = v => {
   const g = goal(), m = mrr(), name = (set('profile') || {}).name || '';
   const left = Math.max(0, g.monthly - m), daysLeft = Math.max(0, Math.round((new Date(g.by + 'T12:00:00') - new Date()) / 86400000));
-  v.append(h('div.hello', h('div', h('h2', greet() + (name ? ', ' + name : '') + ' 👋'), h('p', briefText())),
+  v.append(h('div.hello', h('div', h('h2', greet() + (name ? (lang === 'ar' ? '، ' : ', ') + name : '') + ' 👋'), h('p', briefText())),
     h('div', {style: {display: 'flex', gap: '8px', flexWrap: 'wrap'}}, h('button.btn.pri', {type: 'button', onclick: openFocus}, ic('zap'), T.outreach), h('button.btn', {type: 'button', onclick: () => newDeal()}, ic('plus'), T.newDeal))));
   const ring = h('div.ring', ringSvg(), h('div.in', h('b.num.ring-pct', '0%'), h('span', T.ofGoal)));
   const grid = h('div.grid.g-home');
@@ -476,7 +476,7 @@ VIEWS.home = v => {
     countUp(ring.querySelector('.ring-pct'), Math.round(pct * 100), '%');
   }, 80));
 };
-function countUp(el, to, suf) { if (!el) return; const t0 = performance.now(), d = 1300; (function f(t) { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + (suf || ''); if (k < 1) requestAnimationFrame(f); })(t0); }
+function countUp(el, to, suf) { if (!el) return; const t0 = performance.now(), d = 1300; (function f(t) { const k = Math.max(0, Math.min(1, (t - t0) / d)), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + (suf || ''); if (k < 1) requestAnimationFrame(f); })(t0); }
 function actIcon(k) { return {note: 'note', dm: 'send', reply: 'msg', call: 'phone', meeting: 'users', stage: 'trend', form: 'form', followup: 'clock', payment: 'money', demo: 'eye'}[k] || 'note'; }
 async function followedUp(d) { await save('deals', d, {next_at: addDays(today(), 3)}); await logAct(d.id, 'followup', T.fuSent); toast(T.fuDone); render(); refreshDrawer(); }
 
@@ -528,7 +528,7 @@ VIEWS.sales = v => {
   const kinds = Array.from(new Set(deals().map(d => d.kind)));
   const q = h('input.field', {type: 'search', placeholder: T.filter, value: S.f.q, 'aria-label': T.filter, oninput: e => { S.f.q = e.target.value; drawBoard(); }});
   v.append(h('div.bar', q,
-    h('div.seg', {role: 'group'}, ['all'].concat(kinds).map(k => h('button', {type: 'button', 'aria-pressed': String(S.f.kind === k), onclick: () => { S.f.kind = k; render(); }}, k === 'all' ? T.allKinds : T.kinds[k]))),
+    h('div.seg.kinds', {role: 'group'}, ['all'].concat(kinds).map(k => h('button', {type: 'button', 'aria-pressed': String(S.f.kind === k), onclick: () => { S.f.kind = k; render(); }}, k === 'all' ? T.allKinds : T.kinds[k]))),
     h('button.btn.sm', {type: 'button', 'aria-pressed': String(S.f.lost), onclick: () => { S.f.lost = !S.f.lost; render(); }}, S.f.lost ? ic('check') : null, T.showLost),
     h('div.sp'), h('small.mute.hide-s', T.dragHint),
     h('button.btn.pri.sm', {type: 'button', onclick: () => newDeal()}, ic('plus'), T.newDeal)));

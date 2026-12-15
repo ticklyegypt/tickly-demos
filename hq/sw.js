@@ -1,6 +1,6 @@
 // Tickly HQ: keeps only the app's own files for a fast start. Never stores data or files from the database.
-const C = 'tkhq-v1';
-const SHELL = ['./', 'index.html', 'hq.css?v=1', 'i18n.js?v=1', 'data.js?v=1', 'app.js?v=1', 'icon-192.png'];
+const C = 'tkhq-v2';
+const SHELL = ['./', 'index.html', 'hq.css?v=2', 'i18n.js?v=1', 'data.js?v=1', 'app.js?v=2', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
