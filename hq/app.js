@@ -831,8 +831,8 @@ VIEWS.reach = v => {
   const list = h('div.leads');
   const q = h('input.field', {type: 'search', placeholder: T.filter, value: S.rf.q, 'aria-label': T.filter, oninput: e => { S.rf.q = e.target.value; draw(); }});
   v.append(h('div.bar', q, h('div.seg.kinds', {role: 'group'}, ['all'].concat(kinds).map(k => h('button', {type: 'button', 'aria-pressed': String(S.rf.kind === k), onclick: () => { S.rf.kind = k; render(); }}, k === 'all' ? T.allKinds : T.kinds[k] || k)))),
-    h('p.mute.reach-sub', T.reachSub(ok.length)), list,
-    all.length > ok.length ? h('p.mute.reach-foot', ic('info'), ' ', T.reachHidden(all.length - ok.length)) : null);
+    h('p.mute.reach-sub', T.reachSub(ok.length)), list);
+  if (all.length > ok.length) v.append(h('p.mute.reach-foot', ic('info'), ' ', T.reachHidden(all.length - ok.length)));
   function draw() {
     clear(list);
     const qq = S.rf.q.trim().toLowerCase();
