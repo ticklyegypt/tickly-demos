@@ -144,7 +144,7 @@ function demoUrl(k, embed) { return `demo/${k}/?lang=${lang}${embed ? '&embed=1'
 function renderDemo() {
   $('#dtabs').innerHTML = DEMOS.map(k => `<button type="button" class="tpill" role="tab" data-dk="${k}" aria-pressed="${k === demoKey}" aria-selected="${k === demoKey}">${TK.icon(k, 18)}${esc(T[k][lang].label)}</button>`).join('');
   $('#full').href = demoUrl(demoKey, false);
-  $('#dname').textContent = T[demoKey][lang].label;
+  const dn = $('#dname'); if (dn) dn.textContent = T[demoKey][lang].label;
   const soon = $('#soon');
   if (!T[S.type].demo) { soon.hidden = false; soon.textContent = lang === 'ar' ? `ديمو ${T[S.type].ar.short} جاي قريب. نفس الفكرة بالظبط، والصفحة اللي فوق هي شكلها.` : `A ${T[S.type].en.short.toLowerCase()} demo is coming soon. It works the same way, and the page at the top shows how it looks.`; }
   else soon.hidden = true;
