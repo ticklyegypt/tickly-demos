@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-tar="تيكلي · أنظمة حجز لأماكن القاهرة" data-ten="Tickly · Booking systems for Cairo businesses">
+<html lang="ar" dir="rtl" data-tar="تيكلي · صفحة حجز باسم مكانك" data-ten="Tickly · A booking page in your name">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تيكلي · أنظمة حجز لأماكن القاهرة</title>
-<meta name="description" content="Tickly builds a booking page in your business's name and an owner dashboard, in Arabic and English. Try the live demos for padel clubs, gyms and study spaces.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تيكلي · صفحة حجز باسم مكانك</title>
+<meta name="description" content="Tickly builds a booking page in your business's name and an owner dashboard, in Arabic and English. Type your place's name and see your own booking page now.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tickly · Booking systems for Cairo businesses">
-<meta property="og:description" content="A booking page in your name and an owner dashboard. Try the live demos.">
+<meta property="og:title" content="Tickly · See your own booking page now">
+<meta property="og:description" content="Type your place's name and see your booking page on a phone. Try the live demos.">
 <meta property="og:image" content="https://ticklyegypt.github.io/tickly-demos/assets/og.png">
 <meta property="og:url" content="https://ticklyegypt.github.io/tickly-demos/">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,196 +15,130 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
-<style>
-:root{--o:#ff5b24;--od:#e0461a;--bg:#16181d;--bg2:#1c1f25;--card:#20232a;--ink:#f3f1ee;--mute:#a7abb4;--line:#2e3139;--lime:#c6ea2c}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-[lang=ar] body{font-family:Cairo,Inter,system-ui,sans-serif}
-[lang=ar] .en,[lang=en] .ar{display:none!important}
-h1,h2,h3{margin:0;line-height:1.1;font-family:Sora,Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
-[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{font-family:Cairo,sans-serif;letter-spacing:0;line-height:1.35}
-h1{font-size:clamp(36px,6vw,64px)}
-h2{font-size:clamp(26px,3.6vw,40px)}
-h3{font-size:20px}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--o);outline-offset:3px}
-.band{padding-inline:max(5vw,18px)}
-.wrap{max-width:1160px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600;transition:background .15s,border-color .15s}
-.btn.p{background:var(--o);color:#fff}
-.btn.p:hover{background:var(--od)}
-.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.g:hover{border-color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
-.logo b{font-family:Sora,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.03em}
-.hnav{display:flex;align-items:center;gap:10px}
-.hnav a.small{display:none}
-@media(min-width:700px){.hnav a.small{display:inline-flex;min-height:44px;padding:6px 16px;font-size:15px}}
-.lng{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer}
-.hero{padding-block:clamp(56px,9vw,120px);background:radial-gradient(ellipse 70% 60% at 85% 0%,rgba(255,91,36,.22),transparent 70%),radial-gradient(ellipse 50% 50% at 0% 100%,rgba(255,91,36,.08),transparent 70%)}
-[dir=rtl] .hero{background:radial-gradient(ellipse 70% 60% at 15% 0%,rgba(255,91,36,.22),transparent 70%),radial-gradient(ellipse 50% 50% at 100% 100%,rgba(255,91,36,.08),transparent 70%)}
-.kick{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--o);margin-bottom:20px}
-.kick i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(198,234,44,.18)}
-.hero h1 em{font-style:normal;color:var(--o)}
-.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:20px;max-width:36em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--mute);font-size:15px}
-.trust span{display:inline-flex;align-items:center;gap:7px}
-.trust span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--o)}
-section{padding-block:clamp(56px,7vw,96px)}
-.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:32px}
-.shead p{color:var(--mute);max-width:32em}
-.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:900px){.demos{grid-template-columns:minmax(0,1fr)}}
-.demo{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s}
-.demo:hover{transform:translateY(-4px);border-color:var(--o)}
-.thumb{height:178px;padding:18px;display:flex;align-items:flex-end;direction:ltr}
-.thumb .mock{width:100%;background:#fff;border-radius:14px;padding:10px;display:grid;gap:5px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
-.mock .row{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:4px;font:600 9px Inter,sans-serif;color:#889}
-.mock .row b{height:20px;border-radius:5px;border:1px solid #e5e9ee}
-.mock .row b.x{background:repeating-linear-gradient(135deg,#eef1f5 0 4px,#fff 4px 7px)}
-.mock .row span{padding-top:5px}
-.t-padel{background:linear-gradient(135deg,#1763a8,#0c3e6e)}.t-padel b.s{background:var(--lime);border-color:var(--lime)}
-.t-gym{background:linear-gradient(135deg,#2a2d35,#121318)}.t-gym b.s{background:#ff5b24;border-color:#ff5b24}
-.t-study{background:linear-gradient(135deg,#2f6b55,#173a2e)}.t-study b.s{background:#8fd3b6;border-color:#8fd3b6}
-.dbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tag{font-size:13px;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.06em}
-[lang=ar] .tag{letter-spacing:0}
-.dbody p{color:var(--mute);font-size:16px}
-.go{margin-top:auto;padding-top:10px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
-.go:after{content:"→";color:var(--o);transition:transform .2s}
-[dir=rtl] .go:after{content:"←"}
-.demo:hover .go:after{transform:translateX(4px)}
-[dir=rtl] .demo:hover .go:after{transform:translateX(-4px)}
-.tip{margin-top:20px;background:var(--bg2);border:1px dashed var(--line);border-radius:18px;padding:14px 18px;color:var(--mute);font-size:15px}
-.alt{background:var(--bg2)}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.types{grid-template-columns:minmax(0,1fr)}}
-.type{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:border-color .2s}
-.type:hover{border-color:var(--o)}
-.ico{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,91,36,.12);display:grid;place-items:center}
-.type b{display:block;font-size:17px}
-.type small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
-.type .arr{margin-inline-start:auto;color:var(--o);font-size:20px}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
-.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.f svg{display:block;margin-bottom:12px}
-.f p{color:var(--mute);font-size:16px;margin-top:6px}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
-.steps li{counter-increment:s;border-top:2px solid var(--o);padding-top:16px}
-.steps li:before{content:counter(s);font-family:Sora,sans-serif;font-weight:800;font-size:32px;color:var(--o);display:block}
-.steps p{color:var(--mute);margin-top:4px}
-.cta{background:var(--o);color:#fff;border-radius:30px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
-@media(max-width:820px){.cta{grid-template-columns:minmax(0,1fr)}}
-.cta p{opacity:.92;margin-top:12px;font-size:18px}
-.cta .btns{display:flex;flex-direction:column;gap:12px}
-.cta .btn.w{background:#fff;color:var(--o)}
-.cta .btn.w:hover{background:#fff3ee}
-.cta .btn.o{border:1.5px solid rgba(255,255,255,.6);color:#fff}
-.cta .btn.o:hover{border-color:#fff}
-.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.social a{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.14);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;font-weight:600}
-.social a:hover{background:rgba(0,0,0,.24)}
-footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
-footer .logo b{font-size:18px;color:var(--ink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/home.css?v=20261215">
 </head>
 <body>
-<header class="band"><div class="wrap">
-<a class="logo" href="./" aria-label="Tickly"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a>
-<div class="hnav">
-<a class="btn p small" href="#contact"><span class="ar">كلّمنا</span><span class="en">Contact us</span></a>
-<button class="lng" id="lng" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">عربي</span></button>
-</div>
+<header class="top band"><div class="wrap">
+<a class="logo" href="./" aria-label="Tickly"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a>
+<nav class="nav">
+<a class="hide-s" href="#demo"><span class="ar">جرّب ديمو</span><span class="en">Try a demo</span></a>
+<a class="hide-s" href="work/"><span class="ar">شغلنا</span><span class="en">Our work</span></a>
+<button class="lng" id="lng" type="button" aria-label="Change language"><span class="ar">English</span><span class="en">عربي</span></button>
+<a class="btn p" href="#start" data-open><span class="ar">ابدأ</span><span class="en">Start</span></a>
+</nav>
 </div></header>
 
 <main>
-<div class="hero band"><div class="wrap">
-<span class="kick"><i></i><span class="ar">أنظمة حجز لأماكن القاهرة</span><span class="en">Booking systems for Cairo businesses</span></span>
-<h1><span class="ar">حجوزات مكانك كلها <em>في مكان واحد.</em></span><span class="en">All your bookings, <em>in one place.</em></span></h1>
-<p class="lead"><span class="ar">تيكلي بيعملك صفحة حجز باسم مكانك ولوحة تحكم ليك ولفريقك. عملاؤك يحجزوا من الموبايل في ثواني، وانت تشوف كل حجز وكل جنيه من غير مكالمات ولا ورق.</span><span class="en">Tickly builds a booking page in your business's name and a dashboard for you and your team. Customers book from their phone in seconds, and you see every booking and every pound without the calls or the paper.</span></p>
-<div class="ctas">
-<a class="btn p" href="#demos"><span class="ar">جرّب الديمو بنفسك</span><span class="en">Try a live demo</span></a>
-<a class="btn g" href="https://wa.me/201555277994" data-wa-ar="أهلاً، عايز أعرف أكتر عن تيكلي لمكاني." data-wa-en="Hi, I'd like to know more about Tickly for my business." target="_blank" rel="noopener"><span class="ar">كلّمنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
+<section class="hero band" id="top"><div class="wrap">
+<div class="iam"><span class="ar">مكانك إيه؟</span><span class="en">What kind of place do you have?</span></div>
+<div class="types-bar" id="types" role="group" aria-label="Business type"></div>
+<div class="hgrid">
+<div>
+<span class="kick"><span class="ar">أول مرة في مصر: شوف صفحتك قبل ما تدفع حاجة</span><span class="en">A first in Egypt: see your page before you pay anything</span></span>
+<h1 id="h1" style="margin-top:14px"></h1>
+<p class="lead" id="lead"></p>
+<div class="try">
+<label for="nm"><i></i><span class="ar">شوف صفحتك دلوقتي</span><span class="en">See yours now</span></label>
+<div class="row">
+<input class="in" id="nm" maxlength="60" autocomplete="organization" data-ph-ar="اكتب اسم مكانك" data-ph-en="Type your place's name">
+<a class="btn p" href="#start" id="make"><span class="ar">خليها حقيقية</span><span class="en">Make it real</span> <span class="flip" aria-hidden="true">→</span></a>
 </div>
-<div class="trust"><span><span class="ar">من غير أبلكيشن</span><span class="en">No app to download</span></span><span><span class="ar">عربي وإنجليزي</span><span class="en">Arabic and English</span></span><span><span class="ar">جاهز في حوالي أسبوع</span><span class="en">Ready in about a week</span></span></div>
+<div class="cols" id="hcols"><span><span class="ar">اللون:</span><span class="en">Colour:</span></span></div>
+<small><span class="ar">جرّب ببلاش. مفيش حاجة بتتبعت غير لما تدوس إرسال.</span><span class="en">Free to try. Nothing is sent until you press Send.</span></small>
+</div>
+</div>
+<div class="stage">
+<div class="device float"><div class="scr" id="hero-phone"></div></div>
+<div class="note"><b><span class="ar">دي صفحتك</span><span class="en">This is your page</span></b><span class="ar">دوس على ميعاد وبعدين احجز.</span><span class="en">Tap a time, then Book.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="story" id="story" aria-label="Before and after">
+<div class="pin"><div class="wrap band">
+<div class="scopy">
+<span class="phase" id="ph"></span>
+<div><span class="clock" id="clk">6:00 PM</span></div>
+<h2 id="sh"></h2>
+<p id="sp"></p>
+<div class="meter"><div><b id="m1">0</b><small id="m1l"></small></div><div><b id="m2">0</b><small id="m2l"></small></div></div>
+</div>
+<div style="display:grid;place-items:center"><div class="device"><div class="scr" id="chat"></div></div></div>
 </div></div>
+</section>
 
-<section class="band" id="demos"><div class="wrap">
-<div class="shead">
-<h2><span class="ar">ديمو شغّال، جرّبه دلوقتي</span><span class="en">Live demos you can try now</span></h2>
-<p><span class="ar">احجز كأنك عميل، وبعدين افتح لوحة صاحب المكان وشوف الحجز وصل إزاي.</span><span class="en">Book as a customer, then open the owner's dashboard and watch the booking arrive.</span></p>
+<section class="band" id="demo"><div class="wrap demo-grid">
+<div class="rv">
+<span class="kick"><span class="ar">ديمو حقيقي، مش صورة</span><span class="en">A real demo, not a picture</span></span>
+<h2 style="margin-top:12px"><span class="ar">العب بيه بنفسك</span><span class="en">Play with it yourself</span></h2>
+<p class="mute" style="margin-top:14px;font-size:18px"><span class="ar">ده نفس النظام اللي بنبنيه لكل مكان، ببيانات تجريبية. احجز، الغي، وشوف لوحة التحكم.</span><span class="en">This is the same system we build for every place, with sample data. Book, cancel, and look at the dashboard.</span></p>
+<div class="dtabs" id="dtabs" role="tablist"></div>
+<ol class="dsteps">
+<li><span><b><span class="ar">اختار ميعاد واحجز</span><span class="en">Pick a time and book</span></b><span class="ar">زي ما عميلك هيعمل بالظبط.</span><span class="en">Exactly like your customer would.</span></span></li>
+<li><span><b><span class="ar">افتح لوحة التحكم</span><span class="en">Open the dashboard</span></b><span class="ar">الحجز بيظهر عندك في ساعتها.</span><span class="en">The booking shows up for you right away.</span></span></li>
+<li><span><b><span class="ar">غيّر اللغة</span><span class="en">Switch the language</span></b><span class="ar">كل حاجة عربي وإنجليزي.</span><span class="en">Everything works in Arabic and English.</span></span></li>
+</ol>
+<p class="soon" id="soon" hidden></p>
 </div>
-<div class="demos">
-<a class="demo" href="demo/padel/">
-<div class="thumb t-padel"><div class="mock"><div class="row"><span>6 PM</span><b></b><b class="x"></b><b></b><b class="x"></b></div><div class="row"><span>7 PM</span><b class="x"></b><b class="s"></b><b></b><b></b></div><div class="row"><span>8 PM</span><b></b><b class="x"></b><b class="x"></b><b></b></div></div></div>
-<div class="dbody"><span class="tag"><span class="ar">ملاعب بادل</span><span class="en">Padel club</span></span><h3><span class="ar">احجز ملعب في 30 ثانية</span><span class="en">Book a court in 30 seconds</span></h3><p><span class="ar">اللاعب يختار اليوم والملعب والساعة. صاحب النادي يشوف جدول الملاعب، الحجوزات، المدفوع، والإيراد.</span><span class="en">Players pick a day, court and hour. The owner sees the court grid, bookings, payments and revenue.</span></p><span class="go"><span class="ar">افتح الديمو</span><span class="en">Open the demo</span></span></div>
-</a>
-<a class="demo" href="demo/gym/">
-<div class="thumb t-gym"><div class="mock"><div class="row"><span>7 AM</span><b class="s"></b><b></b><b class="x"></b><b></b></div><div class="row"><span>6 PM</span><b></b><b class="x"></b><b class="s"></b><b class="x"></b></div><div class="row"><span>8 PM</span><b class="x"></b><b></b><b></b><b class="s"></b></div></div></div>
-<div class="dbody"><span class="tag"><span class="ar">جيمات</span><span class="en">Gym</span></span><h3><span class="ar">كلاسات وجلسات برايفت</span><span class="en">Classes and personal training</span></h3><p><span class="ar">الأعضاء يحجزوا كلاس بعدد محدود أو جلسة PT. اللوحة فيها الحضور، جداول الكوتشز، والاشتراكات اللي قربت تخلص.</span><span class="en">Members book limited-spot classes or PT sessions. The dashboard shows attendance, coach schedules and memberships running out.</span></p><span class="go"><span class="ar">افتح الديمو</span><span class="en">Open the demo</span></span></div>
-</a>
-<a class="demo" href="demo/study/">
-<div class="thumb t-study"><div class="mock"><div class="row"><span>10 AM</span><b class="s"></b><b class="s"></b><b></b><b></b></div><div class="row"><span>2 PM</span><b class="x"></b><b></b><b class="s"></b><b></b></div><div class="row"><span>6 PM</span><b class="x"></b><b class="x"></b><b></b><b class="s"></b></div></div></div>
-<div class="dbody"><span class="tag"><span class="ar">أماكن مذاكرة وكوورك</span><span class="en">Study space</span></span><h3><span class="ar">كراسي بالساعة وغرف للمجموعات</span><span class="en">Seats by the hour, rooms for groups</span></h3><p><span class="ar">الزوار يحجزوا كرسي في القاعة أو غرفة كاملة. اللوحة فيها الكراسي المشغولة كل ساعة، الحضور، والمدفوعات.</span><span class="en">Visitors book a seat in the hall or a whole room. The dashboard shows seats taken each hour, check-ins and payments.</span></p><span class="go"><span class="ar">افتح الديمو</span><span class="en">Open the demo</span></span></div>
-</a>
-</div>
-<p class="tip"><span class="ar">الديمو ببيانات تجريبية، وبيشتغل على الموبايل والكمبيوتر. جرّب تحجز براحتك، مفيش حاجة بتتبعت لحد.</span><span class="en">The demos use sample data and work on phone and desktop. Book as much as you like; nothing is sent to anyone.</span></p>
-</div></section>
-
-<section class="band alt" id="types"><div class="wrap">
-<div class="shead">
-<h2><span class="ar">معمول لنوع مكانك</span><span class="en">Made for your kind of business</span></h2>
-<p><span class="ar">اختار نوع مكانك وشوف تيكلي هيعملك إيه بالظبط.</span><span class="en">Pick your kind of business and see exactly what Tickly does for it.</span></p>
-</div>
-<div class="types">
-<a class="type" href="for/padel/"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="9" r="6"/><path d="M14.2 13.2 20 19"/><circle cx="19" cy="6" r="1.6" fill="#ff5b24"/></svg></span><span><b><span class="ar">ملاعب البادل</span><span class="en">Padel courts</span></b><small><span class="ar">ملاعب محجوزة ومدفوعة</span><span class="en">Courts booked and paid</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
-<a class="type" href="for/gyms/"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><span><b><span class="ar">الجيمات</span><span class="en">Gyms</span></b><small><span class="ar">كلاسات، PT، واشتراكات</span><span class="en">Classes, PT and memberships</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
-<a class="type" href="for/study-spaces/"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18V9h14v9M9 9V6h6v3"/></svg></span><span><b><span class="ar">أماكن المذاكرة والكوورك</span><span class="en">Study and coworking spaces</span></b><small><span class="ar">كراسي وغرف بالساعة</span><span class="en">Seats and rooms by the hour</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
-<a class="type" href="for/clinics/"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span><b><span class="ar">العيادات</span><span class="en">Clinics</span></b><small><span class="ar">مواعيد منظمة وخط أهدى</span><span class="en">Appointments in order</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
-<a class="type" href="for/salons/"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></span><span><b><span class="ar">الصالونات والباربر</span><span class="en">Salons and barbers</span></b><small><span class="ar">كل كرسي مليان في ميعاده</span><span class="en">Every chair busy, on time</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
-<a class="type" href="for/academies/"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b><span class="ar">الأكاديميات</span><span class="en">Academies</span></b><small><span class="ar">مجموعات واشتراكات متحصّلة</span><span class="en">Groups and fees collected</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
-</div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="shead"><h2><span class="ar">إيه اللي بتاخده</span><span class="en">What you get</span></h2></div>
-<div class="feat">
-<div class="f"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="ar">صفحة حجز باسمك</span><span class="en">A booking page in your name</span></h3><p><span class="ar">لوجو مكانك، مواعيدك، وأسعارك. عملاؤك يفتحوا اللينك ويحجزوا من غير تسجيل.</span><span class="en">Your logo, hours and prices. Customers open the link and book with no sign-up.</span></p></div>
-<div class="f"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="ar">لوحة تحكم ليك ولفريقك</span><span class="en">A dashboard for you and your team</span></h3><p><span class="ar">كل الحجوزات، مين دفع ومين لأ، وإجمالي اليوم والأسبوع.</span><span class="en">Every booking, who paid and who hasn't, and the day's and week's totals.</span></p></div>
-<div class="f"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="ar">مفيش حجز مرتين</span><span class="en">No double bookings</span></h3><p><span class="ar">الأماكن الفاضية بتظهر لحظة بلحظة، فالميعاد ما يتحجزش مرتين.</span><span class="en">Free slots update live, so the same slot can't be booked twice.</span></p></div>
-<div class="f"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="ar">عربون على إنستاباي</span><span class="en">InstaPay deposits</span></h3><p><span class="ar">العميل يدفع عربون يثبّت الحجز، وانت تعلّمه مدفوع من اللوحة.</span><span class="en">Customers send a deposit to hold the booking, and you mark it paid on the dashboard.</span></p></div>
-<div class="f"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="ar">تأكيد على واتساب</span><span class="en">WhatsApp confirmations</span></h3><p><span class="ar">رسالة جاهزة بالميعاد والتفاصيل تبعتها للعميل من رقمك.</span><span class="en">A ready message with the time and details, sent to the customer from your number.</span></p></div>
-<div class="f"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="ar">سعر في المتناول</span><span class="en">Affordable monthly plans</span></h3><p><span class="ar">باقات شهرية بسيطة، وباقات مخصوصة للأماكن الأكبر. مش محتاج فلوس كتير تبدأ.</span><span class="en">Simple monthly plans, and custom plans for bigger setups. You don't need a lot to start.</span></p></div>
+<div class="demo-dev">
+<div class="device"><div class="scr" id="dscr">
+<button type="button" class="dstart" id="dstart"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b><span class="ar">دوس عشان تشغّل الديمو</span><span class="en">Tap to start the demo</span></b><small id="dname"></small></button>
+</div></div>
+<div style="text-align:center"><a class="full" id="full" href="demo/padel/" target="_blank" rel="noopener"><span class="ar">افتحه في صفحة كاملة ↗</span><span class="en">Open it full screen ↗</span></a></div>
 </div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-<div class="shead"><h2><span class="ar">بنبدأ إزاي؟</span><span class="en">How we get you started</span></h2></div>
-<ol class="steps">
-<li><b><span class="ar">بتبعتلنا التفاصيل</span><span class="en">You send us the details</span></b><p><span class="ar">مواعيدك، أسعارك، ولوجو مكانك.</span><span class="en">Your hours, prices and logo.</span></p></li>
-<li><b><span class="ar">بنجهّز كل حاجة</span><span class="en">We set everything up</span></b><p><span class="ar">صفحة الحجز ولوحة التحكم، في حوالي أسبوع.</span><span class="en">Your booking page and dashboard, in about a week.</span></p></li>
-<li><b><span class="ar">تبعت اللينك لعملائك</span><span class="en">You share your link</span></b><p><span class="ar">في البايو، على واتساب، وعلى باب المكان. والحجوزات تبدأ توصل.</span><span class="en">In your bio, on WhatsApp and at your door. Bookings start coming in.</span></p></li>
-</ol>
+<div class="shead rv">
+<h2><span class="ar">معمول لنوع مكانك</span><span class="en">Made for your kind of business</span></h2>
+<p><span class="ar">أي مكان بياخد حجوزات. اختار نوعك وشوف تيكلي هيعملك إيه بالظبط.</span><span class="en">Any place that takes bookings. Pick yours and see exactly what Tickly does for it.</span></p>
+</div>
+<div class="types rv">
+<a class="type" href="for/padel/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="9" r="6"/><path d="M14.2 13.2 20 19"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg></span><span><b><span class="ar">ملاعب البادل</span><span class="en">Padel courts</span></b><small><span class="ar">ملاعب محجوزة ومدفوعة</span><span class="en">Courts booked and paid</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+<a class="type" href="for/gyms/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><span><b><span class="ar">الجيمات</span><span class="en">Gyms</span></b><small><span class="ar">كلاسات، PT، واشتراكات</span><span class="en">Classes, PT and memberships</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+<a class="type" href="for/study-spaces/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18V9h14v9M9 9V6h6v3"/></svg></span><span><b><span class="ar">أماكن المذاكرة والكوورك</span><span class="en">Study and coworking spaces</span></b><small><span class="ar">كراسي وغرف بالساعة</span><span class="en">Seats and rooms by the hour</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+<a class="type" href="for/clinics/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span><b><span class="ar">العيادات</span><span class="en">Clinics</span></b><small><span class="ar">مواعيد منظمة وخط أهدى</span><span class="en">Appointments in order</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+<a class="type" href="for/salons/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></span><span><b><span class="ar">الصالونات والباربر</span><span class="en">Salons and barbers</span></b><small><span class="ar">كل كرسي مليان في ميعاده</span><span class="en">Every chair busy, on time</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+<a class="type" href="for/academies/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b><span class="ar">الأكاديميات</span><span class="en">Academies</span></b><small><span class="ar">مجموعات واشتراكات متحصّلة</span><span class="en">Groups and fees collected</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="shead rv"><h2><span class="ar">إيه اللي بتاخده</span><span class="en">What you get</span></h2></div>
+<div class="feat">
+<div class="f rv big"><span class="n">01</span><h3><span class="ar">صفحة حجز باسمك</span><span class="en">A booking page in your name</span></h3><p><span class="ar">لوجو مكانك، مواعيدك، وألوانك. عملاؤك يفتحوا اللينك ويحجزوا من غير تسجيل.</span><span class="en">Your logo, hours and colours. Customers open the link and book with no sign-up.</span></p></div>
+<div class="f rv"><span class="n">02</span><h3><span class="ar">لوحة تحكم ليك ولفريقك</span><span class="en">A dashboard for you and your team</span></h3><p><span class="ar">كل الحجوزات، مين دفع ومين لأ، وإجمالي اليوم والأسبوع.</span><span class="en">Every booking, who paid and who hasn't, and the day's and week's totals.</span></p></div>
+<div class="f rv"><span class="n">03</span><h3><span class="ar">مفيش حجز مرتين</span><span class="en">No double bookings</span></h3><p><span class="ar">الأماكن الفاضية بتظهر لحظة بلحظة، فالميعاد ما يتحجزش مرتين.</span><span class="en">Free slots update live, so the same slot can't be booked twice.</span></p></div>
+<div class="f rv"><span class="n">04</span><h3><span class="ar">عربون على إنستاباي</span><span class="en">InstaPay deposits</span></h3><p><span class="ar">العميل يدفع عربون يثبّت الحجز، وانت تعلّمه مدفوع من اللوحة.</span><span class="en">Customers send a deposit to hold the booking, and you mark it paid on the dashboard.</span></p></div>
+<div class="f rv"><span class="n">05</span><h3><span class="ar">تأكيد على واتساب</span><span class="en">WhatsApp confirmations</span></h3><p><span class="ar">رسالة جاهزة بالميعاد والتفاصيل تبعتها للعميل من رقمك.</span><span class="en">A ready message with the time and details, sent to the customer from your number.</span></p></div>
+<div class="f rv"><span class="n">06</span><h3><span class="ar">سعر في المتناول</span><span class="en">Affordable monthly plans</span></h3><p><span class="ar">باقات شهرية بسيطة، وباقات مخصوصة للأماكن الأكبر. مش محتاج فلوس كتير تبدأ.</span><span class="en">Simple monthly plans, and custom plans for bigger setups. You don't need a lot to start.</span></p></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="shead rv">
+<h2><span class="ar">شغل حقيقي</span><span class="en">Real work</span></h2>
+<p><span class="ar">أنظمة بنيناها وشغّالة كل يوم. الأرقام والأسماء اللي في الصور تجريبية.</span><span class="en">Systems we built that run every day. Numbers and names in the pictures are samples.</span></p>
+</div>
+<div class="wk rv">
+<a class="wcard" href="work/#spaceco"><div class="pic sc"><img src="assets/work/sc-booking-phone.webp" alt="" loading="lazy"><img src="assets/work/sc-dashboard-phone.webp" alt="" loading="lazy"></div><div class="body"><small><span class="ar">مساحة عمل · الشروق</span><span class="en">Coworking space · Sherouk City</span></small><h3>SpaceCo Workspace</h3><p><span class="ar">صفحة حجز أونلاين ونظام إدارة كامل للفريق والمالك.</span><span class="en">An online booking page and a full system for the staff and the owner.</span></p></div></a>
+<a class="wcard" href="work/#sisies"><div class="pic sis"><img src="assets/work/sis-home.webp" alt="" loading="lazy"><img src="assets/work/sis-sell.webp" alt="" loading="lazy"></div><div class="body"><small><span class="ar">بوتيك ملابس · القاهرة</span><span class="en">Clothing boutique · Cairo</span></small><h3>Sisies</h3><p><span class="ar">أبلكيشن بيع على الموبايل: بيع، أوردرات، وبازارات.</span><span class="en">A phone sales app: selling, orders and bazaars.</span></p></div></a>
+</div>
 </div></section>
 
 <section class="band" id="contact"><div class="wrap">
-<div class="cta">
-<div>
-<h2><span class="ar">عايز تشوفه على مكانك؟</span><span class="en">Want to see it for your place?</span></h2>
-<p><span class="ar">ابعتلنا وقولنا نوع مكانك، ونفرّجك على ديمو باسمك.</span><span class="en">Message us with your kind of business and we'll show you a demo in your name.</span></p>
+<div class="shead rv"><h2><span class="ar">بنبدأ إزاي؟</span><span class="en">How we get you started</span></h2></div>
+<ol class="steps rv">
+<li><b><span class="ar">بتبعتلنا التفاصيل</span><span class="en">You send us the details</span></b><p><span class="ar">من الفورم هنا في دقايق: مواعيدك ولوجو مكانك.</span><span class="en">Through the form right here in minutes: your hours and logo.</span></p></li>
+<li><b><span class="ar">بنجهّز كل حاجة</span><span class="en">We set everything up</span></b><p><span class="ar">صفحة الحجز ولوحة التحكم، في حوالي أسبوع.</span><span class="en">Your booking page and dashboard, in about a week.</span></p></li>
+<li><b><span class="ar">تبعت اللينك لعملائك</span><span class="en">You share your link</span></b><p><span class="ar">في البايو، على واتساب، وعلى باب المكان. والحجوزات تبدأ توصل.</span><span class="en">In your bio, on WhatsApp and at your door. Bookings start coming in.</span></p></li>
+</ol>
+<div class="cta rv">
+<div style="position:relative;z-index:1">
+<h2><span class="ar">جاهز تشوف صفحتك بجد؟</span><span class="en">Ready for your real page?</span></h2>
+<p><span class="ar">ابعتلنا التفاصيل من هنا، أو كلّمنا ونسألك احنا.</span><span class="en">Send us the details here, or talk to us and we ask the questions.</span></p>
 <div class="social">
 <a href="https://instagram.com/ticklyegypt" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
 <a href="https://facebook.com/ticklyegypt" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H16l.6-4h-3.1V8.9c0-.6.3-.9.9-.9z"/></svg>Facebook</a>
@@ -213,27 +147,35 @@ footer .logo b{font-size:18px;color:var(--ink)}
 </div>
 </div>
 <div class="btns">
-<a class="btn w" href="https://wa.me/201555277994" data-wa-ar="أهلاً، عايز أشوف ديمو تيكلي لمكاني." data-wa-en="Hi, I'd like to see a Tickly demo for my business." target="_blank" rel="noopener"><span class="ar">كلّمنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
-<a class="btn o" href="https://instagram.com/ticklyegypt" target="_blank" rel="noopener"><span class="ar">ابعتلنا على إنستجرام</span><span class="en">DM us on Instagram</span></a>
+<a class="btn w" href="#start" data-open><span class="ar">ابدأ صفحتي</span><span class="en">Start my page</span></a>
+<a class="btn o" href="https://wa.me/201555277994" data-wa-ar="أهلاً، عايز أعرف أكتر عن تيكلي لمكاني." data-wa-en="Hi, I'd like to know more about Tickly for my business." target="_blank" rel="noopener"><span class="ar">كلّمنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
 </div>
 </div>
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap"><span class="logo"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></span><span><span class="ar">تيكلي · القاهرة، مصر · @ticklyegypt</span><span class="en">Tickly · Cairo, Egypt · @ticklyegypt</span></span></div></footer>
+<footer class="band"><div class="wrap"><span class="logo"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></span><span><a href="work/"><span class="ar">شغلنا</span><span class="en">Our work</span></a> · <a href="#demo"><span class="ar">ديمو</span><span class="en">Demos</span></a> · <a href="#start" data-open><span class="ar">ابدأ</span><span class="en">Start</span></a></span><span><span class="ar">تيكلي · القاهرة، مصر · @ticklyegypt</span><span class="en">Tickly · Cairo, Egypt · @ticklyegypt</span></span></div></footer>
 
-<script>
-{
-const WA='201555277994';
-let lang;try{lang=localStorage.getItem('tickly_site_lang')}catch(e){}
-const q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en')lang=q;
-if(lang!=='ar'&&lang!=='en')lang='ar';
-function apply(){const r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';document.title=r.dataset['t'+lang];
-document.querySelectorAll('[data-wa-ar]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset['wa'+(lang==='ar'?'Ar':'En')]))}
-document.getElementById('lng').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('tickly_site_lang',lang)}catch(e){}apply()};
-apply();
-}
-</script>
-<script>try{localStorage.setItem('tickly_site_lang',document.documentElement.lang==='en'?'en':'ar')}catch(e){}</script>
+<div class="studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="st-title">
+<div class="st-top"><span class="logo"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></span><span class="mute" id="st-title" style="font-size:15px"><span class="ar">صفحة الحجز بتاعتك</span><span class="en">Your booking page</span></span><button class="lng" type="button" data-lng><span class="ar">English</span><span class="en">عربي</span></button><button class="st-x" type="button" id="st-x" aria-label="Close">✕</button></div>
+<div class="st-prog"><i id="st-bar"></i></div>
+<div class="st-main" id="st-main"><div class="st-grid">
+<form id="st-form" novalidate autocomplete="on"><div id="st-body"></div>
+<div class="hp" aria-hidden="true"><label>Website <input id="hpw" tabindex="-1" autocomplete="off"></label></div>
+</form>
+<aside class="st-side"><div class="device"><div class="scr" id="st-phone"></div></div><small><span class="ar">دي معاينة. كل اللي بتكتبه بيظهر هنا.</span><span class="en">A preview. Everything you type shows here.</span></small></aside>
+</div></div>
+<div class="st-bar" id="st-nav"><div class="wrap">
+<button type="button" class="btn back" id="st-back"><span class="ar">رجوع</span><span class="en">Back</span></button>
+<button type="button" class="peek" id="st-peek"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="ar">شوف صفحتك</span><span class="en">See your page</span></button>
+<button type="button" class="btn p next" id="st-next"><span class="ar">التالي</span><span class="en">Next</span></button>
+</div></div>
+</div>
+<div class="peek-sheet" id="pk" role="dialog" aria-modal="true" aria-label="Preview"><button class="cls" type="button" id="pk-x" aria-label="Close">✕</button><div class="device"><div class="scr" id="pk-phone"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/tickly-config.js?v=20261215"></script>
+<script src="assets/tk-core.js?v=20261215"></script>
+<script src="assets/home.js?v=20261215"></script>
 </body>
 </html>

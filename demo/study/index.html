@@ -140,12 +140,13 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 #tk-bar .sp{flex:1}
 #tk-bar .cta{background:#ff5b24;color:#fff;border-radius:999px;padding:8px 16px;min-height:36px;display:inline-flex;align-items:center}
 #tk-bar .cta:hover{background:#e0461a}
+.tk-embed #tk-bar{display:none}
 html[lang=ar] #tk-bar .en,html:not([lang=ar]) #tk-bar .ar{display:none}
 @media(max-width:480px){#tk-bar .pill{display:none}}
 </style>
 </head>
 <body>
-<script>try{if(!localStorage.getItem('studydemo_lang')){var s=localStorage.getItem('tickly_site_lang');if(s)localStorage.setItem('studydemo_lang',s)}}catch(e){}</script>
+<script>(function(){var K='studydemo_lang';try{var q=new URLSearchParams(location.search),l=q.get('lang');if(l==='ar'||l==='en')localStorage.setItem(K,l);else if(!localStorage.getItem(K)){var s=localStorage.getItem('tickly_site_lang');if(s)localStorage.setItem(K,s)}if(q.get('embed')==='1'&&window.self!==window.top)document.documentElement.classList.add('tk-embed')}catch(e){}})()</script>
 <div id="tk-bar"><div class="in"><a class="home" href="../../"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a><span class="pill"><span class="ar">ديمو ببيانات تجريبية</span><span class="en">Demo with sample data</span></span><span class="sp"></span><a class="cta ar" href="https://wa.me/201555277994?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D9%85%D9%83%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%8A%D9%83%D9%84%D9%8A." target="_blank" rel="noopener">عايز ده لمكاني</a><a class="cta en" href="https://wa.me/201555277994?text=Hi%2C%20I%20tried%20the%20study%20space%20demo%20and%20I%27d%20like%20to%20know%20more%20about%20Tickly." target="_blank" rel="noopener">Get this for my place</a></div></div>
 <header class="band"><div class="wrap">
   <div class="club"><div class="ball desk"></div><div><b data-i="club">The Quiet Desk</b><small data-i="clubSub">New Cairo · study hall and rooms · 9 AM to midnight</small></div></div>

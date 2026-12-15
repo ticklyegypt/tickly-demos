@@ -10,7 +10,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="admin.css?v=20261215b">
 </head>
 <body>
 <header class="top">
@@ -33,22 +33,22 @@
   </section>
 
   <section id="app" hidden>
-    <div class="cols">
-      <div class="list" id="listPane">
-        <div class="lh"><h1>Clients</h1><button type="button" class="ghost sm" id="reload">Refresh</button></div>
-        <input id="q" type="search" placeholder="Search by club or person" aria-label="Search">
-        <div class="filters" id="filters"></div>
-        <ul id="items" class="items"></ul>
-        <p class="mute empty" id="empty" hidden>No forms yet.</p>
-      </div>
-      <div class="detail" id="detailPane">
-        <div class="pick mute" id="pickMsg">Choose a client to see everything they filled in.</div>
-        <article id="detail" hidden></article>
-      </div>
+    <div class="bh"><h1>Clients</h1><button type="button" class="ghost sm" id="reload">Refresh</button></div>
+    <div class="counts" id="counts"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search by place, person or reference" aria-label="Search">
+      <label class="tg"><input type="checkbox" id="showSample" checked> Samples</label>
+      <label class="tg"><input type="checkbox" id="showArch"> Archived</label>
     </div>
+    <p class="hint mute">Drag a card to another column, or use the arrows on the card.</p>
+    <div class="board" id="board"></div>
+    <p class="mute empty" id="empty" hidden></p>
   </section>
 </main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Client details" hidden><div id="detail"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../assets/tickly-config.js?v=20261215"></script>
-<script src="admin.js"></script>
+<script src="admin.js?v=20261215b"></script>
 </body>
 </html>

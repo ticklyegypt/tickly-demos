@@ -1,5 +1,3 @@
 User-agent: *
 Disallow: /tickly-demos/admin/
-Disallow: /tickly-demos/forms/
 Disallow: /admin/
-Disallow: /forms/
