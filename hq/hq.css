@@ -404,7 +404,7 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:400}
 kbd{font:600 11px Inter,sans-serif;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--card2);color:var(--mute)}
 
 [dir=rtl] .spark{transform:scaleX(-1)}
-@media (max-width:860px){.seg.kinds{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.seg.kinds::-webkit-scrollbar{display:none}.seg.kinds button{white-space:nowrap}}
+@media (max-width:860px){.seg.kinds{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.seg.kinds::-webkit-scrollbar{display:none}.seg.kinds button{white-space:nowrap;flex-shrink:0}}
 /* lead list */
 .reach-sub{margin:-6px 0 14px;font-size:13.5px}
 .leads{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
@@ -417,4 +417,4 @@ kbd{font:600 11px Inter,sans-serif;border:1px solid var(--line2);border-bottom-w
 .btn.ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af);border-color:transparent;color:#fff}
 .reach-foot{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:13px}
 .reach-foot svg{width:16px;height:16px;flex-shrink:0}
-@media (max-width:560px){.leads{grid-template-columns:1fr}}
+@media (max-width:560px){.leads{grid-template-columns:1fr}.bar .field[type=search]{flex:1 1 100%;width:100%}}
