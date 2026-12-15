@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-tar="تيكلي · صفحة حجز باسم مكانك" data-ten="Tickly · A booking page in your name">
+<html lang="ar" dir="rtl" data-def-theme="dark" data-tar="تيكلي · صفحة حجز باسم مكانك" data-ten="Tickly · A booking page in your name">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/home.css?v=20261215c">
+<script src="assets/site.js?v=20261215d"></script>
+<link rel="stylesheet" href="assets/home.css?v=20261215d">
 </head>
 <body>
 <header class="top band"><div class="wrap">
@@ -69,6 +70,21 @@
 </div></div>
 </section>
 
+<section class="band" id="evening"><div class="wrap">
+<div class="shead rv">
+<div><span class="kick"><span class="ar">بث مباشر لليلة زحمة</span><span class="en">A busy evening, live</span></span>
+<h2 style="margin-top:12px"><span class="ar">نفس الليلة، من الناحيتين</span><span class="en">One evening, from both sides</span></h2></div>
+<p><span class="ar">عملاؤك بيحجزوا من موبايلهم، وفي نفس اللحظة انت شايف كل حجز وكل عربون وصل.</span><span class="en">Your customers book from their phones, and at the same moment you see every booking and every deposit that comes in.</span></p>
+</div>
+<div class="eve rv">
+<div class="eve-ctl"><span class="eve-clock" id="ev-clk">4:00 PM</span><div class="eve-bar" aria-hidden="true"><i id="ev-bar"></i></div><button class="eve-btn" id="ev-play" type="button"></button></div>
+<div class="eve-phones">
+<figure><div class="device sm"><div class="scr" id="ev-cust"></div></div><figcaption><b><span class="ar">موبايل عميلك</span><span class="en">Your customer's phone</span></b><span class="ar">صفحة الحجز</span><span class="en">The booking page</span></figcaption></figure>
+<figure><div class="device sm"><div class="scr" id="ev-own"></div></div><figcaption><b><span class="ar">موبايلك انت</span><span class="en">Your phone</span></b><span class="ar">لوحة صاحب المكان</span><span class="en">The owner dashboard</span></figcaption></figure>
+</div>
+</div>
+</div></section>
+
 <section class="band" id="demo"><div class="wrap demo-grid">
 <div class="rv">
 <span class="kick"><span class="ar">ديمو حقيقي، مش صورة</span><span class="en">A real demo, not a picture</span></span>
@@ -102,6 +118,25 @@
 <a class="type" href="for/clinics/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span><b><span class="ar">العيادات</span><span class="en">Clinics</span></b><small><span class="ar">مواعيد منظمة وخط أهدى</span><span class="en">Appointments in order</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
 <a class="type" href="for/salons/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></span><span><b><span class="ar">الصالونات والباربر</span><span class="en">Salons and barbers</span></b><small><span class="ar">كل كرسي مليان في ميعاده</span><span class="en">Every chair busy, on time</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
 <a class="type" href="for/academies/"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b><span class="ar">الأكاديميات</span><span class="en">Academies</span></b><small><span class="ar">مجموعات واشتراكات متحصّلة</span><span class="en">Groups and fees collected</span></small></span><span class="arr" aria-hidden="true"><span class="ar">←</span><span class="en">→</span></span></a>
+</div>
+</div></section>
+
+<section class="band" id="saver"><div class="wrap saver">
+<div class="rv">
+<span class="kick"><span class="ar">احسبها بنفسك</span><span class="en">Work it out</span></span>
+<h2><span class="ar">هترجع لك كام ساعة؟</span><span class="en">How many hours do you get back?</span></h2>
+<p class="mute"><span class="ar">حرّك الشريط لعدد الحجوزات اللي بتيجيلك في اليوم.</span><span class="en">Move the slider to the number of bookings you get in a day.</span></p>
+<label class="sv-l" for="sv-r"><span><span class="ar">حجوزات في اليوم</span><span class="en">Bookings a day</span></span><b id="sv-n">20</b></label>
+<input class="sv-r" id="sv-r" type="range" min="5" max="100" step="1" value="20">
+<div class="sv-ticks" aria-hidden="true"><span>5</span><span>100</span></div>
+<small class="sv-note"><span class="ar">تقدير: حوالي 4 دقايق رسايل ومكالمات لكل حجز، وحوالي 3 رسايل لكل حجز.</span><span class="en">An estimate: about 4 minutes of messages and calls, and about 3 messages, for each booking.</span></small>
+</div>
+<div class="sv-out rv" aria-live="polite">
+<div class="sv-big"><b id="sv-h">9.3</b><span><span class="ar">ساعة ترجعلك كل أسبوع</span><span class="en">hours back every week</span></span></div>
+<div class="sv-row">
+<div><b id="sv-d">5</b><span><span class="ar">أيام شغل كاملة في الشهر</span><span class="en">full working days a month</span></span></div>
+<div><b id="sv-m">420</b><span><span class="ar">رسالة مش هترد عليها في الأسبوع</span><span class="en">messages a week you won't have to answer</span></span></div>
+</div>
 </div>
 </div></section>
 
@@ -175,7 +210,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/tickly-config.js?v=20261215"></script>
-<script src="assets/tk-core.js?v=20261215"></script>
-<script src="assets/home.js?v=20261215c"></script>
+<script src="assets/tk-core.js?v=20261215d"></script>
+<script src="assets/home.js?v=20261215d"></script>
 </body>
 </html>

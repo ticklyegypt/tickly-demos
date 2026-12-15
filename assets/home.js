@@ -39,11 +39,11 @@ function applyLang() {
   document.title = root.dataset['t' + lang];
   $$('[data-wa-ar]').forEach(a => a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.dataset['wa' + (lang === 'ar' ? 'Ar' : 'En')]));
   placeholders();
-  renderType(); renderStory(true); renderDemo();
+  renderType(); renderStory(true); renderDemo(); renderEve(); renderSaver(true);
   if (studioOpen) renderStep();
 }
 function placeholders() { $$('[data-ph-ar]').forEach(i => i.placeholder = i.dataset['ph' + (lang === 'ar' ? 'Ar' : 'En')]); }
-function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; store.set('tickly_site_lang', lang); applyLang(); }
+function toggleLang() { const go = () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('tickly_site_lang', lang); applyLang(); }; if (window.TKSite) TKSite.lang(go); else go(); }
 $('#lng').addEventListener('click', toggleLang);
 document.addEventListener('click', e => { if (e.target.closest('[data-lng]')) toggleLang(); });
 
@@ -62,6 +62,7 @@ function renderType() {
 function drawPhones() {
   const p = preview();
   TK.phone(heroPhone, p, lang);
+  if (typeof evKey === 'string') renderEve();
   const sp = $('#st-phone'); if (studioOpen) TK.phone(sp, p, lang);
   if ($('#pk').classList.contains('open')) TK.phone($('#pk-phone'), p, lang);
 }
@@ -156,6 +157,104 @@ function startDemo() {
 }
 $('#dtabs').addEventListener('click', e => { const b = e.target.closest('[data-dk]'); if (!b) return; demoKey = b.dataset.dk; if (!demoOn) startDemo(); renderDemo(); });
 $('#dscr').addEventListener('click', e => { if (e.target.closest('#dstart')) startDemo(); });
+
+/* ---------- busy evening, both sides ---------- */
+const NAMES = {ar: ['عمر', 'مريم', 'كريم', 'نور', 'يوسف', 'سلمى', 'أحمد', 'ليلى', 'مازن', 'هنا', 'زياد', 'فريدة', 'آدم', 'رنا', 'سيف', 'دينا', 'علي', 'جنى'],
+  en: ['Omar', 'Mariam', 'Karim', 'Nour', 'Youssef', 'Salma', 'Ahmed', 'Laila', 'Mazen', 'Hana', 'Ziad', 'Farida', 'Adam', 'Rana', 'Seif', 'Dina', 'Ali', 'Jana']};
+const EV_START = 16 * 60, EV_END = 23 * 60, EV_MS = 15000, EV_HOLD = 3500;
+const evC = $('#ev-cust'), evO = $('#ev-own'), evBtn = $('#ev-play');
+let ev = null, evT0 = 0, evP = 0, evRun = false, evVis = false, evRaf = 0, evShown = -1, evKey = '';
+function hsh(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function evBuild() {
+  const w = W(), p = preview(), res = (p.resources || []).map(x => String(x || '').trim()).filter(Boolean).slice(0, 3);
+  const list = res.length >= 3 ? res : res.concat(w.res).slice(0, 3);
+  const times = T[S.type].times.slice(0, 6), cells = [];
+  times.forEach((t, ti) => list.forEach((r, ri) => cells.push({ti, ri})));
+  const seed = S.type + '|' + lang;
+  cells.sort((a, b) => hsh(seed + a.ti + ':' + a.ri) - hsh(seed + b.ti + ':' + b.ri));
+  const n = Math.max(1, cells.length - 2), names = NAMES[lang];
+  const evs = cells.slice(0, n).map((c, i) => ({ti: c.ti, ri: c.ri, who: names[(i + hsh(S.type)) % names.length],
+    at: EV_START + Math.round((i + .6 + (hsh(seed + i) % 40) / 100) * (EV_END - EV_START - 20) / n), late: i % 4 === 2}));
+  return {list, times, evs, total: cells.length};
+}
+function evClock(m) { m = Math.min(EV_END, Math.max(EV_START, Math.round(m / 5) * 5)); return TK.fmtTime(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`, lang); }
+function evDraw(force) {
+  const key = [lang, S.type, preview().name, col(), (S.resources || []).join('|')].join('#');
+  if (!ev || key !== evKey) { ev = evBuild(); evKey = key; force = true; }
+  const now = EV_START + evP * (EV_END - EV_START);
+  let n = 0; while (n < ev.evs.length && ev.evs[n].at <= now) n++;
+  $('#ev-clk').textContent = evClock(now);
+  $('#ev-bar').style.width = (evP * 100).toFixed(1) + '%';
+  if (!force && n === evShown) return;
+  const fresh1 = n > evShown && evShown >= 0 ? n - 1 : -1; evShown = n;
+  const p = preview(), c = col(), fg = TK.okColor(c) && lumOf(c) > .55 ? '#15171c' : '#ffffff', w = W(), dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const booked = {}; ev.evs.slice(0, n).forEach((e, i) => booked[e.ti + ':' + e.ri] = i);
+  const head = `<div class="r"><span></span>${ev.list.map(r => `<span>${esc(r)}</span>`).join('')}</div>`;
+  const rows = ev.times.map((t, ti) => `<div class="r"><span>${TK.fmtTime(t, lang)}</span>${ev.list.map((r, ri) => { const b = booked[ti + ':' + ri]; return b != null ? `<span class="ev-c b${b === fresh1 ? ' new' : ''}">${esc(Array.from(ev.evs[b].who)[0])}</span>` : `<span class="ev-c">+</span>`; }).join('')}</div>`).join('');
+  const last = n ? ev.evs[n - 1] : null;
+  const line = e => `${esc(e.who)} · ${esc(ev.list[e.ri])} · ${TK.fmtTime(ev.times[e.ti], lang)}`;
+  const tonight = lang === 'ar' ? 'النهارده بليل' : 'Tonight';
+  evC.innerHTML = `<div class="ev" lang="${lang}" dir="${dir}" style="--c:${c};--cf:${fg}"><div class="ev-hd"><b>${esc(p.name)}</b><small>${esc(tonight)} · ${esc(w.unit)}</small></div><div class="ev-g">${head}${rows}</div>
+<div class="ev-toast${fresh1 >= 0 ? ' show' : ''}"><i>✓</i><span>${last ? (lang === 'ar' ? 'اتحجز: ' : 'Booked: ') + line(last) : ''}</span></div></div>`;
+  const paid = ev.evs.slice(0, n).filter((e, i) => !e.late || n - i > 2).length;
+  const rowsO = ev.evs.slice(0, n).map((e, i) => ({e, i})).reverse().slice(0, 6).map(({e, i}) => {
+    const ok = !e.late || n - i > 2;
+    return `<div class="ow-r${i === fresh1 ? ' new' : ''}"><i>${esc(Array.from(e.who)[0])}</i><span><b>${esc(e.who)}</b><small>${esc(ev.list[e.ri])} · ${TK.fmtTime(ev.times[e.ti], lang)}</small></span><em class="${ok ? 'ok' : 'wait'}">${ok ? (lang === 'ar' ? 'العربون ✓' : 'Deposit ✓') : (lang === 'ar' ? 'مستني العربون' : 'Deposit due')}</em></div>`;
+  }).join('') || `<div class="ow-r"><span><small>${lang === 'ar' ? 'لسه مفيش حجوزات النهارده' : 'No bookings yet today'}</small></span></div>`;
+  evO.innerHTML = `<div class="ev" lang="${lang}" dir="${dir}" style="--c:${c};--cf:${fg}"><div class="ow-hd"><small>${lang === 'ar' ? 'لوحة التحكم · النهارده' : 'Dashboard · Today'}</small><b>${esc(p.name)}</b></div>
+<div class="ow-k"><div><b>${n}</b><small>${lang === 'ar' ? 'حجوزات' : 'Bookings'}</small></div><div class="pay"><b>${paid}</b><small>${lang === 'ar' ? 'عربون وصل' : 'Deposits in'}</small></div><div><b>${ev.total - n}</b><small>${lang === 'ar' ? 'مواعيد فاضية' : 'Free slots'}</small></div></div>
+<div class="ow-l">${rowsO}</div></div>`;
+}
+function lumOf(hex) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+const PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const AGAIN = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+function evBtnDraw() {
+  const end = evP >= 1, l = end ? (lang === 'ar' ? 'شغّل الليلة تاني' : 'Play the evening again') : evRun ? (lang === 'ar' ? 'إيقاف مؤقت' : 'Pause') : (lang === 'ar' ? 'تشغيل' : 'Play');
+  evBtn.innerHTML = end ? AGAIN : evRun ? PAUSE : PLAY; evBtn.setAttribute('aria-label', l); evBtn.title = l;
+}
+function evTick(ts) {
+  evRaf = 0; if (!evRun) return;
+  if (!evT0) evT0 = ts - evP * EV_MS;
+  const el = ts - evT0;
+  if (el >= EV_MS + EV_HOLD) { evP = 0; evT0 = ts; evShown = -1; }
+  else evP = Math.min(1, el / EV_MS);
+  evDraw(false);
+  evRaf = requestAnimationFrame(evTick);
+}
+function evPlay(on) {
+  evRun = on && !reduce; evT0 = 0;
+  if (evRun && !evRaf) evRaf = requestAnimationFrame(evTick);
+  if (!evRun && evRaf) { cancelAnimationFrame(evRaf); evRaf = 0; }
+  evBtnDraw();
+}
+let evUser = null; // null = follow the screen, false = the person paused
+evBtn.addEventListener('click', () => {
+  if (evP >= 1 || reduce) { evP = 0; evShown = -1; evDraw(true); if (reduce) { evP = 1; evDraw(true); evBtnDraw(); return; } evUser = null; evPlay(true); return; }
+  evUser = evRun ? false : null; evPlay(!evRun);
+});
+if (reduce) { evP = 1; }
+if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => { evVis = x.isIntersecting; if (evUser !== false) evPlay(evVis); }), {threshold: .35}).observe($('#evening'));
+else evPlay(true);
+function renderEve(force) { evDraw(force !== false); evBtnDraw(); }
+
+/* ---------- time you get back ---------- */
+const svR = $('#sv-r'), SV_MIN = 4, SV_MSG = 3;
+let svShown = null, svAnim = 0;
+function svVals(b) { const h = b * SV_MIN * 7 / 60; return {b, h, d: h * 52 / 12 / 8, m: b * SV_MSG * 7}; }
+function svFmt(v, dec) { return dec ? (Math.round(v * 10) / 10).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}) : Math.round(v).toLocaleString('en-US'); }
+function svPaint(v) { $('#sv-n').textContent = Math.round(v.b); $('#sv-h').textContent = svFmt(v.h, true); $('#sv-d').textContent = svFmt(v.d, false); $('#sv-m').textContent = svFmt(v.m, false); }
+function renderSaver(jump) {
+  const b = +svR.value, to = svVals(b);
+  svR.style.setProperty('--p', ((b - +svR.min) / (+svR.max - +svR.min) * 100) + '%');
+  svR.setAttribute('aria-valuetext', lang === 'ar' ? `${b} حجز في اليوم، ${svFmt(to.h, true)} ساعة في الأسبوع` : `${b} bookings a day, ${svFmt(to.h, true)} hours a week`);
+  if (jump || reduce || !svShown) { svShown = to; svPaint(to); return; }
+  const from = svShown, t0 = performance.now();
+  cancelAnimationFrame(svAnim);
+  const step = t => { const k = Math.min(1, (t - t0) / 350), e = 1 - Math.pow(1 - k, 3), cur = {}; Object.keys(to).forEach(x => cur[x] = from[x] + (to[x] - from[x]) * e); cur.b = to.b; svShown = cur; svPaint(cur); if (k < 1) svAnim = requestAnimationFrame(step); else svShown = to; };
+  svAnim = requestAnimationFrame(step);
+}
+svR.addEventListener('input', () => renderSaver());
 
 /* ---------- reveal on scroll ---------- */
 if ('IntersectionObserver' in window && !reduce) {

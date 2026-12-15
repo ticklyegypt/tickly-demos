@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://ticklyegypt.github.io/tickly-demos/assets/og.png">
 <meta property="og:url" content="https://ticklyegypt.github.io/tickly-demos/for/salons/">
 <meta name="twitter:card" content="summary_large_image">
+<script src="../../assets/site.js?v=20261215d"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light dark;--o:#ff5b24;--od:#e0461a;--ink:light-dark(#15171c,#f3f1ee);--bg:light-dark(#ffffff,#111317);--peach:light-dark(#fff1eb,#24170f);--mute:light-dark(#5b5f69,#a7abb4);--line:light-dark(#ece6e2,#2a2d33);--card:light-dark(#ffffff,#181b20);--lime:#c6ea2c}
@@ -146,7 +147,7 @@ let lang;try{lang=localStorage.getItem('tickly_site_lang')}catch(e){}
 if(lang!=='ar'&&lang!=='en')lang='ar';
 function apply(){const r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';document.title=r.dataset['t'+lang];
 document.querySelectorAll('[data-wa-ar]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset['wa'+(lang==='ar'?'Ar':'En')]))}
-const btn=document.getElementById('lng');if(btn)btn.onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('tickly_site_lang',lang)}catch(e){}apply()};
+const btn=document.getElementById('lng');if(btn)btn.onclick=()=>{const go=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('tickly_site_lang',lang)}catch(e){}apply()};window.TKSite?TKSite.lang(go):go()};
 apply();
 }
 </script></body></html>
