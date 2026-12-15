@@ -26,7 +26,7 @@ const places = [
   ['Blade and Co', 'salon', 'New Cairo', 'todo', 0, 0, ''],
   ['North Pole Padel', 'padel', 'El Obour', 'lost', 0, 0, '']
 ];
-const deals = places.map((p, i) => ({id: id(), created_at: ago(400 - i * 10), updated_at: ago(5), name: p[0], kind: p[1], area: p[2], stage: p[3], channel: 'Instagram', instagram: 'https://www.instagram.com/', facebook: '', website: '', phone: p[3] === 'todo' ? '' : '01000000' + String(100 + i).slice(-3), contact_name: ['signed', 'live', 'meeting'].includes(p[3]) ? ['Karim', 'Nour', 'Omar'][i % 3] : '', plan: p[6], setup_fee: p[5] || null, monthly_fee: p[4] || null,
+const deals = places.map((p, i) => ({id: id(), created_at: ago(400 - i * 10), updated_at: ago(5), name: p[0], kind: p[1], area: p[2], stage: p[3], channel: 'Instagram', instagram: 'https://www.instagram.com/', whatsapp: i % 3 === 1 ? '' : '01000000' + String(200 + i).slice(-3), website: '', phone: p[3] === 'todo' ? '' : '01000000' + String(100 + i).slice(-3), contact_name: ['signed', 'live', 'meeting'].includes(p[3]) ? ['Karim', 'Nour', 'Omar'][i % 3] : '', plan: p[6], setup_fee: p[5] || null, monthly_fee: p[4] || null,
   next_at: ['dmed', 'replied', 'demo'].includes(p[3]) ? day(i % 3 - 1) : null, dm_day: p[3] === 'todo' ? day(0) : null, signed_at: ['signed', 'live'].includes(p[3]) ? day(-12 + i * 5) : null, notes: i === 0 ? 'Owner wants the Arabic page first. Two branches next year.' : '', form_id: null, position: i, is_sample: true}));
 const acts = [];
 deals.forEach((d, i) => {

@@ -142,6 +142,7 @@ const P = {
   flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   form: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',
@@ -326,7 +327,7 @@ function setLang(l) { lang = l; T = L[l]; store.set('lang', l); applyPrefs(); if
 function setTheme(light) { prefs.light = light; store.set('prefs', prefs); applyPrefs(); if (S.ready) { shell(); render(); } else renderLogin(); }
 
 // ---------- shell ----------
-const NAV = [['home', 'home'], ['inbox', 'inbox'], ['sales', 'board'], ['content', 'cal'], ['files', 'folder']];
+const NAV = [['home', 'home'], ['inbox', 'inbox'], ['sales', 'board'], ['reach', 'users'], ['content', 'cal'], ['files', 'folder']];
 function go(v) { if (location.hash !== '#' + v) location.hash = v; else { S.view = v; render(); } }
 function shell() {
   const app = clear($('#app'));
@@ -684,7 +685,7 @@ function drawDeal() {
     inp.value = d[key] == null ? '' : d[key];
     inp.addEventListener('change', async () => {
       let val = inp.value.trim(); if (type === 'number') val = val === '' ? null : Math.max(0, +val); else if (val === '') val = null;
-      if (await save('deals', d, {[key]: val})) { toast(T.saved); if (key === 'monthly_fee' || key === 'name') render(); }
+      if (await save('deals', d, {[key]: val})) { toast(T.saved); if (['monthly_fee', 'name', 'instagram', 'whatsapp'].includes(key)) render(); }
     });
     return h('div' + (opts.full ? '.full' : ''), h('label', label), inp);
   };
@@ -700,10 +701,10 @@ function drawDeal() {
   const stepper = h('div.stepper', {role: 'group', 'aria-label': T.status}, STAGES.filter(s => s !== 'lost').map((s, i) =>
     h('button', {type: 'button', class: d.stage === 'lost' ? '' : i < idx ? 'done' : i === idx ? 'cur' : '', 'aria-pressed': String(d.stage === s), onclick: () => setStage(d, s)}, T.stages[s])),
     h('button', {type: 'button', class: d.stage === 'lost' ? 'lost cur' : '', onclick: () => setStage(d, 'lost')}, T.stages.lost));
-  const igU = safeUrl(d.instagram), fbU = safeUrl(d.facebook), webU = safeUrl(d.website);
+  const igU = safeUrl(d.instagram), webU = safeUrl(d.website);
   const qa = h('div.qa',
-    igU && link(igU, T.openIg, 'sm', 'ig'), fbU && link(fbU, 'Facebook', 'sm', 'globe'), webU && link(webU, T.openSite, 'sm', 'globe'),
-    waLink(d.phone) && link(waLink(d.phone), T.openWa, 'sm.wa', 'msg'), telLink(d.phone) && link(telLink(d.phone), T.call, 'sm', 'phone'),
+    igU && link(igU, T.openIg, 'sm', 'ig'), waLink(d.whatsapp) && link(waLink(d.whatsapp), T.openWa, 'sm.wa', 'msg'), webU && link(webU, T.openSite, 'sm', 'globe'),
+    telLink(d.phone) && link(telLink(d.phone), T.call, 'sm', 'phone'),
     h('button.btn.sm', {type: 'button', onclick: () => copy(dmText(d, 'dm'))}, ic('copy'), T.copyDm),
     h('button.btn.sm', {type: 'button', onclick: () => copy(dmText(d, 'fu'))}, ic('copy'), T.copyFu),
     h('button.btn.sm', {type: 'button', onclick: () => copy(dmText(d, 'det'))}, ic('link'), T.copyDetails));
@@ -723,8 +724,8 @@ function drawDeal() {
     h('div.card', h('div.fields',
       field('name', T.name, 'text', {max: 200}), h('div', h('label', T.kind), kindSel),
       field('area', T.area), field('contact_name', T.contact, 'text', {max: 200}),
-      field('phone', T.phone, 'tel', {max: 40, im: 'tel'}), field('instagram', T.instagram),
-      field('facebook', T.facebook), field('website', T.website),
+      field('phone', T.phone, 'tel', {max: 40, im: 'tel'}), field('whatsapp', T.whatsapp, 'tel', {max: 40, im: 'tel'}),
+      field('instagram', T.instagram), field('website', T.website),
       h('div', h('label', T.plan), planSel), field('next_at', T.nextAt, 'date'),
       field('setup_fee', T.setupFee + ' (' + T.egp + ')', 'number', {im: 'numeric'}), field('monthly_fee', T.monthlyFee + ' (' + T.egp + ')', 'number', {im: 'numeric'}),
       field('notes', T.notes, 'textarea', {full: true, ph: T.notesPh}))),
@@ -761,7 +762,7 @@ function openFocus() {
     const d = q[0];
     if (!d || dmsOn(today()) >= daily && sentNow > 0 && !q.length) return done();
     if (!d) return done();
-    const igU = safeUrl(d.instagram) || safeUrl(d.facebook) || safeUrl(d.website);
+    const igU = safeUrl(d.instagram) || safeUrl(d.website);
     const txt = dmText(d, 'dm', l, true);
     const segL = h('div.seg', ['ar', 'en'].map(x => h('button', {type: 'button', 'aria-pressed': String(l === x), onclick: () => { l = x; draw(); }}, x === 'ar' ? T.langAr : T.langEn)));
     body.append(h('div.fcard',
@@ -818,6 +819,34 @@ function ftLabel(name, mime) {
   return h('span.ft', {style: {background: FT_COLOR[c] || FT_COLOR.other}}, (e || '?').toUpperCase().slice(0, 4));
 }
 function bytes(n) { if (n == null) return ''; const u = ['B', 'KB', 'MB', 'GB']; let i = 0; n = +n; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(n < 10 ? 1 : 0) : n) + ' ' + u[i]; }
+
+// ---------- leads list (Instagram + WhatsApp only) ----------
+const reachable = d => !!(safeUrl(d.instagram) && waLink(d.whatsapp));
+VIEWS.reach = v => {
+  S.rf = S.rf || {q: '', kind: 'all'};
+  const all = deals().filter(d => d.stage !== 'lost');
+  const ok = all.filter(reachable);
+  const kinds = Array.from(new Set(ok.map(d => d.kind)));
+  if (S.rf.kind !== 'all' && !kinds.includes(S.rf.kind)) S.rf.kind = 'all';
+  const list = h('div.leads');
+  const q = h('input.field', {type: 'search', placeholder: T.filter, value: S.rf.q, 'aria-label': T.filter, oninput: e => { S.rf.q = e.target.value; draw(); }});
+  v.append(h('div.bar', q, h('div.seg.kinds', {role: 'group'}, ['all'].concat(kinds).map(k => h('button', {type: 'button', 'aria-pressed': String(S.rf.kind === k), onclick: () => { S.rf.kind = k; render(); }}, k === 'all' ? T.allKinds : T.kinds[k] || k)))),
+    h('p.mute.reach-sub', T.reachSub(ok.length)), list,
+    all.length > ok.length ? h('p.mute.reach-foot', ic('info'), ' ', T.reachHidden(all.length - ok.length)) : null);
+  function draw() {
+    clear(list);
+    const qq = S.rf.q.trim().toLowerCase();
+    const ds = ok.filter(d => (S.rf.kind === 'all' || d.kind === S.rf.kind) && (!qq || (d.name + ' ' + (d.area || '')).toLowerCase().includes(qq)))
+      .sort((a, b) => STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage) || String(a.name).localeCompare(String(b.name)));
+    if (!ds.length) { list.append(h('div.empty', ic('users'), h('p', ok.length ? T.noResults : T.reachEmpty))); return; }
+    ds.forEach(d => list.append(h('article.lr',
+      h('button.lr-main', {type: 'button', onclick: () => openDeal(d), 'aria-label': d.name}, avatar(d.name, d.kind, 40),
+        h('span.lr-t', h('b', d.name), h('small.mute', [T.kinds[d.kind] || d.kind, d.area && d.area.split(',')[0]].filter(Boolean).join(' · '))),
+        h('span.chip', {style: {background: SC[d.stage] + '26', color: SC[d.stage]}}, T.stages[d.stage])),
+      h('div.lr-b', link(d.instagram, T.openIg, 'sm.ig', 'ig'), link(waLink(d.whatsapp), T.openWa, 'sm.wa', 'msg')))));
+  }
+  draw();
+};
 
 // ---------- inbox ----------
 function formKind(f) { const t = f.answers && f.answers.type; return T.kinds[t] ? t : 'other'; }
@@ -1119,7 +1148,7 @@ function openPalette() {
   const layer = {close: () => close(), el: pal}; layers.push(layer);
   function close() { pal.remove(); const i = layers.indexOf(layer); if (i >= 0) layers.splice(i, 1); if (prev && prev.focus) prev.focus(); }
   const actions = [
-    [T.cmdGo + ' ' + T.home, 'home', () => go('home')], [T.cmdGo + ' ' + T.inbox, 'inbox', () => go('inbox')], [T.cmdGo + ' ' + T.sales, 'board', () => go('sales')],
+    [T.cmdGo + ' ' + T.home, 'home', () => go('home')], [T.cmdGo + ' ' + T.inbox, 'inbox', () => go('inbox')], [T.cmdGo + ' ' + T.sales, 'board', () => go('sales')], [T.cmdGo + ' ' + T.reach, 'users', () => go('reach')],
     [T.cmdGo + ' ' + T.content, 'cal', () => go('content')], [T.cmdGo + ' ' + T.files, 'folder', () => go('files')],
     [T.cmdNew, 'plus', () => newDeal()], [T.cmdFocus, 'zap', openFocus], [T.cmdUpload, 'ul', () => { go('files'); setTimeout(() => { const i = $('#view input[type=file]'); i && i.click(); }, 80); }],
     [T.cmdTheme, prefs.light ? 'moon' : 'sun', () => setTheme(!prefs.light)], [T.cmdLang, 'globe', () => setLang(lang === 'ar' ? 'en' : 'ar')],
@@ -1162,7 +1191,7 @@ function openPalette() {
 // ---------- shortcuts ----------
 function openKeys() {
   const k = (keys, label) => [h('span', keys.map((x, i) => [i ? ' ' : '', h('kbd', x)])), h('span', label)];
-  sheet(T.keysTitle, h('div.keys', k(['Ctrl', 'K'], T.kOpen), k(['/'], T.kOpen), k(['g', 'h'], T.cmdGo + ' ' + T.home), k(['g', 'i'], T.cmdGo + ' ' + T.inbox), k(['g', 's'], T.cmdGo + ' ' + T.sales), k(['g', 'c'], T.cmdGo + ' ' + T.content), k(['g', 'f'], T.cmdGo + ' ' + T.files), k(['n'], T.kNew), k(['o'], T.cmdFocus), k(['?'], T.kHelp), k(['Esc'], T.kEsc)));
+  sheet(T.keysTitle, h('div.keys', k(['Ctrl', 'K'], T.kOpen), k(['/'], T.kOpen), k(['g', 'h'], T.cmdGo + ' ' + T.home), k(['g', 'i'], T.cmdGo + ' ' + T.inbox), k(['g', 's'], T.cmdGo + ' ' + T.sales), k(['g', 'l'], T.cmdGo + ' ' + T.reach), k(['g', 'c'], T.cmdGo + ' ' + T.content), k(['g', 'f'], T.cmdGo + ' ' + T.files), k(['n'], T.kNew), k(['o'], T.cmdFocus), k(['?'], T.kHelp), k(['Esc'], T.kEsc)));
 }
 let gKey = 0;
 document.addEventListener('keydown', e => {
@@ -1172,7 +1201,7 @@ document.addEventListener('keydown', e => {
   const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
   if (typing || e.ctrlKey || e.metaKey || e.altKey || layers.length) return;
   const k = e.key;
-  if (Date.now() - gKey < 1200) { const m = {h: 'home', i: 'inbox', s: 'sales', c: 'content', f: 'files'}[k]; gKey = 0; if (m) { e.preventDefault(); go(m); } return; }
+  if (Date.now() - gKey < 1200) { const m = {h: 'home', i: 'inbox', s: 'sales', l: 'reach', c: 'content', f: 'files'}[k]; gKey = 0; if (m) { e.preventDefault(); go(m); } return; }
   if (k === 'g') gKey = Date.now();
   else if (k === '/') { e.preventDefault(); openPalette(); }
   else if (k === 'n') { e.preventDefault(); newDeal(); }
@@ -1276,7 +1305,7 @@ function loadScript(src) { return new Promise((res, rej) => { const s = document
 async function boot() {
   applyPrefs();
   S.extraFolders = store.get('folders', []);
-  if (DEMO && !DB) { await loadScript('demo.js?v=1'); DB = window.HQDB; }
+  if (DEMO && !DB) { await loadScript('demo.js?v=2'); DB = window.HQDB; }
   if (!DB || !DB.hasConfig()) return renderLogin(T.noDb);
   if (!DB.session()) return renderLogin();
   const app = clear($('#app'));
