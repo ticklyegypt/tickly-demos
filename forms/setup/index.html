@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tickly club setup form</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#16110e,#f3ece8);--mute:light-dark(#6b5f58,#b3a49b);--or:#ff5b24;--ord:light-dark(#d9400f,#ff7a4d);--orl:light-dark(#fff1eb,#2a1710);--line:light-dark(#ebdfd8,#33241d);--card:light-dark(#ffffff,#1b1310);--field:light-dark(#fbf8f6,#120d0b);--ok:light-dark(#17803d,#6fdc95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+[lang=ar] body,[lang=ar] button,[lang=ar] input,[lang=ar] select,[lang=ar] textarea{font-family:Cairo,Inter,system-ui,sans-serif}
+h1,h2{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;font-weight:800}
+[lang=ar] h1,[lang=ar] h2{font-family:Cairo,Sora,sans-serif;line-height:1.35}
+h1{font-size:clamp(32px,5.4vw,50px)}
+h2{font-size:21px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding-inline:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--or);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font:800 24px Sora,sans-serif;letter-spacing:-.02em}
+.lng{background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;min-height:44px;padding:6px 18px;font-weight:600;font-family:Cairo,Inter,sans-serif}
+.hero{padding-block:18px 34px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{margin:12px 0 0;max-width:58ch;font-size:17px;opacity:.95}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;font-weight:600}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ord);display:grid;place-items:center;font-size:15px}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.chips a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center;gap:6px}
+.chips a.done{border-color:var(--ok);color:var(--ok)}
+.chips a.done:before{content:"✓"}
+main{padding-block:26px 40px}
+section{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--orl);color:var(--ord);font:800 17px Sora,sans-serif;display:grid;place-items:center}
+section.done .num{background:var(--ok);color:#fff}
+.sh p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 16px}
+label,.lb{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.hint{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);min-height:46px}
+textarea{min-height:90px;resize:vertical}
+input[type=color]{padding:4px;height:46px;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--or);margin:0;flex:none}
+.row{border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px;margin-top:12px;position:relative;background:var(--field)}
+.row .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.rm{position:absolute;inset-inline-end:8px;top:8px;background:transparent;border:0;color:var(--mute);min-width:44px;min-height:44px;font-size:22px;line-height:1;border-radius:10px}
+.rm:hover{color:var(--ord);background:var(--orl)}
+.row .grid:first-child{padding-inline-end:40px}
+.add{margin-top:12px;background:transparent;border:1.5px dashed var(--or);color:var(--ord);border-radius:12px;min-height:46px;padding:8px 16px;font-weight:600}
+.sec{background:transparent;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;font-weight:600}
+.days{display:grid;gap:8px;margin-top:12px}
+.day{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.day label{margin:0;display:flex;gap:10px;align-items:center;min-height:44px}
+.day.off input[type=time]{opacity:.35}
+@media(max-width:480px){.day{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.day label{grid-column:1/-1}}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;margin:0;font-weight:500;cursor:pointer;background:var(--field)}
+.pick:has(input:checked){border-color:var(--or);background:var(--orl)}
+.logo-box{display:flex;gap:14px;align-items:center}
+.logo-prev{width:64px;height:64px;border-radius:16px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--mute);font-size:12px;text-align:center}
+.logo-prev img{max-width:100%;max-height:100%}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.send{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.send li{display:flex;gap:10px;align-items:flex-start;background:var(--orl);border-radius:12px;padding:10px 14px}
+.send li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--or);margin-top:8px}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--ink);color:var(--bg)}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:12px;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:12px;flex:1 1 220px}
+.prog s{flex:1;height:8px;border-radius:8px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden;text-decoration:none;max-width:220px}
+.prog s i{display:block;height:100%;background:var(--or);border-radius:8px;transition:width .3s}
+.go{background:var(--or);color:#fff;border:0;border-radius:12px;min-height:48px;padding:10px 22px;font-weight:700}
+.clr{background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:12px;min-height:48px;padding:8px 14px;font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+#out{display:none;margin-top:12px}
+#out.show{display:block}
+#outT{min-height:220px;font-size:14px;line-height:1.5}
+.toast{font-weight:600;color:var(--ok)}
+footer{border-top:1px solid var(--line);padding-block:18px;color:var(--mute);font-size:14px}
+input[dir=ltr]{text-align:start}
+[dir=rtl] input[dir=ltr]{text-align:end}
+.go[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#thanks{display:none;min-height:70vh;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+body.sent #thanks{display:flex}
+body.sent main,body.sent .chips,body.sent .bar,body.sent header .hero,body.sent footer{display:none}
+body.sent{padding-bottom:0}
+#thanks .ok{width:84px;height:84px;border-radius:50%;background:var(--or);display:grid;place-items:center;margin:0 auto 22px}
+#thanks h2{font-size:clamp(26px,4vw,36px)}
+#thanks p{color:var(--mute);max-width:46ch;margin:12px auto 26px;font-size:17px}
+@media(prefers-reduced-motion:reduce){.prog s i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <span class="logo"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#fff"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#ff5b24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>tickly</span>
+    <button class="lng" id="lng" type="button">عربي</button>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1 data-i="h1">Set up your club on Tickly</h1>
+      <p data-i="lead">Tell us how your club works and we'll build your booking page and staff dashboard. It takes about 10 minutes, and you can leave and come back: your answers stay on this phone or computer.</p>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span data-i="s1">Fill in the 8 parts below</span></li>
+      <li><b>2</b><span data-i="s2">Tap Send to Tickly</span></li>
+      <li><b>3</b><span data-i="s3">We message you on WhatsApp with the next step</span></li>
+    </ol>
+  </div>
+</header>
+
+<nav class="chips" aria-label="Form parts"><div class="wrap band" id="chips" style="padding-inline:0"></div></nav>
+
+<main class="band"><div class="wrap" id="form">
+
+<section id="club" data-s="club">
+  <div class="sh"><span class="num">1</span><div><h2 data-i="clubH">Your club</h2><p data-i="clubP">How players will see your name and brand.</p></div></div>
+  <div class="grid">
+    <div><label for="nameEn" data-i="nameEn">Club name in English</label><input id="nameEn" data-k="nameEn" dir="ltr" placeholder="Court 9 Padel Club"></div>
+    <div><label for="nameAr" data-i="nameAr">Club name in Arabic</label><input id="nameAr" data-k="nameAr" dir="rtl" placeholder="نادي كورت 9 للبادل"></div>
+  </div>
+  <div class="grid">
+    <div><span class="lb" data-i="logo">Logo</span>
+      <div class="logo-box"><div class="logo-prev" id="logoPrev"><span data-i="noLogo">No logo</span></div><div><input type="file" id="logoF" accept="image/*" aria-label="Logo file"><p class="note" data-i="logoN">This only shows a preview here. Send the file on WhatsApp too.</p></div></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><label for="col1" data-i="col1">Main colour</label><input type="color" id="col1" data-k="col1" value="#1763a8"></div>
+      <div><label for="col2" data-i="col2">Second colour</label><input type="color" id="col2" data-k="col2" value="#c6ea2c"></div>
+    </div>
+  </div>
+  <span class="lb" data-i="brH">Branches</span>
+  <div id="branches"></div>
+  <button class="add" type="button" data-add="branches" data-i="brAdd">+ Add a branch</button>
+</section>
+
+<section id="courts" data-s="courts">
+  <div class="sh"><span class="num">2</span><div><h2 data-i="ctH">Courts</h2><p data-i="ctP">One line for each court, named the way your players know it.</p></div></div>
+  <div id="courtList"></div>
+  <button class="add" type="button" data-add="courts" data-i="ctAdd">+ Add a court</button>
+</section>
+
+<section id="hours" data-s="hours">
+  <div class="sh"><span class="num">3</span><div><h2 data-i="hrH">Opening hours</h2><p data-i="hrP">If you close after midnight, set the closing time on the same row, for example 02:00.</p></div></div>
+  <div class="days" id="days"></div>
+  <button class="sec" type="button" id="sameAll" style="margin-top:12px" data-i="same">Copy Saturday's hours to every day</button>
+  <span class="lb" data-i="slotH">How long is one booking?</span>
+  <div class="picks" id="slot"></div>
+</section>
+
+<section id="prices" data-s="prices">
+  <div class="sh"><span class="num">4</span><div><h2 data-i="prH">Prices</h2><p data-i="prP">Price for the whole court in EGP. Add a line for each time of day that has its own price.</p></div></div>
+  <div id="bands"></div>
+  <button class="add" type="button" data-add="bands" data-i="prAdd">+ Add a price</button>
+</section>
+
+<section id="rules" data-s="rules">
+  <div class="sh"><span class="num">5</span><div><h2 data-i="ruH">Deposit and cancellation</h2><p data-i="ruP">Players see these rules before they confirm a booking.</p></div></div>
+  <div class="grid">
+    <div><label for="dep" data-i="dep">Deposit to hold a booking</label><select id="dep" data-k="dep"></select></div>
+    <div id="depVW"><label for="depV" data-i="depV">Deposit amount</label><input id="depV" data-k="depV" inputmode="numeric" dir="ltr"></div>
+  </div>
+  <div class="grid">
+    <div><label for="cxH"><span data-i="cxH">Free cancellation until</span> <span class="hint" data-i="cxHh">(hours before the booking)</span></label><input id="cxH" data-k="cxH" type="number" min="0" inputmode="numeric" dir="ltr" placeholder="12"></div>
+    <div><label for="late" data-i="late">If a player cancels later or doesn't come</label><select id="late" data-k="late"></select></div>
+  </div>
+  <label for="rulesX"><span data-i="rx">Anything else players should know</span> <span class="hint" data-i="opt">(optional)</span></label>
+  <textarea id="rulesX" data-k="rulesX" data-ph="rxPh"></textarea>
+</section>
+
+<section id="pay" data-s="pay">
+  <div class="sh"><span class="num">6</span><div><h2 data-i="pyH">Payment</h2><p data-i="pyP">Tick every way players can pay you.</p></div></div>
+  <div class="picks" id="payPicks" style="margin-top:12px"></div>
+  <label for="payOther"><span data-i="pyO">Other way to pay</span> <span class="hint" data-i="opt">(optional)</span></label><input id="payOther" data-k="payOther">
+  <label for="payTo"><span data-i="pyTo">Where players send deposits</span> <span class="hint" data-i="pyToH">(InstaPay address or wallet number, if you take deposits)</span></label><input id="payTo" data-k="payTo" dir="ltr">
+</section>
+
+<section id="staff" data-s="staff">
+  <div class="sh"><span class="num">7</span><div><h2 data-i="stH">Staff who need a login</h2><p data-i="stP">Each person gets their own login, so you can see who changed a booking.</p></div></div>
+  <div id="staffList"></div>
+  <button class="add" type="button" data-add="staff" data-i="stAdd">+ Add a person</button>
+</section>
+
+<section id="contact" data-s="contact">
+  <div class="sh"><span class="num">8</span><div><h2 data-i="coH">How players reach you</h2><p data-i="coP">These show on your booking page and in confirmations.</p></div></div>
+  <div class="grid">
+    <div><label for="wa" data-i="wa">WhatsApp number for bookings</label><input id="wa" data-k="wa" inputmode="tel" dir="ltr" placeholder="01x xxxx xxxx"></div>
+    <div><label for="call"><span data-i="call">Number for calls</span> <span class="hint" data-i="ifDiff">(if different)</span></label><input id="call" data-k="call" inputmode="tel" dir="ltr"></div>
+    <div><label for="ig"><span data-i="ig">Instagram</span> <span class="hint" data-i="opt">(optional)</span></label><input id="ig" data-k="ig" dir="ltr" placeholder="@yourclub"></div>
+  </div>
+  <div class="grid">
+    <div><label for="byName" data-i="byName">Your name</label><input id="byName" data-k="byName" autocomplete="name"></div>
+    <div><label for="byRole" data-i="byRole">Your role at the club</label><input id="byRole" data-k="byRole"></div>
+  </div>
+  <span class="lb" data-i="sendH">Please also send these on WhatsApp</span>
+  <ul class="send">
+    <li data-i="send1">Your logo file, if you have one.</li>
+    <li data-i="send2">3 to 5 photos of the courts. Phone photos are fine.</li>
+    <li data-i="send3">Bookings already made for the next 14 days. A photo of the notebook is fine.</li>
+  </ul>
+  <div class="hp" aria-hidden="true"><label for="hpw">Website</label><input id="hpw" tabindex="-1" autocomplete="off"></div>
+  <label for="extra"><span data-i="ex">Memberships, packages or coaches</span> <span class="hint" data-i="exH">(only if you want them on Tickly)</span></label>
+  <textarea id="extra" data-k="extra" data-ph="exPh"></textarea>
+
+  <div id="out"><label for="outT" data-i="outH">Your answers</label><textarea id="outT" readonly></textarea><button class="sec" type="button" id="copy" data-i="copyMine" style="margin-top:10px">Copy my answers</button><p class="note" data-i="outN">If copying didn't work, select all the text above and copy it yourself.</p></div>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap" data-i="foot">Your answers go to Tickly only when you tap Send. Only the Tickly team can read them.</div></footer>
+
+<section id="thanks" aria-live="polite"><div><div class="ok"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33.5l12 12 24-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 data-i="thH">Thank you, we got your answers</h2><p data-i="thP"></p><button class="go" type="button" id="again" data-i="again">Fill in another club</button></div></section>
+
+<div class="bar band"><div class="wrap">
+  <div class="prog"><span id="progT">0 of 8 done</span><s><i id="progB" style="width:0"></i></s></div>
+  <div class="btns"><span class="toast" id="toast" role="status"></span><button class="clr" type="button" id="clr" data-i="clr">Start over</button><button class="go" type="button" id="send" data-i="send">Send to Tickly</button></div>
+</div></div>
+
+<script src="../../assets/tickly-config.js"></script>
+<script>
+{
+const SK='tickly_setup_v1',LK='tickly_setup_lang';
+const DAYS=['sat','sun','mon','tue','wed','thu','fri'];
+const L={
+en:{other:'عربي',h1:'Set up your club on Tickly',lead:"Tell us how your club works and we'll build your booking page and staff dashboard. It takes about 10 minutes. You can leave and come back: your answers are kept on this phone until you send them.",
+s1:'Fill in the 8 parts below',s2:'Tap Send to Tickly',s3:'We message you on WhatsApp with the next step',
+clubH:'Your club',clubP:'How players will see your name and brand.',nameEn:'Club name in English',nameAr:'Club name in Arabic',logo:'Logo',noLogo:'No logo',logoN:'This only shows a preview here. Send the file on WhatsApp too.',col1:'Main colour',col2:'Second colour',
+brH:'Branches',brAdd:'+ Add a branch',brName:'Branch name',brArea:'Area and address',brMap:'Google Maps link',brPh:'New Cairo, 5th Settlement',
+ctH:'Courts',ctP:'One line for each court, named the way your players know it.',ctAdd:'+ Add a court',ctName:'Court name',ctType:'Type',ctBranch:'Branch',
+types:{pi:'Panoramic, indoor',po:'Panoramic, outdoor',ci:'Classic, indoor',co:'Classic, outdoor',ot:'Other'},
+hrH:'Opening hours',hrP:'If you close after midnight, set the closing time on the same row, for example 02:00.',same:"Copy Saturday's hours to every day",open:'Open',closed:'Closed',from:'Opens',to:'Closes',
+days:{sat:'Saturday',sun:'Sunday',mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday'},
+slotH:'How long is one booking?',slots:{'60':'60 minutes','90':'90 minutes','both':'Players choose 60 or 90'},
+prH:'Prices',prP:'Price for the whole court in EGP. Add a line for each time of day that has its own price.',prAdd:'+ Add a price',bName:'Name',bNamePh:'Peak',bDays:'Days',bFrom:'From',bTo:'To',p60:'Price for 60 min',p90:'Price for 90 min',
+bdays:{all:'Every day',wk:'Saturday to Thursday',we:'Friday only',th:'Thursday and Friday'},
+ruH:'Deposit and cancellation',ruP:'Players see these rules before they confirm a booking.',dep:'Deposit to hold a booking',depV:'Deposit amount',
+deps:{'':'Choose',none:'No deposit',pct:'A percentage of the price',fix:'A fixed amount in EGP',full:'Full price paid ahead'},depPct:'Deposit, % of the price',depFix:'Deposit, EGP',
+cxH:'Free cancellation until',cxHh:'(hours before the booking)',late:"If a player cancels later or doesn't come",
+lates:{'':'Choose',keep:'The club keeps the deposit',full:'The player pays the full price',none:'No charge'},
+rx:'Anything else players should know',opt:'(optional)',rxPh:'For example: rackets for rent at 100 EGP, up to 4 players per court',
+pyH:'Payment',pyP:'Tick every way players can pay you.',pyO:'Other way to pay',pyTo:'Where players send deposits',pyToH:'(InstaPay address or wallet number, if you take deposits)',
+pays:{cash:'Cash at the club',card:'Card at the club',insta:'InstaPay',voda:'Vodafone Cash',wallet:'Other mobile wallets',bank:'Bank transfer'},
+stH:'Staff who need a login',stP:'Each person gets their own login, so you can see who changed a booking.',stAdd:'+ Add a person',sName:'Name',sPhone:'Phone',sRole:'Role',sAccess:'What they can do',
+roles:{owner:'Owner',mgr:'Manager',rec:'Reception',coach:'Coach'},
+access:{all:'Everything, including prices and reports',edit:'Add, move and cancel bookings',view:'See bookings only'},
+coH:'How players reach you',coP:'These show on your booking page and in confirmations.',wa:'WhatsApp number for bookings',call:'Number for calls',ifDiff:'(if different)',ig:'Instagram',
+byName:'Your name',byRole:'Your role at the club',sendH:'Please also send these on WhatsApp',send1:'Your logo file, if you have one.',send2:'3 to 5 photos of the courts. Phone photos are fine.',send3:'Bookings already made for the next 14 days. A photo of the notebook is fine.',
+ex:'Memberships, packages or coaches',exH:'(only if you want them on Tickly)',exPh:'For example: 10-session package for 9,000 EGP, coach Omar on Sundays 5 to 9 PM',
+outH:'Your answers',outN:"If copying didn't work, select all the text above and copy it yourself.",
+foot:'Your answers go to Tickly only when you tap Send. Only the Tickly team can read them.',
+send:'Send to Tickly',sending:'Sending...',needClub:'Please write your club name first.',needWa:'Please add a WhatsApp number for bookings.',needName:'Please write your name at the end of the form.',failSend:"We couldn't send it just now. Copy your answers below and send them to us on WhatsApp.",thH:'Thank you, we got your answers',thP:"We'll go through them and message you on WhatsApp with the next step. Please send your logo and court photos there too.",again:'Fill in another club',copyMine:'Copy my answers',
+clr:'Start over',clrSure:'Tap again to clear',copy:'Copy answers',copied:'Copied. Paste it in WhatsApp.',shown:'Your answers are below.',
+prog:(n,m)=>`${n} of ${m} done`,rm:'Remove',
+chip:{club:'Club',courts:'Courts',hours:'Hours',prices:'Prices',rules:'Deposit',pay:'Payment',staff:'Staff',contact:'Contact'},
+o:{title:'Tickly club setup',club:'Club',colours:'Brand colours',logo:'Logo',logoYes:'will send the file on WhatsApp',branches:'Branches',courts:'Courts',hours:'Opening hours',slot:'Booking length',prices:'Prices (EGP per court)',
+rules:'Deposit and cancellation',deposit:'Deposit',freeCx:h=>`Free cancellation until ${h} hours before`,late:"Later cancellation or no-show",notes:'Notes for players',pay:'Payment',depTo:'Deposits go to',staff:'Staff logins',contact:'Player contact',calls:'Calls',filled:'Filled in by',extra:'Memberships, packages or coaches',send:'Sending on WhatsApp: logo, court photos, bookings for the next 14 days',none:'not filled in',closed:'closed'}},
+ar:{other:'English',h1:'جهّز ناديك على تيكلي',lead:'قل لنا كيف يعمل ناديك، وسنبني صفحة الحجز ولوحة الموظفين. يأخذ ذلك حوالي 10 دقائق. يمكنك الخروج والعودة: إجاباتك تبقى محفوظة على هذا الهاتف حتى ترسلها.',
+s1:'املأ الأجزاء الثمانية بالأسفل',s2:'اضغط إرسال إلى تيكلي',s3:'نتواصل معك على واتساب بالخطوة التالية',
+clubH:'ناديك',clubP:'كيف سيرى اللاعبون اسم ناديك وهويته.',nameEn:'اسم النادي بالإنجليزية',nameAr:'اسم النادي بالعربية',logo:'الشعار',noLogo:'لا يوجد شعار',logoN:'هذه معاينة فقط. أرسل ملف الشعار على واتساب أيضًا.',col1:'اللون الأساسي',col2:'اللون الثاني',
+brH:'الفروع',brAdd:'+ إضافة فرع',brName:'اسم الفرع',brArea:'المنطقة والعنوان',brMap:'رابط خرائط جوجل',brPh:'القاهرة الجديدة، التجمع الخامس',
+ctH:'الملاعب',ctP:'سطر لكل ملعب، بالاسم الذي يعرفه اللاعبون.',ctAdd:'+ إضافة ملعب',ctName:'اسم الملعب',ctType:'النوع',ctBranch:'الفرع',
+types:{pi:'بانورامي، مغطى',po:'بانورامي، مكشوف',ci:'كلاسيك، مغطى',co:'كلاسيك، مكشوف',ot:'نوع آخر'},
+hrH:'مواعيد العمل',hrP:'إذا كنتم تغلقون بعد منتصف الليل، اكتب موعد الإغلاق في نفس السطر، مثل 02:00.',same:'انسخ مواعيد السبت لكل الأيام',open:'مفتوح',closed:'مغلق',from:'يفتح',to:'يغلق',
+days:{sat:'السبت',sun:'الأحد',mon:'الاثنين',tue:'الثلاثاء',wed:'الأربعاء',thu:'الخميس',fri:'الجمعة'},
+slotH:'كم مدة الحجز الواحد؟',slots:{'60':'60 دقيقة','90':'90 دقيقة','both':'اللاعب يختار 60 أو 90'},
+prH:'الأسعار',prP:'سعر الملعب كاملًا بالجنيه. أضف سطرًا لكل وقت من اليوم له سعر خاص.',prAdd:'+ إضافة سعر',bName:'الاسم',bNamePh:'وقت الذروة',bDays:'الأيام',bFrom:'من',bTo:'إلى',p60:'سعر 60 دقيقة',p90:'سعر 90 دقيقة',
+bdays:{all:'كل الأيام',wk:'من السبت إلى الخميس',we:'الجمعة فقط',th:'الخميس والجمعة'},
+ruH:'العربون والإلغاء',ruP:'يرى اللاعبون هذه القواعد قبل تأكيد الحجز.',dep:'العربون لتثبيت الحجز',depV:'قيمة العربون',
+deps:{'':'اختر',none:'بدون عربون',pct:'نسبة من السعر',fix:'مبلغ ثابت بالجنيه',full:'دفع السعر كاملًا مقدمًا'},depPct:'العربون، نسبة من السعر %',depFix:'العربون بالجنيه',
+cxH:'الإلغاء مجانًا حتى',cxHh:'(عدد الساعات قبل الحجز)',late:'إذا ألغى اللاعب بعد ذلك أو لم يحضر',
+lates:{'':'اختر',keep:'النادي يحتفظ بالعربون',full:'اللاعب يدفع السعر كاملًا',none:'بدون رسوم'},
+rx:'أي شيء آخر يجب أن يعرفه اللاعبون',opt:'(اختياري)',rxPh:'مثلًا: مضارب للإيجار بـ 100 جنيه، وحتى 4 لاعبين في الملعب',
+pyH:'الدفع',pyP:'اختر كل طرق الدفع المتاحة للاعبين.',pyO:'طريقة دفع أخرى',pyTo:'أين يرسل اللاعبون العربون',pyToH:'(عنوان إنستاباي أو رقم المحفظة، إذا كنتم تأخذون عربونًا)',
+pays:{cash:'نقدًا في النادي',card:'بطاقة في النادي',insta:'إنستاباي',voda:'فودافون كاش',wallet:'محافظ إلكترونية أخرى',bank:'تحويل بنكي'},
+stH:'الموظفون الذين يحتاجون حسابًا',stP:'لكل شخص حساب خاص، لتعرف من غيّر أي حجز.',stAdd:'+ إضافة شخص',sName:'الاسم',sPhone:'الهاتف',sRole:'الدور',sAccess:'الصلاحيات',
+roles:{owner:'المالك',mgr:'مدير',rec:'استقبال',coach:'مدرب'},
+access:{all:'كل شيء، بما فيه الأسعار والتقارير',edit:'إضافة الحجوزات ونقلها وإلغاؤها',view:'رؤية الحجوزات فقط'},
+coH:'كيف يتواصل معكم اللاعبون',coP:'تظهر هذه البيانات في صفحة الحجز وفي رسائل التأكيد.',wa:'رقم واتساب للحجز',call:'رقم للمكالمات',ifDiff:'(إذا كان مختلفًا)',ig:'إنستجرام',
+byName:'اسمك',byRole:'دورك في النادي',sendH:'من فضلك أرسل هذه أيضًا على واتساب',send1:'ملف الشعار، إذا كان لديكم.',send2:'من 3 إلى 5 صور للملاعب. صور الهاتف تكفي.',send3:'الحجوزات المسجلة بالفعل لمدة 14 يومًا القادمة. صورة من الدفتر تكفي.',
+ex:'العضويات أو الباقات أو المدربون',exH:'(فقط إذا أردتموها على تيكلي)',exPh:'مثلًا: باقة 10 حصص بـ 9,000 جنيه، والمدرب عمر الأحد من 5 إلى 9 مساءً',
+outH:'إجاباتك',outN:'إذا لم ينجح النسخ، حدد كل النص بالأعلى وانسخه بنفسك.',
+foot:'تُرسل إجاباتك إلى تيكلي فقط عندما تضغط إرسال. فريق تيكلي وحده يمكنه قراءتها.',
+send:'إرسال إلى تيكلي',sending:'جارٍ الإرسال...',needClub:'من فضلك اكتب اسم النادي أولًا.',needWa:'من فضلك أضف رقم واتساب للحجز.',needName:'من فضلك اكتب اسمك في آخر النموذج.',failSend:'لم نتمكن من الإرسال الآن. انسخ إجاباتك بالأسفل وأرسلها لنا على واتساب.',thH:'شكرًا، وصلتنا إجاباتك',thP:'سنراجعها ونتواصل معك على واتساب بالخطوة التالية. من فضلك أرسل الشعار وصور الملاعب هناك أيضًا.',again:'املأ بيانات نادٍ آخر',copyMine:'انسخ إجاباتي',
+clr:'ابدأ من جديد',clrSure:'اضغط مرة أخرى للمسح',copy:'نسخ الإجابات',copied:'تم النسخ. الصقها في واتساب.',shown:'إجاباتك بالأسفل.',
+prog:(n,m)=>`${n} من ${m} مكتمل`,rm:'حذف',
+chip:{club:'النادي',courts:'الملاعب',hours:'المواعيد',prices:'الأسعار',rules:'العربون',pay:'الدفع',staff:'الموظفون',contact:'التواصل'},
+o:{title:'بيانات تجهيز النادي على تيكلي',club:'النادي',colours:'ألوان النادي',logo:'الشعار',logoYes:'سأرسل الملف على واتساب',branches:'الفروع',courts:'الملاعب',hours:'مواعيد العمل',slot:'مدة الحجز',prices:'الأسعار (بالجنيه للملعب)',
+rules:'العربون والإلغاء',deposit:'العربون',freeCx:h=>`الإلغاء مجانًا حتى ${h} ساعة قبل الحجز`,late:'الإلغاء المتأخر أو عدم الحضور',notes:'ملاحظات للاعبين',pay:'الدفع',depTo:'يُرسل العربون إلى',staff:'حسابات الموظفين',contact:'التواصل مع اللاعبين',calls:'المكالمات',filled:'ملأ البيانات',extra:'العضويات أو الباقات أو المدربون',send:'سأرسل على واتساب: الشعار، صور الملاعب، حجوزات الـ 14 يومًا القادمة',none:'لم يُملأ',closed:'مغلق'}}
+};
+const SECS=['club','courts','hours','prices','rules','pay','staff','contact'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({f:{col1:'#1763a8',col2:'#c6ea2c',dep:'',late:''},branches:[{name:'',area:'',map:''}],courts:[{name:'',type:'pi',branch:0},{name:'',type:'pi',branch:0}],
+hours:Object.fromEntries(DAYS.map(d=>[d,{open:true,from:'08:00',to:'00:00'}])),slot:'',
+bands:[{name:'',days:'all',from:'08:00',to:'17:00',p60:'',p90:''},{name:'',days:'all',from:'17:00',to:'00:00',p60:'',p90:''}],pay:[],staff:[{name:'',phone:'',role:'owner',access:'all'}],logo:false});
+let S;try{S=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){S=null}
+if(!S||!S.f)S=window.claude?.hot?.data?.f?window.claude.hot.data:blank();
+let lang;try{lang=localStorage.getItem(LK)}catch(e){}
+if(lang!=='ar'&&lang!=='en')lang=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
+const t=k=>L[lang][k];
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const opts=(m,v)=>Object.entries(m).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${esc(x)}</option>`).join('');
+const fld=(list,i,f,lbl,extra='')=>`<div><label for="${list}-${i}-${f}">${esc(t(lbl))}</label><input id="${list}-${i}-${f}" data-l="${list}" data-n="${i}" data-f="${f}" value="${esc(S[list][i][f])}" ${extra}></div>`;
+const sel=(list,i,f,lbl,m)=>`<div><label for="${list}-${i}-${f}">${esc(t(lbl))}</label><select id="${list}-${i}-${f}" data-l="${list}" data-n="${i}" data-f="${f}">${opts(m,String(S[list][i][f]))}</select></div>`;
+const rmB=(list,i)=>`<button type="button" class="rm" data-rm="${list}" data-n="${i}" aria-label="${esc(t('rm'))}">×</button>`;
+const brNames=()=>Object.fromEntries(S.branches.map((b,i)=>[String(i),b.name||(t('brName')+' '+(i+1))]));
+
+function renderLists(){
+  document.getElementById('branches').innerHTML=S.branches.map((b,i)=>`<div class="row">${S.branches.length>1?rmB('branches',i):''}<div class="grid">${fld('branches',i,'name','brName')}${fld('branches',i,'area','brArea',`placeholder="${esc(t('brPh'))}"`)}${fld('branches',i,'map','brMap','dir="ltr" placeholder="https://maps.app.goo.gl/..."')}</div></div>`).join('');
+  const multi=S.branches.length>1;
+  document.getElementById('courtList').innerHTML=S.courts.map((c,i)=>`<div class="row">${rmB('courts',i)}<div class="grid">${fld('courts',i,'name','ctName',`placeholder="${esc(t('ctName'))} ${i+1}"`)}${sel('courts',i,'type','ctType',t('types'))}${multi?sel('courts',i,'branch','ctBranch',brNames()):''}</div></div>`).join('');
+  const s60=S.slot!=='90',s90=S.slot!=='60';
+  document.getElementById('bands').innerHTML=S.bands.map((b,i)=>`<div class="row">${rmB('bands',i)}<div class="grid">${fld('bands',i,'name','bName',`placeholder="${esc(t('bNamePh'))}"`)}${sel('bands',i,'days','bDays',t('bdays'))}${fld('bands',i,'from','bFrom','type="time"')}${fld('bands',i,'to','bTo','type="time"')}${s60?fld('bands',i,'p60','p60','inputmode="numeric" dir="ltr" placeholder="800"'):''}${s90?fld('bands',i,'p90','p90','inputmode="numeric" dir="ltr" placeholder="1,100"'):''}</div></div>`).join('');
+  document.getElementById('staffList').innerHTML=S.staff.map((s,i)=>`<div class="row">${rmB('staff',i)}<div class="grid">${fld('staff',i,'name','sName')}${fld('staff',i,'phone','sPhone','inputmode="tel" dir="ltr"')}${sel('staff',i,'role','sRole',t('roles'))}${sel('staff',i,'access','sAccess',t('access'))}</div></div>`).join('');
+  document.getElementById('days').innerHTML=DAYS.map(d=>{const h=S.hours[d];return `<div class="day${h.open?'':' off'}"><label><input type="checkbox" data-day="${d}" data-f="open"${h.open?' checked':''}> ${esc(t('days')[d])}</label><input type="time" aria-label="${esc(t('days')[d]+', '+t('from'))}" data-day="${d}" data-f="from" value="${esc(h.from)}"${h.open?'':' disabled'}><input type="time" aria-label="${esc(t('days')[d]+', '+t('to'))}" data-day="${d}" data-f="to" value="${esc(h.to)}"${h.open?'':' disabled'}></div>`}).join('');
+  document.getElementById('slot').innerHTML=Object.entries(t('slots')).map(([k,x])=>`<label class="pick"><input type="radio" name="slot" value="${k}"${S.slot===k?' checked':''}> ${esc(x)}</label>`).join('');
+  document.getElementById('payPicks').innerHTML=Object.entries(t('pays')).map(([k,x])=>`<label class="pick"><input type="checkbox" data-pay="${k}"${S.pay.includes(k)?' checked':''}> ${esc(x)}</label>`).join('');
+  document.getElementById('dep').innerHTML=opts(t('deps'),S.f.dep||'');
+  document.getElementById('late').innerHTML=opts(t('lates'),S.f.late||'');
+  depUI();
+}
+function depUI(){
+  const d=S.f.dep,w=document.getElementById('depVW');
+  w.style.visibility=d==='pct'||d==='fix'?'visible':'hidden';
+  w.querySelector('label').textContent=d==='pct'?t('depPct'):t('depFix');
+}
+function fillSimple(){document.querySelectorAll('[data-k]').forEach(el=>{if(el.tagName!=='SELECT'&&S.f[el.dataset.k]!=null)el.value=S.f[el.dataset.k]})}
+function applyLang(){
+  const r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=t(el.dataset.ph)});
+  const b=document.getElementById('lng');b.textContent=t('other');b.setAttribute('aria-label',lang==='ar'?'Switch to English':'التحويل للعربية');
+  document.title=lang==='ar'?'نموذج تجهيز النادي على تيكلي':'Tickly club setup form';
+  renderLists();progress();
+}
+const filled=v=>String(v??'').trim()!=='';
+const done={
+  club:()=>filled(S.f.nameEn)||filled(S.f.nameAr),
+  courts:()=>S.courts.some(c=>filled(c.name)),
+  hours:()=>filled(S.slot)&&DAYS.some(d=>S.hours[d].open),
+  prices:()=>S.bands.some(b=>filled(b.p60)||filled(b.p90)),
+  rules:()=>filled(S.f.dep)&&filled(S.f.late),
+  pay:()=>S.pay.length>0||filled(S.f.payOther),
+  staff:()=>S.staff.some(s=>filled(s.name)),
+  contact:()=>filled(S.f.wa)
+};
+function progress(){
+  const n=SECS.filter(s=>done[s]()).length;
+  document.getElementById('progT').textContent=t('prog')(n,SECS.length);
+  document.getElementById('progB').style.width=(n/SECS.length*100)+'%';
+  SECS.forEach(s=>document.getElementById(s).classList.toggle('done',done[s]()));
+  document.getElementById('chips').innerHTML=SECS.map((s,i)=>`<a href="#${s}" class="${done[s]()?'done':''}">${i+1}. ${esc(t('chip')[s])}</a>`).join('');
+}
+const form=document.getElementById('form');
+form.addEventListener('input',e=>{
+  const el=e.target,d=el.dataset;
+  if(d.k)S.f[d.k]=el.value;
+  else if(d.l)S[d.l][+d.n][d.f]=el.value;
+  else if(d.day){if(d.f==='open'){S.hours[d.day].open=el.checked;renderLists();document.querySelector(`[data-day="${d.day}"][data-f="open"]`)?.focus()}else S.hours[d.day][d.f]=el.value}
+  else if(d.pay){S.pay=el.checked?[...new Set([...S.pay,d.pay])]:S.pay.filter(x=>x!==d.pay)}
+  else if(el.name==='slot'){S.slot=el.value;renderLists();document.querySelector(`input[name=slot][value="${el.value}"]`)?.focus()}
+  if(d.k==='dep')depUI();
+  if(d.l==='branches'&&d.f==='name'){const nm=brNames();document.querySelectorAll('select[data-l="courts"][data-f="branch"]').forEach(x=>{const o=x.options[+d.n];if(o)o.textContent=nm[d.n]})}
+  save();progress();
+});
+form.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');
+  if(a){const k=a.dataset.add;const n={branches:{name:'',area:'',map:''},courts:{name:'',type:'pi',branch:0},bands:{name:'',days:'all',from:'',to:'',p60:'',p90:''},staff:{name:'',phone:'',role:'rec',access:'edit'}}[k];S[k].push(n);renderLists();save();progress();
+    const rows=document.querySelectorAll(`[data-l="${k}"][data-n="${S[k].length-1}"]`);rows[0]?.focus();}
+  if(r){const k=r.dataset.rm,i=+r.dataset.n;S[k].splice(i,1);if(k==='branches')S.courts.forEach(c=>{if(+c.branch===i)c.branch=0;else if(+c.branch>i)c.branch=+c.branch-1});renderLists();save();progress()}
+});
+document.getElementById('sameAll').onclick=()=>{const s=S.hours.sat;DAYS.forEach(d=>S.hours[d]={...s});renderLists();save();progress()};
+document.getElementById('logoF').onchange=e=>{
+  const f=e.target.files[0],p=document.getElementById('logoPrev');
+  if(!f){S.logo=false;p.innerHTML=`<span>${esc(t('noLogo'))}</span>`;save();return}
+  S.logo=true;save();const u=URL.createObjectURL(f);p.innerHTML='';const im=new Image();im.alt='';im.src=u;p.appendChild(im);
+};
+document.getElementById('lng').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem(LK,lang)}catch(e){}applyLang()};
+
+function answers(){
+  const o=t('o'),out=[],v=x=>filled(x)?String(x).trim():o.none;
+  const line=(k,x)=>out.push(`${k}: ${x}`);
+  out.push(`*${o.title}*`,'');
+  line(o.club,[S.f.nameEn,S.f.nameAr].filter(filled).join(' / ')||o.none);
+  line(o.colours,`${S.f.col1} , ${S.f.col2}`);
+  if(S.logo)line(o.logo,o.logoYes);
+  out.push('',`*${o.branches}*`);
+  S.branches.forEach((b,i)=>out.push(`- ${[b.name||(t('brName')+' '+(i+1)),b.area,b.map].filter(filled).join(' · ')}`));
+  const cs=S.courts.filter(c=>filled(c.name));
+  out.push('',`*${o.courts} (${cs.length})*`);
+  if(!cs.length)out.push(o.none);cs.forEach(c=>out.push(`- ${c.name.trim()} · ${t('types')[c.type]}${S.branches.length>1?' · '+(brNames()[String(c.branch)]||''):''}`));
+  out.push('',`*${o.hours}*`);
+  DAYS.forEach(d=>{const h=S.hours[d];out.push(`- ${t('days')[d]}: ${h.open?`${h.from||'?'} - ${h.to||'?'}`:o.closed}`)});
+  line(o.slot,S.slot?t('slots')[S.slot]:o.none);
+  out.push('',`*${o.prices}*`);
+  if(!done.prices())out.push(o.none);S.bands.filter(b=>filled(b.p60)||filled(b.p90)).forEach(b=>{
+    const p=[];if(filled(b.p60)&&S.slot!=='90')p.push(`${t('slots')['60']}: ${b.p60.trim()}`);if(filled(b.p90)&&S.slot!=='60')p.push(`${t('slots')['90']}: ${b.p90.trim()}`);
+    out.push(`- ${filled(b.name)?b.name.trim()+', ':''}${t('bdays')[b.days]}, ${b.from||'?'} - ${b.to||'?'}: ${p.join(' · ')}`)});
+  out.push('',`*${o.rules}*`);
+  const dep=S.f.dep;line(o.deposit,dep==='pct'?`${v(S.f.depV)}%`:dep==='fix'?`${v(S.f.depV)} ${lang==='ar'?'جنيه':'EGP'}`:dep?t('deps')[dep]:o.none);
+  if(filled(S.f.cxH))out.push(o.freeCx(S.f.cxH));
+  line(o.late,S.f.late?t('lates')[S.f.late]:o.none);
+  if(filled(S.f.rulesX))line(o.notes,S.f.rulesX.trim());
+  out.push('');
+  line(o.pay,[...S.pay.map(k=>t('pays')[k]),S.f.payOther].filter(filled).join(lang==='ar'?'، ':', ')||o.none);
+  if(filled(S.f.payTo))line(o.depTo,S.f.payTo.trim());
+  out.push('',`*${o.staff}*`);
+  if(!done.staff())out.push(o.none);S.staff.filter(s=>filled(s.name)).forEach(s=>out.push(`- ${s.name.trim()}${filled(s.phone)?' · '+s.phone.trim():''} · ${t('roles')[s.role]} · ${t('access')[s.access]}`));
+  out.push('',`*${o.contact}*`);
+  line('WhatsApp',v(S.f.wa));
+  if(filled(S.f.call))line(o.calls,S.f.call.trim());
+  if(filled(S.f.ig))line('Instagram',S.f.ig.trim());
+  if(filled(S.f.extra))out.push('',`*${o.extra}*`,S.f.extra.trim());
+  out.push('');
+  if(filled(S.f.byName))line(o.filled,[S.f.byName,S.f.byRole].filter(filled).map(x=>x.trim()).join(', '));
+  out.push(o.send);
+  return out.join('\n');
+}
+const toast=m=>{const el=document.getElementById('toast');el.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>el.textContent='',4000)};
+document.getElementById('copy').onclick=async()=>{
+  const txt=answers(),box=document.getElementById('out'),ta=document.getElementById('outT');
+  ta.value=txt;box.classList.add('show');
+  try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){toast(t('shown'));ta.focus();ta.select();box.scrollIntoView({block:'center'})}
+};
+
+let busy=false;
+const goTo=id=>{const el=document.getElementById(id);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}};
+const sendBtn=document.getElementById('send');
+sendBtn.onclick=async()=>{
+  if(busy)return;
+  const club=[S.f.nameEn,S.f.nameAr].filter(filled).map(x=>String(x).trim()).join(' / ');
+  if(!club){toast(t('needClub'));goTo('nameEn');return}
+  if(!filled(S.f.wa)){toast(t('needWa'));goTo('wa');return}
+  if(!filled(S.f.byName)){toast(t('needName'));goTo('byName');return}
+  if(document.getElementById('hpw').value){document.body.classList.add('sent');scrollTo(0,0);return}
+  busy=true;sendBtn.disabled=true;sendBtn.textContent=t('sending');
+  try{
+    const cfg=window.TICKLY_DB||{};
+    if(!cfg.url||!cfg.key)throw new Error('not set up');
+    const cut=(x,n)=>filled(x)?String(x).trim().slice(0,n):null;
+    const r=await fetch(cfg.url+'/rest/v1/setup_forms',{method:'POST',headers:{'apikey':cfg.key,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({club_name:club.slice(0,200),contact_name:cut(S.f.byName,200),contact_role:cut(S.f.byRole,200),whatsapp:cut(S.f.wa,40),lang,answers:S,summary:answers().slice(0,20000)})});
+    if(!r.ok)throw new Error('status '+r.status);
+    try{localStorage.removeItem(SK)}catch(e){}
+    document.body.classList.add('sent');scrollTo(0,0);
+  }catch(e){
+    const box=document.getElementById('out');document.getElementById('outT').value=answers();box.classList.add('show');
+    box.scrollIntoView({block:'center'});toast(t('failSend'));
+  }finally{busy=false;sendBtn.disabled=false;sendBtn.textContent=t('send')}
+};
+document.getElementById('again').onclick=()=>{S=blank();save();location.reload()};
+const clr=document.getElementById('clr');
+clr.onclick=()=>{
+  if(!clr.dataset.sure){clr.dataset.sure=1;clr.textContent=t('clrSure');setTimeout(()=>{delete clr.dataset.sure;clr.textContent=t('clr')},4000);return}
+  delete clr.dataset.sure;clr.textContent=t('clr');S=blank();save();
+  document.querySelectorAll('[data-k]').forEach(el=>{if(el.tagName!=='SELECT')el.value=S.f[el.dataset.k]??''});
+  document.getElementById('logoF').value='';document.getElementById('logoPrev').innerHTML=`<span>${esc(t('noLogo'))}</span>`;
+  document.getElementById('out').classList.remove('show');applyLang();
+};
+fillSimple();
+applyLang();
+}
+</script>
+</body>
+</html>

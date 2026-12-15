@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tickly inbox</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>tickly</span><em>inbox</em></div>
+  <button type="button" id="out" class="ghost" hidden>Sign out</button>
+</header>
+
+<main>
+  <section id="login" class="card login" hidden>
+    <h1>Owner sign in</h1>
+    <p class="mute">Only the Tickly owner can open this page.</p>
+    <form id="lf" autocomplete="on">
+      <label for="em">Email</label>
+      <input id="em" type="email" autocomplete="username" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button type="submit" class="pri" id="lb">Sign in</button>
+      <p class="err" id="lerr" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="cols">
+      <div class="list" id="listPane">
+        <div class="lh"><h1>Clients</h1><button type="button" class="ghost sm" id="reload">Refresh</button></div>
+        <input id="q" type="search" placeholder="Search by club or person" aria-label="Search">
+        <div class="filters" id="filters"></div>
+        <ul id="items" class="items"></ul>
+        <p class="mute empty" id="empty" hidden>No forms yet.</p>
+      </div>
+      <div class="detail" id="detailPane">
+        <div class="pick mute" id="pickMsg">Choose a client to see everything they filled in.</div>
+        <article id="detail" hidden></article>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../assets/tickly-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
