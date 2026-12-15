@@ -168,7 +168,7 @@ kbd{font:600 11px Inter,sans-serif;border:1px solid var(--line2);border-bottom-w
 .kc.drag{opacity:.35}
 .kc.ghost{position:fixed;z-index:200;pointer-events:none;transform:rotate(2.5deg) scale(1.03);box-shadow:0 30px 60px -10px rgba(0,0,0,.6);border-color:var(--or)}
 .kc .n{display:flex;align-items:center;gap:8px;font-weight:600}
-.kc .n span:not(.ki){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kc .n span:not(.ki){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:start}
 .kc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .kc .m .v{margin-inline-start:auto;font:700 12.5px Sora,sans-serif;color:var(--ok)}
 .ki{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
