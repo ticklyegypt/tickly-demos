@@ -196,7 +196,8 @@ function safeUrl(u) {
   if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
   try { const x = new URL(s); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; }
 }
-function waLink(p) { let d = String(p || '').replace(/\D/g, ''); if (!d) return null; if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '20' + d.slice(1); return 'https://wa.me/' + d; }
+function waLink(p, text) { let d = String(p || '').replace(/\D/g, ''); if (d.length < 8) return null; if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '20' + d.slice(1); return 'https://wa.me/' + d + (text ? '?text=' + encodeURIComponent(text) : ''); }
+function reachable(d) { return !!(safeUrl(d.instagram) || waLink(d.whatsapp)); }
 function telLink(p) { const d = String(p || '').replace(/[^\d+]/g, ''); return d ? 'tel:' + d : null; }
 function initials(n) { const w = String(n || '?').trim().split(/\s+/); return (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
 function avatar(name, kind, size) { const a = h('div.av', {style: {background: KC[kind] || KC.other}}, initials(name)); if (size) Object.assign(a.style, {width: size + 'px', height: size + 'px', fontSize: Math.round(size * .38) + 'px', borderRadius: Math.round(size * .3) + 'px'}); return a; }
@@ -253,7 +254,7 @@ function defaultMonthly() { const p = plans(); return p.length ? +p[0].monthly |
 function potential() { return deals().filter(d => OPEN.includes(d.stage)).reduce((s, d) => s + (+d.monthly_fee || defaultMonthly()), 0); }
 const due = () => deals().filter(d => d.next_at && d.next_at <= today() && OPEN.includes(d.stage)).sort((a, b) => a.next_at.localeCompare(b.next_at));
 function dmsOn(day) { return D().acts.filter(a => a.kind === 'dm' && iso(new Date(a.at)) === day).length; }
-function queue() { return deals().filter(d => d.stage === 'todo').sort((a, b) => (a.dm_day || '9999').localeCompare(b.dm_day || '9999') || a.position - b.position); }
+function queue() { return deals().filter(d => d.stage === 'todo' && reachable(d)).sort((a, b) => (a.dm_day || '9999').localeCompare(b.dm_day || '9999') || a.position - b.position); }
 const newForms = () => forms().filter(f => f.status === 'new' && !S.seen.has(f.id));
 const newLeads = () => D().leads.filter(l => l.status === 'new' && !S.seen.has(l.id));
 function markSeen(id) { if (S.seen.has(id)) return; S.seen.add(id); store.set('seen', Array.from(S.seen).slice(-800)); chrome(); }
@@ -554,6 +555,12 @@ function drawBoard() {
     b.append(h('section.col', {'data-stage': s}, h('h2', h('i', {style: {background: SC[s]}}), T.stages[s], h('small', ds.length), tot ? h('em', egp(tot) + T.perMonth) : null), cards));
   });
 }
+function reachIcons(d) {
+  const ig = safeUrl(d.instagram), wa = waLink(d.whatsapp);
+  if (!ig && !wa) return null;
+  const a = (u, cls, icon, label) => h('a.ri.' + cls, {href: u, target: '_blank', rel: 'noopener noreferrer', title: label, 'aria-label': label + ': ' + d.name, onclick: e => e.stopPropagation(), onpointerdown: e => e.stopPropagation(), draggable: 'false'}, ic(icon));
+  return h('span.ris', ig && a(ig, 'ig', 'ig', T.openIgFull), wa && a(wa, 'wa', 'msg', T.openWaFull));
+}
 function dealCard(d) {
   const isDue = d.next_at && d.next_at <= today() && OPEN.includes(d.stage);
   const c = h('article.kc', {tabindex: '0', 'data-id': d.id, onkeydown: e => { if (e.key === 'Enter') openDeal(d); }},
@@ -562,7 +569,8 @@ function dealCard(d) {
       isDue ? h('span.chip.warn', ic('clock'), d.next_at < today() ? T.overdue : T.due) : d.next_at && OPEN.includes(d.stage) ? h('span.chip', relDay(d.next_at)) : null,
       d.stage === 'todo' && d.dm_day && h('span.chip', dayName(d.dm_day)),
       d.form_id && h('span.chip.blue', ic('form')),
-      d.monthly_fee ? h('span.v', egp(d.monthly_fee)) : null));
+      d.monthly_fee ? h('span.v', egp(d.monthly_fee)) : null,
+      OPEN.includes(d.stage) && reachIcons(d)));
   dragify(c, d);
   return c;
 }
@@ -762,16 +770,20 @@ function openFocus() {
     const d = q[0];
     if (!d || dmsOn(today()) >= daily && sentNow > 0 && !q.length) return done();
     if (!d) return done();
-    const igU = safeUrl(d.instagram) || safeUrl(d.website);
-    const txt = dmText(d, 'dm', l, true);
+    const igU = safeUrl(d.instagram);
+    const txt = dmText(d, 'dm', l, true), plain = txt.replace(/\[\[|\]\]/g, '');
+    const waU = waLink(d.whatsapp, plain);
     const segL = h('div.seg', ['ar', 'en'].map(x => h('button', {type: 'button', 'aria-pressed': String(l === x), onclick: () => { l = x; draw(); }}, x === 'ar' ? T.langAr : T.langEn)));
     body.append(h('div.fcard',
       h('div.place', avatar(d.name, d.kind, 56), h('div', {style: {minWidth: 0}}, h('h2', d.name), h('div.facts', {style: {marginTop: '6px'}}, h('span.chip', T.kinds[d.kind]), d.area && h('span.chip', d.area), d.dm_day && h('span.chip', dayName(d.dm_day)), h('span.chip.or', (dmsOn(today()) + 1) + ' ' + T.of + ' ' + daily)))),
       d.notes && h('div.fact-note', d.notes),
       h('div', {style: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginTop: '16px'}}, h('small.mute', T.personalise), segL),
       h('div.dmtext', {dir: l === 'ar' ? 'rtl' : 'ltr', lang: l}, markText(txt)),
+      h('div.freach',
+        igU && h('a.btn.ig', {href: igU, target: '_blank', rel: 'noopener noreferrer', onclick: () => { copy(plain); }}, ic('ig'), T.openIgFull, h('small', T.copiesMsg)),
+        waU && h('a.btn.wa', {href: waU, target: '_blank', rel: 'noopener noreferrer'}, ic('msg'), T.openWaFull, h('small', T.msgFilled))),
       h('div.factions',
-        h('button.btn.pri', {type: 'button', onclick: async () => { await copy(txt.replace(/\[\[|\]\]/g, '')); if (igU) window.open(igU, '_blank', 'noopener'); }}, ic('copy'), igU ? T.copyDm.split(' ')[0] + ' + ' + T.openProfile : T.copyDm),
+        h('button.btn.pri', {type: 'button', onclick: () => copy(plain)}, ic('copy'), T.copyDm),
         h('button.btn.ok', {type: 'button', onclick: async () => { sentNow++; await setStage(d, 'dmed', {quiet: true}); toast('✓ ' + d.name); next(); }}, ic('check'), T.markSent),
         h('button.btn', {type: 'button', onclick: () => { skipped.add(d.id); next(); }}, ic('clock'), T.skipFor),
         h('button.btn', {type: 'button', onclick: async () => { await setStage(d, 'lost', {quiet: true}); next(); }}, ic('x'), T.notFit))));
@@ -821,7 +833,6 @@ function ftLabel(name, mime) {
 function bytes(n) { if (n == null) return ''; const u = ['B', 'KB', 'MB', 'GB']; let i = 0; n = +n; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(n < 10 ? 1 : 0) : n) + ' ' + u[i]; }
 
 // ---------- leads list (Instagram + WhatsApp only) ----------
-const reachable = d => !!(safeUrl(d.instagram) || waLink(d.whatsapp));
 VIEWS.reach = v => {
   S.rf = S.rf || {q: '', kind: 'all'};
   const all = deals().filter(d => d.stage !== 'lost');
