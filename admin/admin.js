@@ -129,7 +129,7 @@ function renderV1(r) {
 // ---------- board ----------
 const STATUS = {new:'New', in_progress:'In progress', live:'Live', archived:'Archived'};
 const FLOW = ['new', 'in_progress', 'live'];
-const KIND = {padel:'Padel courts', gym:'Gym', study:'Study or coworking', clinic:'Clinic', salon:'Salon or barber', academy:'Academy'};
+const KIND = {padel:'Padel courts', gym:'Gym', study:'Study or coworking', clinic:'Clinic', salon:'Salon or barber', academy:'Academy', custom:'Custom system request'};
 const CHECK = [
   ['called', 'Called them back'],
   ['assets', 'Got the logo and photos'],
@@ -172,7 +172,7 @@ function card(r) {
   const i = FLOW.indexOf(r.status);
   const kind = KIND[r.atype] || (r.atype ? r.atype : 'Padel club (old form)');
   return `<div class="kc" data-id="${esc(r.id)}">
-  <button type="button" class="open" data-open="${esc(r.id)}"><span class="nm">${txt(r.club_name)}${r.is_sample ? '<span class="badge sample">Sample</span>' : ''}${r.aquick === 'true' ? '<span class="badge quick">Call me</span>' : ''}</span>
+  <button type="button" class="open" data-open="${esc(r.id)}"><span class="nm">${txt(r.club_name)}${r.is_sample ? '<span class="badge sample">Sample</span>' : ''}${r.aquick === 'true' ? '<span class="badge quick">Call me</span>' : ''}${r.atype === 'custom' ? '<span class="badge quick">Custom</span>' : ''}</span>
   <span class="sub">${esc(kind)}${has(r.contact_name) ? ' · ' + esc(r.contact_name) : ''}</span>
   <span class="sub">${esc(when(r.submitted_at))}${has(r.aref) ? ' · ' + esc(r.aref) : ''}</span></button>
   <div class="prog"><span><i style="width:${pct}%"></i></span>${n.done.length}/${CHECK.length}</div>
@@ -289,6 +289,36 @@ function renderV2(r) {
   <dt>Team on the dashboard</dt><dd>${a.staff != null && a.staff !== '' ? esc(a.staff) : txt('')}</dd></dl>
   ${has(a.notes) ? `<h3>Their notes</h3><div class="box" dir="auto">${esc(a.notes)}</div>` : ''}`;
 }
+const CU = {
+  place: {padel:'Courts', gym:'Gym', study:'Study or coworking', clinic:'Clinic', salon:'Salon or barber', academy:'Academy', other:'Something else'},
+  needs: {bookings:'Online booking for customers', dashboard:'Dashboard for owner and team', staff:'Different access for each staff member', members:'Memberships, packages and renewals', classes:'Classes or groups, with coaches', payments:'Deposits and payments', checkin:'Customer check-in', clients:'A record for each customer', invoices:'Invoices and receipts as PDF', reports:'Income and usage reports', branches:'Several branches in one system', sales:'Selling products or a café', reminders:'Reminding customers of bookings', other:'Something else'},
+  now: {notebook:'Notebook', whatsapp:'WhatsApp and calls', sheets:'Excel or a sheet', app:'An app or program'},
+  daily: {lt20:'0 to 20', '20-50':'20 to 50', '50-150':'50 to 150', '150+':'Over 150'},
+  when: {asap:'As soon as possible', month:'Within a month', '3months':'In 1 to 3 months', asking:'Just asking for now'},
+  budget: {'15-20':'14,900 to 20,000 EGP', '20-35':'20,000 to 35,000 EGP', '35+':'Over 35,000 EGP', unsure:'Not sure yet'},
+  langs: {both:'Arabic and English', ar:'Arabic only', en:'English only'},
+  role: {owner:'Owner', manager:'Manager', staff:'Staff', other:'Other'}
+};
+function renderCustom(r) {
+  const a = r.answers || {}, arr = v => Array.isArray(v) ? v : [];
+  const pick = (m, k) => has(k) ? esc(m[k] || k) : txt('');
+  const chips = (m, v) => arr(v).length ? `<span class="chips">${arr(v).map(k => `<span>${esc(m[k] || k)}</span>`).join('')}</span>` : txt('');
+  const ig = String(a.insta || '').replace(/^@/, '').trim(), igOk = /^[A-Za-z0-9._]{1,30}$/.test(ig);
+  return `
+  <h3>What they want built</h3>
+  <dl><dt>Kind of place</dt><dd>${pick(CU.place, a.place)}</dd><dt>Area</dt><dd>${txt(a.area)}</dd><dt>Branches</dt><dd>${txt(a.branches)}</dd>
+  <dt>Needs</dt><dd>${chips(CU.needs, a.needs)}</dd></dl>
+  <h3>In their words</h3><div class="box" dir="auto">${esc(a.story || '')}</div>
+  <h3>How they work today</h3>
+  <dl><dt>Bookings now</dt><dd>${chips(CU.now, a.now)}</dd><dt>About their program</dt><dd>${txt(a.nowApp)}</dd>
+  <dt>People on the dashboard</dt><dd>${a.staff != null && a.staff !== '' ? esc(a.staff) : txt('')}</dd><dt>Bookings a day</dt><dd>${pick(CU.daily, a.daily)}</dd>
+  <dt>An app or site they like</dt><dd>${txt(a.example)}</dd></dl>
+  <h3>Timing and budget</h3>
+  <dl><dt>When</dt><dd>${pick(CU.when, a.when)}</dd><dt>Budget</dt><dd>${pick(CU.budget, a.budget)}</dd><dt>Language</dt><dd>${pick(CU.langs, a.langs)}</dd></dl>
+  <h3>Contact</h3>
+  <dl><dt>Name</dt><dd>${txt(a.contact)}</dd><dt>Role</dt><dd>${pick(CU.role, a.role)}</dd><dt>WhatsApp</dt><dd>${txt(a.phone || r.whatsapp)}</dd>
+  <dt>Instagram</dt><dd>${igOk ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener noreferrer">@${esc(ig)}</a>` : txt(a.insta)}</dd></dl>`;
+}
 let detailRow = null, notesState = null;
 function drawDetailStatus() {
   const r = rows.find(x => x.id === current) || detailRow; if (!r || !$('stsel')) return;
@@ -323,7 +353,7 @@ async function openOne(id) {
     <ul class="check">${CHECK.map(([k, l]) => `<li><label><input type="checkbox" data-ck="${k}"${notesState.done.includes(k) ? ' checked' : ''}><span>${l}</span></label></li>`).join('')}</ul>
     <div class="own"><h3>Your notes</h3><label for="nt" class="mute" style="font-weight:400">Only you see these.</label><textarea id="nt" maxlength="4500">${esc(notesState.notes)}</textarea>
     <button type="button" class="pri" id="save">Save notes</button><span class="saved" id="svd" role="status"></span></div>
-    ${a.v === 2 ? renderV2(r) : renderV1(r)}
+    ${a.v === 3 && a.type === 'custom' ? renderCustom(r) : a.v === 2 ? renderV2(r) : renderV1(r)}
     <details><summary>See the form as they sent it (text)</summary><div class="box" dir="auto" style="margin-top:10px">${esc(r.summary || '')}</div></details>`;
     drawDetailStatus();
     $('dx').onclick = closeOne;

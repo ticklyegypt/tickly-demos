@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-def-theme="dark" data-tar="تيكلي · اشرحلنا النظام اللي محتاجه" data-ten="Tickly · Tell us about the system you need">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تيكلي · اشرحلنا النظام اللي محتاجه</title>
+<meta name="description" content="Tell Tickly about the custom booking and management system your place needs, and get a clear one-time price before any work starts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tickly · A custom system for your place">
+<meta property="og:description" content="Tell us how your place works and what the system should do. You get a clear one-time price before any work starts.">
+<meta property="og:image" content="https://ticklyegypt.github.io/tickly-demos/assets/og.png">
+<meta property="og:url" content="https://ticklyegypt.github.io/tickly-demos/custom/">
+<meta name="theme-color" content="#16181d">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<script src="../assets/site.js?v=20261215d"></script>
+<link rel="stylesheet" href="../assets/home.css?v=20261216a">
+<style>
+.cu-hero{padding-block:clamp(36px,6vw,72px) 10px}
+.cu-hero h1{font-size:clamp(34px,5.6vw,60px);margin-top:14px}
+.cu-hero .lead{color:var(--mute);font-size:18px;margin-top:14px;max-width:38em}
+.cu-pts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cu-pts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+section.cu{padding-block:20px clamp(64px,8vw,110px)}
+.cf{max-width:820px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);margin-top:18px}
+.blk>h2{font-size:22px;display:flex;align-items:center;gap:12px}
+.blk>h2 i{font:800 15px Sora,sans-serif;font-style:normal;color:#fff;background:var(--o);width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;flex:none}
+.blk>p.h{color:var(--mute);font-size:15.5px;margin-top:6px}
+.fl{margin-top:18px}
+.fl>label,.fl>.lb{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.fl>label small,.fl>.lb small{color:var(--mute);font-weight:500}
+.cf textarea,.cf select{width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;padding:12px 15px}
+.cf .in{background:var(--bg)}
+.cf textarea{min-height:170px;resize:vertical;line-height:1.6}
+.cf textarea.sm{min-height:96px}
+.cf textarea:focus,.cf select:focus{outline:none;border-color:var(--o)}
+.cf .bad{border-color:#ff6b5b!important}
+.err{color:var(--bad);font-size:14px;margin-top:6px;font-weight:600}
+.err:empty{display:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:560px){.g2{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;transition:border-color .15s,background .15s,color .15s}
+.chips label:hover span{border-color:var(--hover)}
+.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--o);outline-offset:2px}
+.cnt{color:var(--mute);font-size:13px;margin-top:6px;text-align:end}
+.send{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.send .btn{min-width:220px}
+.send p{color:var(--mute);font-size:15px;flex:1;min-width:14em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:clamp(28px,5vw,48px)}
+.done .ok{width:64px;height:64px;border-radius:20px;background:var(--o);display:grid;place-items:center;margin:0 auto 16px}
+.done h2{font-size:clamp(26px,4vw,36px)}
+.done p{color:var(--mute);margin-top:10px;font-size:17px}
+.done .ref{display:inline-block;margin-top:14px;font:700 18px Sora,monospace;letter-spacing:.06em;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px 16px}
+.done .btn{margin-top:22px}
+.saved{color:var(--mute);font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+<a class="logo" href="../" aria-label="Tickly"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a>
+<nav class="nav">
+<a class="hide-s" href="../#prices"><span class="ar">الأسعار</span><span class="en">Prices</span></a>
+<a class="hide-s" href="../work/"><span class="ar">شغلنا</span><span class="en">Our work</span></a>
+<button class="lng" id="lng" type="button" aria-label="Change language"><span class="ar">English</span><span class="en">عربي</span></button>
+</nav>
+</div></header>
+
+<main>
+<section class="band cu-hero"><div class="wrap cf">
+<span class="kick"><span class="ar">نظام مخصوص</span><span class="en">Custom system</span></span>
+<h1><span class="ar">اشرحلنا النظام اللي مكانك محتاجه</span><span class="en">Tell us about the system your place needs</span></h1>
+<p class="lead"><span class="ar">كل ما تشرح أكتر، كل ما عرض السعر يبقى أدق. مش لازم تعرف أسماء تقنية، اكتب بكلامك العادي زي ما بتحكي لحد.</span><span class="en">The more you explain, the more exact your quote will be. You don't need technical words. Write it the way you'd tell a friend.</span></p>
+<div class="cu-pts"><span><span class="ar">من 14,900 جنيه، مرة واحدة</span><span class="en">From 14,900 EGP, paid once</span></span><span><span class="ar">15 تعديل ببلاش في أول 120 يوم</span><span class="en">15 free edits in the first 120 days</span></span><span><span class="ar">عرض سعر واضح قبل أي شغل</span><span class="en">A clear quote before any work</span></span></div>
+</div></section>
+
+<section class="band cu"><div class="wrap cf" id="wrapf">
+<form id="cf" novalidate autocomplete="on">
+
+<div class="blk">
+<h2><i>1</i><span class="ar">مكانك</span><span class="en">Your place</span></h2>
+<div class="fl"><label for="c-name"><span class="ar">اسم المكان</span><span class="en">Name of your place</span></label><input class="in" id="c-name" maxlength="120" autocomplete="organization"><div class="err" id="e-name"></div></div>
+<div class="fl"><span class="lb"><span class="ar">نوع المكان</span><span class="en">Kind of place</span></span>
+<div class="chips" data-one="place">
+<label><input type="radio" name="place" value="padel"><span><span class="ar">ملاعب</span><span class="en">Courts</span></span></label>
+<label><input type="radio" name="place" value="gym"><span><span class="ar">جيم</span><span class="en">Gym</span></span></label>
+<label><input type="radio" name="place" value="study"><span><span class="ar">مذاكرة أو كوورك</span><span class="en">Study or coworking</span></span></label>
+<label><input type="radio" name="place" value="clinic"><span><span class="ar">عيادة</span><span class="en">Clinic</span></span></label>
+<label><input type="radio" name="place" value="salon"><span><span class="ar">صالون أو باربر</span><span class="en">Salon or barber</span></span></label>
+<label><input type="radio" name="place" value="academy"><span><span class="ar">أكاديمية</span><span class="en">Academy</span></span></label>
+<label><input type="radio" name="place" value="other"><span><span class="ar">حاجة تانية</span><span class="en">Something else</span></span></label>
+</div></div>
+<div class="g2">
+<div class="fl"><label for="c-area"><span class="ar">المنطقة</span><span class="en">Area</span> <small><span class="ar">(اختياري)</span><span class="en">(optional)</span></small></label><input class="in" id="c-area" maxlength="120" data-ph-ar="مثلاً: التجمع الخامس" data-ph-en="For example: New Cairo"></div>
+<div class="fl"><label for="c-br"><span class="ar">عدد الفروع</span><span class="en">Branches</span></label><select id="c-br"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option></select></div>
+</div>
+</div>
+
+<div class="blk">
+<h2><i>2</i><span class="ar">النظام يعمل إيه؟</span><span class="en">What should the system do?</span></h2>
+<p class="h"><span class="ar">اختار كل اللي محتاجه، حتى لو مش متأكد.</span><span class="en">Pick everything you need, even if you're not sure.</span></p>
+<div class="fl"><div class="chips" data-many="needs">
+<label><input type="checkbox" name="needs" value="bookings"><span><span class="ar">حجز أونلاين للعملاء</span><span class="en">Online booking for customers</span></span></label>
+<label><input type="checkbox" name="needs" value="dashboard"><span><span class="ar">لوحة تحكم ليك ولفريقك</span><span class="en">A dashboard for you and your team</span></span></label>
+<label><input type="checkbox" name="needs" value="staff"><span><span class="ar">صلاحيات مختلفة لكل موظف</span><span class="en">Different access for each staff member</span></span></label>
+<label><input type="checkbox" name="needs" value="members"><span><span class="ar">اشتراكات وباقات وتجديد</span><span class="en">Memberships, packages and renewals</span></span></label>
+<label><input type="checkbox" name="needs" value="classes"><span><span class="ar">كلاسات أو مجموعات ومدربين</span><span class="en">Classes or groups, with coaches</span></span></label>
+<label><input type="checkbox" name="needs" value="payments"><span><span class="ar">عرابين ومدفوعات</span><span class="en">Deposits and payments</span></span></label>
+<label><input type="checkbox" name="needs" value="checkin"><span><span class="ar">تسجيل حضور العملاء</span><span class="en">Customer check-in</span></span></label>
+<label><input type="checkbox" name="needs" value="clients"><span><span class="ar">ملف لكل عميل وتاريخه</span><span class="en">A record for each customer</span></span></label>
+<label><input type="checkbox" name="needs" value="invoices"><span><span class="ar">فواتير وإيصالات PDF</span><span class="en">Invoices and receipts as PDF</span></span></label>
+<label><input type="checkbox" name="needs" value="reports"><span><span class="ar">تقارير الدخل والإشغال</span><span class="en">Income and usage reports</span></span></label>
+<label><input type="checkbox" name="needs" value="branches"><span><span class="ar">كذا فرع في نظام واحد</span><span class="en">Several branches in one system</span></span></label>
+<label><input type="checkbox" name="needs" value="sales"><span><span class="ar">بيع منتجات أو كافيه</span><span class="en">Selling products or a café</span></span></label>
+<label><input type="checkbox" name="needs" value="reminders"><span><span class="ar">تذكير العملاء بمواعيدهم</span><span class="en">Reminding customers of their bookings</span></span></label>
+<label><input type="checkbox" name="needs" value="other"><span><span class="ar">حاجة تانية</span><span class="en">Something else</span></span></label>
+</div></div>
+<div class="fl"><label for="c-story"><span class="ar">اشرحلنا بكلامك</span><span class="en">Explain it in your own words</span></label>
+<p class="h mute" style="font-size:15px;margin:-2px 0 10px"><span class="ar">يوم الشغل عندك ماشي إزاي؟ العميل بيحجز إزاي؟ إيه اللي بيضيّع وقتك أو فلوسك؟ وعايز النظام يعمل إيه بالظبط؟</span><span class="en">How does a working day go? How do customers book? What wastes your time or money? What exactly should the system do?</span></p>
+<textarea id="c-story" maxlength="4000" data-ph-ar="مثلاً: عندنا 3 فروع و12 ملعب. الحجز كله على واتساب، وعايزين العميل يحجز ويدفع عربون، والمدير يشوف دخل كل فرع، والكابتن يشوف مجموعاته بس..." data-ph-en="For example: we have 3 branches and 12 courts. All bookings come on WhatsApp. We want customers to book and pay a deposit, the manager to see each branch's income, and each coach to see only their own groups..."></textarea>
+<div class="cnt"><span id="c-cnt">0</span> / 4000</div><div class="err" id="e-story"></div></div>
+</div>
+
+<div class="blk">
+<h2><i>3</i><span class="ar">شغال إزاي دلوقتي؟</span><span class="en">How you work today</span></h2>
+<div class="fl"><span class="lb"><span class="ar">بتنظم الحجوزات بإيه؟</span><span class="en">How do you keep bookings now?</span></span>
+<div class="chips" data-many="now">
+<label><input type="checkbox" name="now" value="notebook"><span><span class="ar">دفتر</span><span class="en">A notebook</span></span></label>
+<label><input type="checkbox" name="now" value="whatsapp"><span><span class="ar">واتساب وتليفون</span><span class="en">WhatsApp and calls</span></span></label>
+<label><input type="checkbox" name="now" value="sheets"><span><span class="ar">إكسل أو شيت</span><span class="en">Excel or a sheet</span></span></label>
+<label><input type="checkbox" name="now" value="app"><span><span class="ar">أبلكيشن أو برنامج</span><span class="en">An app or a program</span></span></label>
+</div></div>
+<div class="fl"><label for="c-nowapp"><span class="ar">لو بتستخدم برنامج: اسمه إيه وإيه اللي مضايقك فيه؟</span><span class="en">If you use a program: what is it, and what bothers you about it?</span> <small><span class="ar">(اختياري)</span><span class="en">(optional)</span></small></label><textarea class="sm" id="c-nowapp" maxlength="800"></textarea></div>
+<div class="g2">
+<div class="fl"><label for="c-staff"><span class="ar">كام حد هيستخدم اللوحة؟</span><span class="en">How many people will use the dashboard?</span></label><input class="in" id="c-staff" type="number" min="1" max="500" inputmode="numeric"></div>
+<div class="fl"><label for="c-daily"><span class="ar">حجوزات في اليوم تقريباً</span><span class="en">Bookings a day, roughly</span></label><select id="c-daily"><option value=""></option><option value="lt20">0–20</option><option value="20-50">20–50</option><option value="50-150">50–150</option><option value="150+">150+</option></select></div>
+</div>
+<div class="fl"><label for="c-ex"><span class="ar">فيه أبلكيشن أو موقع عاجبك؟</span><span class="en">Any app or site you like?</span> <small><span class="ar">(اختياري، اكتب اسمه أو اللينك)</span><span class="en">(optional, its name or link)</span></small></label><input class="in" id="c-ex" maxlength="300"></div>
+</div>
+
+<div class="blk">
+<h2><i>4</i><span class="ar">الميعاد والميزانية</span><span class="en">Timing and budget</span></h2>
+<div class="fl"><span class="lb"><span class="ar">محتاجه إمتى؟</span><span class="en">When do you need it?</span></span>
+<div class="chips" data-one="when">
+<label><input type="radio" name="when" value="asap"><span><span class="ar">في أقرب وقت</span><span class="en">As soon as possible</span></span></label>
+<label><input type="radio" name="when" value="month"><span><span class="ar">خلال شهر</span><span class="en">Within a month</span></span></label>
+<label><input type="radio" name="when" value="3months"><span><span class="ar">خلال 1 لـ 3 شهور</span><span class="en">In 1 to 3 months</span></span></label>
+<label><input type="radio" name="when" value="asking"><span><span class="ar">بسأل بس دلوقتي</span><span class="en">Just asking for now</span></span></label>
+</div></div>
+<div class="fl"><span class="lb"><span class="ar">الميزانية اللي في دماغك</span><span class="en">The budget you have in mind</span> <small><span class="ar">(بالجنيه، مرة واحدة)</span><span class="en">(EGP, paid once)</span></small></span>
+<div class="chips" data-one="budget">
+<label><input type="radio" name="budget" value="15-20"><span>14,900–20,000</span></label>
+<label><input type="radio" name="budget" value="20-35"><span>20,000–35,000</span></label>
+<label><input type="radio" name="budget" value="35+"><span><span class="ar">أكتر من 35,000</span><span class="en">Over 35,000</span></span></label>
+<label><input type="radio" name="budget" value="unsure"><span><span class="ar">مش متأكد لسه</span><span class="en">Not sure yet</span></span></label>
+</div></div>
+<div class="fl"><span class="lb"><span class="ar">لغة النظام</span><span class="en">Language of the system</span></span>
+<div class="chips" data-one="langs">
+<label><input type="radio" name="langs" value="both" checked><span><span class="ar">عربي وإنجليزي</span><span class="en">Arabic and English</span></span></label>
+<label><input type="radio" name="langs" value="ar"><span><span class="ar">عربي بس</span><span class="en">Arabic only</span></span></label>
+<label><input type="radio" name="langs" value="en"><span><span class="ar">إنجليزي بس</span><span class="en">English only</span></span></label>
+</div></div>
+</div>
+
+<div class="blk">
+<h2><i>5</i><span class="ar">نكلمك إزاي؟</span><span class="en">How do we reach you?</span></h2>
+<div class="g2">
+<div class="fl"><label for="c-contact"><span class="ar">اسمك</span><span class="en">Your name</span></label><input class="in" id="c-contact" maxlength="120" autocomplete="name"><div class="err" id="e-contact"></div></div>
+<div class="fl"><label for="c-role"><span class="ar">دورك في المكان</span><span class="en">Your role</span></label><select id="c-role"><option value="owner" data-ar="صاحب المكان" data-en="Owner"></option><option value="manager" data-ar="مدير" data-en="Manager"></option><option value="staff" data-ar="موظف" data-en="Staff"></option><option value="other" data-ar="حاجة تانية" data-en="Other"></option></select></div>
+<div class="fl"><label for="c-phone"><span class="ar">رقم الواتساب</span><span class="en">WhatsApp number</span></label><input class="in" id="c-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"><div class="err" id="e-phone"></div></div>
+<div class="fl"><label for="c-insta"><span class="ar">إنستجرام المكان</span><span class="en">Your place's Instagram</span> <small><span class="ar">(اختياري)</span><span class="en">(optional)</span></small></label><input class="in" id="c-insta" maxlength="60" dir="ltr" placeholder="@"></div>
+</div>
+<div class="hp" aria-hidden="true"><label>Website <input id="hpw" tabindex="-1" autocomplete="off"></label></div>
+<div class="send">
+<button class="btn p" type="submit" id="c-send"><span class="ar">ابعت الطلب</span><span class="en">Send my request</span></button>
+<p><span class="ar">مش هتدفع حاجة دلوقتي. بنقرا طلبك ونكلمك على واتساب، ونبعتلك عرض سعر واضح قبل أي شغل.</span><span class="en">You pay nothing now. We read your request, contact you on WhatsApp, and send you a clear quote before any work starts.</span></p>
+</div>
+<div class="err" id="e-send" role="alert"></div>
+<p class="saved"><span class="ar">اللي بتكتبه بيتحفظ على جهازك لحد ما تبعته.</span><span class="en">What you type is kept on this device until you send it.</span></p>
+</div>
+</form>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span class="logo"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></span><span><a href="../"><span class="ar">الرئيسية</span><span class="en">Home</span></a> · <a href="../#prices"><span class="ar">الأسعار</span><span class="en">Prices</span></a> · <a href="../work/"><span class="ar">شغلنا</span><span class="en">Our work</span></a></span><span><span class="ar">تيكلي · القاهرة، مصر · @ticklyegypt</span><span class="en">Tickly · Cairo, Egypt · @ticklyegypt</span></span></div></footer>
+
+<script src="../assets/tickly-config.js?v=20261215"></script>
+<script src="custom.js?v=20261216a"></script>
+</body>
+</html>
