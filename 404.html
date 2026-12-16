@@ -4,4 +4,14 @@
 <link rel="icon" href="/tickly-demos/assets/favicon.png">
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#16181d;color:#f3f4f6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
 h1{font-size:28px;margin:0 0 8px}p{color:#9aa0aa;margin:0 0 24px}a{display:inline-block;background:#ff5b24;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600}</style></head>
-<body><div><h1>tickly<span style="color:#ff5b24">.</span></h1><p>This page doesn't exist. / الصفحة دي مش موجودة.</p><a href="/tickly-demos/">See all demos / شوف كل الديموهات</a></div></body></html>
+<body><div><h1>tickly<span style="color:#ff5b24">.</span></h1><p>This page doesn't exist. / الصفحة دي مش موجودة.</p><a id="go" href="/tickly-demos/">See all demos / شوف كل الديموهات</a><div id="fix"></div></div>
+<script>
+(function(){if(location.pathname.indexOf('/tickly-demos/hq')!==0)return;
+var a=document.getElementById('go');a.href='/tickly-demos/hq/';a.textContent='Back to Tickly HQ / ارجع لـ Tickly HQ';
+var b=document.createElement('button');b.type='button';b.textContent='Fix and reload / صلّحها وحمّل تاني';
+b.style.cssText='margin-top:12px;display:inline-block;background:transparent;color:#f3f4f6;border:1px solid #3a3f4b;padding:11px 20px;border-radius:999px;font:600 15px system-ui,sans-serif;cursor:pointer';
+b.onclick=function(){var j=[];try{if(navigator.serviceWorker)j.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));}));}catch(e){}
+try{if(window.caches)j.push(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('tkhq')===0;}).map(function(n){return caches.delete(n);}));}));}catch(e){}
+Promise.all(j).catch(function(){}).then(function(){location.replace('/tickly-demos/hq/?r='+Date.now());});};
+document.getElementById('fix').appendChild(b);})();
+</script></body></html>

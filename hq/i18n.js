@@ -34,6 +34,7 @@ en: {
   reach: 'Lead list', reachSub: n => n + (n === 1 ? ' place' : ' places') + ' you can reach on Instagram or WhatsApp', reachHidden: n => n + (n === 1 ? ' place is' : ' places are') + " hidden because they have no Instagram or WhatsApp yet. Add one on a place's page to bring it here.", reachEmpty: 'No place has Instagram or WhatsApp yet. Add one on a place\'s page.',
   kOpen: 'Search everything', kGo: 'Go to Home, Inbox, Sales, Lead list, Content, Files', kNew: 'New place', kHelp: 'Show shortcuts', kEsc: 'Close',
   cmdGo: 'Go to', cmdNew: 'Add a new place', cmdTheme: 'Switch light or dark', cmdLang: 'التبديل للعربي', cmdFocus: "Start today's outreach", cmdUpload: 'Upload files', cmdSettings: 'Open settings', cmdOut: 'Sign out', gPlaces: 'Places', gForms: 'Forms', gFiles: 'Files', gPosts: 'Posts', gActions: 'Actions', noResults: 'Nothing found', navHint: 'to move', enterHint: 'to open',
+  nfTitle: 'This page isn\'t here', nfText: 'The link may be old or typed wrong. Your data is safe.', nfShort: 'Page not found', backHome: 'Back to home', fixReload: 'Fix and reload', fixTitle: 'Something not working?', fixHow: 'Fix and reload clears the saved copy of HQ on this device and opens it fresh. Your data stays.', copyErr: 'Copy error details',
   signedCongrats: 'Signed! Another one on the board.', loading: 'Loading...', retry: 'Try again', loadFail: 'Could not load', egp: 'EGP', days: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
   wroteBack: 'Check if they wrote back', fuMsg: 'Follow up'
 },
@@ -71,6 +72,7 @@ ar: {
   reach: 'قايمة العملاء', reachSub: n => n + ' مكان تقدر توصلهم على إنستجرام أو واتساب', reachHidden: n => n + ' مكان مخفيين علشان مفيش عندهم إنستجرام ولا واتساب لسه. ضيف واحد منهم في صفحة المكان علشان يظهر هنا.', reachEmpty: 'مفيش مكان عنده إنستجرام أو واتساب لسه. ضيف واحد منهم في صفحة المكان.',
   kOpen: 'دوّر في كل حاجة', kGo: 'روح للرئيسية والوارد والمبيعات وقايمة العملاء والمحتوى والملفات', kNew: 'مكان جديد', kHelp: 'الاختصارات', kEsc: 'اقفل',
   cmdGo: 'روح لـ', cmdNew: 'ضيف مكان جديد', cmdTheme: 'بدّل فاتح أو غامق', cmdLang: 'Switch to English', cmdFocus: 'ابدأ تواصل النهارده', cmdUpload: 'ارفع ملفات', cmdSettings: 'افتح الإعدادات', cmdOut: 'خروج', gPlaces: 'أماكن', gForms: 'فورمات', gFiles: 'ملفات', gPosts: 'بوستات', gActions: 'أوامر', noResults: 'مفيش نتايج', navHint: 'للتنقل', enterHint: 'للفتح',
+  nfTitle: 'الصفحة دي مش موجودة', nfText: 'ممكن اللينك قديم أو مكتوب غلط. بياناتك سليمة.', nfShort: 'الصفحة مش موجودة', backHome: 'ارجع للرئيسية', fixReload: 'صلّحها وحمّل تاني', fixTitle: 'في حاجة مش شغالة؟', fixHow: 'الزرار ده بيمسح النسخة المحفوظة من HQ على الجهاز ده ويفتحها من جديد. بياناتك مش هتتمسح.', copyErr: 'انسخ تفاصيل المشكلة',
   signedCongrats: 'اتعاقدنا! واحد كمان على اللوحة.', loading: 'بيحمّل...', retry: 'جرب تاني', loadFail: 'محمّلش', egp: 'جنيه', days: ['حد','اتنين','تلات','أربع','خميس','جمعة','سبت'],
   wroteBack: 'شوف لو ردوا', fuMsg: 'تابع'
 }

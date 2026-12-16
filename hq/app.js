@@ -361,7 +361,7 @@ function chrome() {
   $$('.live').forEach(l => { l.classList.toggle('on', S.live); const t = l.querySelector('.live-t'); if (t) t.textContent = S.live ? T.live : T.offline; });
   const g = goal(), m = mrr(), gm = $('.goalmini');
   if (gm) { gm.querySelector('.bar i').style.width = Math.min(100, m / g.monthly * 100) + '%'; gm.querySelector('.gm-t').textContent = egp(m) + ' / ' + egp(g.monthly); }
-  const vt = $('.view-title'); if (vt) vt.textContent = S.view === 'home' ? T.appName : T[S.view === 'sales' ? 'sales' : S.view];
+  const vt = $('.view-title'); if (vt) vt.textContent = S.view === 'home' ? T.appName : (S.view === 'notfound' ? T.nfShort : T[S.view]);
   const n = counts.inbox; document.title = (n ? '(' + n + ') ' : '') + T.appName;
 }
 const VIEWS = {};
@@ -417,6 +417,13 @@ function pathChart() {
   return h('div', svg, h('div', {style: {display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', color: 'var(--mute)', marginTop: '4px'}}, h('span', f(months[0])), h('span', T.month6 + ': ' + f(end))));
 }
 function kpi(icon, tone, label, value, small, onclick) { return h('div.card.kpi', {role: 'button', tabindex: '0', onclick, onkeydown: e => { if (e.key === 'Enter') onclick(); }}, h('div.l', h('span.ic' + (tone ? '.' + tone : ''), ic(icon)), label), h('b.num', value), h('small', small)); }
+VIEWS.notfound = v => {
+  v.append(h('div.card', {style: {maxWidth: '520px', margin: '40px auto', textAlign: 'center', padding: '28px'}},
+    h('div', {style: {fontFamily: 'Sora,Cairo,sans-serif', fontSize: '44px', fontWeight: 800, color: 'var(--or)'}}, '404'),
+    h('h2', {style: {margin: '8px 0'}}, T.nfTitle), h('p.mute', T.nfText),
+    h('div', {style: {display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '16px'}},
+      h('button.btn.pri', {type: 'button', onclick: () => go('home')}, ic('home'), T.backHome), fixBtn())));
+};
 VIEWS.home = v => {
   const g = goal(), m = mrr(), name = (set('profile') || {}).name || '';
   const left = Math.max(0, g.monthly - m), daysLeft = Math.max(0, Math.round((new Date(g.by + 'T12:00:00') - new Date()) / 86400000));
@@ -1264,9 +1271,13 @@ function openSettings() {
     h('h4', T.install), h('p.mute', {style: {fontSize: '13px', margin: 0}}, T.installHow),
     installBtn && h('button.btn.sm', {type: 'button', style: {marginTop: '8px'}, onclick: async () => { installBtn.prompt(); installBtn = null; s.close(); }}, ic('dl'), T.install2),
     h('h4', T.keysTitle), h('button.btn.sm.hide-s', {type: 'button', onclick: () => { s.close(); openKeys(); }}, ic('keyb'), T.keysTitle),
+    h('h4', T.fixTitle), h('p.mute', {style: {fontSize: '13px', margin: '0 0 8px'}}, T.fixHow), h('div', {style: {display: 'flex', gap: '8px', flexWrap: 'wrap'}}, fixBtn('sm'), h('button.btn.sm', {type: 'button', onclick: copyProblem}, ic('copy'), T.copyErr)),
     h('div', {style: {marginTop: '22px'}}, h('button.btn.sm', {type: 'button', onclick: doSignOut}, ic('out'), T.signOut))));
 }
 let installBtn = null;
+function fixPage() { if (window.TKRescue) return window.TKRescue.fix(); location.reload(); }
+function fixBtn(sz) { return h('button.btn' + (sz ? '.' + sz : ''), {type: 'button', onclick: fixPage}, ic('zap'), T.fixReload); }
+function copyProblem() { const t = window.TKRescue ? window.TKRescue.details() : 'Tickly HQ ' + location.href; copy(t); }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installBtn = e; });
 
 // ---------- live alerts ----------
@@ -1311,7 +1322,8 @@ function unlockAudioOnce() { if (audioOnce) return; audioOnce = true; if (prefs.
 function stopSession() { S.ready = false; if (rt) { rt.stop(); rt = null; } clearInterval(idleTimer); layers.slice().forEach(l => l.close()); closeDrawer(true); urlCache.clear(); }
 function signedOut() { if (!S.ready && !$('.shell')) return; stopSession(); if (DB) DB.signOut(); renderLogin(T.ended); }
 function doSignOut() { stopSession(); if (DB) DB.signOut(); if (DEMO) return; toast(T.signedOut); renderLogin(); }
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (S.ready && VIEWS[v] && v !== S.view) { layers.slice().forEach(l => l.close()); closeDrawer(true); S.view = v; render(); window.scrollTo(0, 0); const m = $('.main'); if (m) m.scrollTop = 0; } });
+function hashView() { const v = decodeURIComponent(location.hash.slice(1)); return !v ? 'home' : (VIEWS[v] && v !== 'notfound') ? v : 'notfound'; }
+window.addEventListener('hashchange', () => { const v = hashView(); if (S.ready && v !== S.view) { layers.slice().forEach(l => l.close()); closeDrawer(true); S.view = v; render(); window.scrollTo(0, 0); const m = $('.main'); if (m) m.scrollTop = 0; } });
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
 async function boot() {
   applyPrefs();
@@ -1327,12 +1339,11 @@ async function boot() {
   } catch (e) {
     console.error(e);
     if (e && e.auth) return renderLogin(T.ended);
-    clear(app).append(h('div', {style: {minHeight: '100vh', display: 'grid', placeItems: 'center', textAlign: 'center', padding: '20px'}}, h('div', h('p', T.loadFail), h('button.btn.pri', {type: 'button', onclick: boot}, T.retry), ' ', h('button.btn', {type: 'button', onclick: doSignOut}, T.signOut))));
+    clear(app).append(h('div', {style: {minHeight: '100vh', display: 'grid', placeItems: 'center', textAlign: 'center', padding: '20px'}}, h('div', h('p', T.loadFail), h('button.btn.pri', {type: 'button', onclick: boot}, T.retry), ' ', fixBtn(), ' ', h('button.btn', {type: 'button', onclick: doSignOut}, T.signOut))));
     return;
   }
   S.ready = true;
-  const hv = location.hash.slice(1);
-  S.view = VIEWS[hv] ? hv : 'home';
+  S.view = hashView();
   shell(); render();
   rt = DB.realtime(onLive, on => { S.live = !!on; chrome(); });
   idleT = Date.now();
