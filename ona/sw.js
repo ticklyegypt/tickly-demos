@@ -1,5 +1,5 @@
 /* ONA service worker: the app works offline after the first visit */
-const CACHE = 'ona-1.0.2';
+const CACHE = 'ona-1.1.0';
 const CORE = [
   './',
   'index.html',
@@ -22,6 +22,8 @@ const CORE = [
   'img/logo-full.png',
   'img/logo-mark.png',
   'img/logo-word.png',
+  'img/tickly-mark.png',
+  'img/tickly-word.png',
   'fonts/CormorantGaramond-500-latin-ext.woff2',
   'fonts/CormorantGaramond-500-latin.woff2',
   'fonts/CormorantGaramond-500i-latin-ext.woff2',

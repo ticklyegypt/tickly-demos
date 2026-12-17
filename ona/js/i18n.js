@@ -2,7 +2,7 @@
 window.I18N = {
   ar: {
     appName: 'ONA', tagline: 'متجر الإكسسوارات',
-    nav_home: 'الرئيسية', nav_products: 'المنتجات', nav_sell: 'بيع', nav_expenses: 'المصروفات', nav_more: 'المزيد',
+    nav_home: 'الرئيسية', nav_products: 'المنتجات', nav_sell: 'بيع', nav_expenses: 'المصروفات', nav_more: 'المزيد', nav_restock: 'طلبات المورد', product: 'المنتج', variants_n: 'أنواع',
     cur: 'ج.م',
     // welcome
     welcome_title: 'أهلاً بكِ في ONA', welcome_sub: 'مخزونك ومبيعاتك وأرباحك في مكان واحد، على موبايلك.',
@@ -72,7 +72,7 @@ window.I18N = {
     cloud_off_sub: 'اربطي Supabase علشان البيانات تتحفظ أونلاين وتفتح من أي موبايل', sign_out: 'تسجيل الخروج',
     syncing: 'جاري المزامنة…', synced: 'تمت المزامنة', offline: 'بدون إنترنت — هيتحفظ لما النت يرجع',
     sign_in: 'تسجيل الدخول', email: 'الإيميل', password: 'كلمة السر', sign_in_err: 'الإيميل أو كلمة السر غلط',
-    no_access: 'الحساب ده مش متضاف للمتجر', made_by: 'صُمم ونُفّذ بواسطة Tickly',
+    no_access: 'الحساب ده مش متضاف للمتجر', made_by: 'صُمم ونُفّذ بواسطة Tickly', made_by_label: 'صُمم ونُفّذ بواسطة',
     install_app: 'ثبّتي التطبيق على الشاشة الرئيسية', install_ios: 'من سفاري: زر المشاركة ثم "إضافة للشاشة الرئيسية"',
     choose_month: 'اختاري الشهر', generating: 'جاري التجهيز…', report_title: 'التقرير الشهري',
     supplier_msg: 'طلب بضاعة من ONA', need: 'المطلوب', current: 'الحالي',
@@ -82,7 +82,7 @@ window.I18N = {
   },
   en: {
     appName: 'ONA', tagline: 'Accessories Store',
-    nav_home: 'Home', nav_products: 'Products', nav_sell: 'Sell', nav_expenses: 'Expenses', nav_more: 'More',
+    nav_home: 'Home', nav_products: 'Products', nav_sell: 'Sell', nav_expenses: 'Expenses', nav_more: 'More', nav_restock: 'Restock list', product: 'Product', variants_n: 'variants',
     cur: 'EGP',
     welcome_title: 'Welcome to ONA', welcome_sub: 'Your stock, sales and profit in one place, on your phone.',
     welcome_demo: 'Start with demo data', welcome_demo_sub: 'Made-up products and sales so you can see it all working',
@@ -144,7 +144,7 @@ window.I18N = {
     cloud_off_sub: 'Connect Supabase so data is saved online and opens on any phone', sign_out: 'Sign out',
     syncing: 'Syncing…', synced: 'Synced', offline: 'Offline — will save when back online',
     sign_in: 'Sign in', email: 'Email', password: 'Password', sign_in_err: 'Wrong email or password',
-    no_access: 'This account isn\'t added to the store', made_by: 'Designed and built by Tickly',
+    no_access: 'This account isn\'t added to the store', made_by: 'Designed and built by Tickly', made_by_label: 'Designed and built by',
     install_app: 'Install the app on your home screen', install_ios: 'In Safari: Share, then "Add to Home Screen"',
     choose_month: 'Choose the month', generating: 'Preparing…', report_title: 'Monthly report',
     supplier_msg: 'Restock order from ONA', need: 'Need', current: 'Now',
