@@ -772,6 +772,13 @@
   async function boot() {
     await DB.init();
     await ST.load(); applyLangTheme();
+    // demo made by an older version has no orders or bazaar yet: make it again so every new screen has something to show
+    if (!DB.cloudConfigured && ST.settings.demo && !ST.settings.demoV && !(ST.orders || []).length && !(ST.events || []).length) {
+      const keep = { lang: ST.settings.lang, theme: ST.settings.theme };
+      await DB.wipe(); DB._blobCache.clear(); await ST.load(); await ST.saveSettings(keep);
+      $('#app').innerHTML = '<div class="boot"><div class="center"><img src="img/logo-mark.png" style="width:120px;margin:0 auto 18px"><div class="muted">' + t('generating') + '</div></div></div>';
+      await seedDemo(() => { }); await ST.load(); applyLangTheme();
+    }
     if (DB.cloudConfigured) {
       if (!DB.signedIn()) return loginScreen();
       try {

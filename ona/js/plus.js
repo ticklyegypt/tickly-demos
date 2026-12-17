@@ -25,14 +25,14 @@
     open_orders: 'مفتوحة', done_orders: 'خلصت', customer_handle: 'اسم الحساب', delivery: 'توصيل', pickup: 'استلام', deposit: 'عربون', paid: 'مدفوع', due: 'باقي',
     add_payment: 'تسجيل دفعة', pay_all: 'المبلغ كله', confirm_order: 'تأكيد الطلب', mark_ready: 'جاهز للتسليم', mark_shipped: 'اتشحن', mark_delivered: 'اتسلّم', cancel_order: 'إلغاء الطلب', delete_order: 'حذف الطلب',
     remind: 'رسالة تذكير', reminder_text: 'أهلاً {name}، بنفكرك بلطف إن باقي {due} على طلبك رقم {no} من {shop}. شكراً لذوقك', order_items: 'القطع', choose_items: 'إضافة قطع', order_saved: 'تم حفظ الطلب',
-    no_orders: 'مفيش طلبات هنا', no_orders_sub: 'سجّلي طلبات الإنستجرام والواتساب هنا وتابعيها لحد ما تتسلّم.', due_date: 'ميعاد الدفع', money_owed: 'فلوس ليكي برّه', owed_n: '{n} طلبات',
+    no_orders: 'مفيش طلبات هنا', no_orders_sub: 'سجّلي طلبات الإنستجرام والواتساب هنا وتابعيها لحد ما تتسلّم.', due_date: 'ميعاد الدفع', money_owed: 'فلوس ليكي برّه', owed_n: '{n} طلبات', owed_1: 'طلب واحد',
     nobody_owes: 'مفيش حد عليه فلوس', preorder_note: 'مفيش كفاية في المخزون، هيتسجل كطلب مسبق', held_note: 'القطع بتتحجز ومش بتظهر للبيع لحد ما الطلب يتسلّم أو يتلغي.', view_receipt: 'عرض الفاتورة',
     delivered_paid: 'اتسلّم واتدفع الباقي', delivered_owes: 'اتسلّم، وباقي عليه {m}', deliver_q: 'تسليم الطلب', deliver_sub: 'هيتعمل فاتورة والقطع هتتخصم من المخزون.', items_required: 'ضيفي قطعة واحدة على الأقل', customer_required: 'اكتبي اسم العميل أو الحساب',
     order_no: 'طلب #{n}', last_paid: 'آخر دفعة', payments: 'الدفعات', no_payments: 'لسه مفيش دفعات', days_ago: 'من {n} يوم', today_word: 'النهارده', record: 'تسجيل',
     real_profit_title: 'ربحك الحقيقي', keep_per_100: 'من كل ١٠٠ جنيه بتبيعي بيهم بيفضل معاكي', after_all: 'بعد تمن البضاعة وكل المصروفات', real_per_piece: 'الربح الحقيقي لكل منتج', per_piece_short: 'للقطعة',
     stuck_60: 'قطع واقفة من ٦٠ يوم', stuck_sub: 'فيها {m} من فلوسك', idea_offer: 'فكرة: اعملي عليهم عرض أو حطيهم في طقم', restock_first: 'اطلبي دول الأول', days_left: 'هتخلص خلال {n} يوم', sold_30: 'اتباع {n} في ٣٠ يوم',
     suggest_order: 'اطلبي {n}', no_stuck: 'مفيش قطع واقفة', no_restock_need: 'مفيش حاجة قربت تخلص', expenses_share: 'المصروفات = {n}% من المبيعات', owner_only: 'الشاشة دي لصاحبة المحل بس',
-    bazaar_mode: 'وضع البازار', bazaar_sub: 'بيع سريع في المعارض، وشغال من غير نت', start_bazaar: 'ابدأي بازار', bazaar_name: 'اسم البازار', booth_cost: 'إيجار المكان', end_bazaar: 'إنهاء البازار',
+    bazaar_mode: 'وضع البازار', bazaar_hero: 'اضغطي على صورة القطعة تتباع. كل بازار ليه تقرير لوحده.', bazaar_go: 'جاهزة لما تكوني جاهزة', bazaar_sub: 'بيع سريع في المعارض، وشغال من غير نت', start_bazaar: 'ابدأي بازار', bazaar_name: 'اسم البازار', booth_cost: 'إيجار المكان', end_bazaar: 'إنهاء البازار',
     bazaar_live: 'البازار شغال', past_bazaars: 'بازارات قبل كده', bazaar_report: 'تقرير البازار', net_after_booth: 'الصافي بعد الإيجار', tap_to_sell: 'دوسي على القطعة، وبعدين نوع الدفع', sold_toast: 'اتباع · {m}',
     no_bazaars: 'لسه مفيش بازارات', share_report: 'مشاركة التقرير', bazaar_on: '{name} شغال دلوقتي', end_q: 'إنهاء البازار؟', end_sub: 'هيتقفل البازار ويطلعلك تقريره.', name_required: 'اكتبي الاسم', other_pay: 'طريقة تانية', clear_cart: 'مسح',
     daily_summary: 'ملخص اليوم', daily_sub: 'المبيعات والربح والنواقص في رسالة واحدة', send_to_me: 'ابعتيه على واتساب', summary_hint: 'واتساب هيفتح، اختاري الشات بتاعك أو أي شات تحبيه.', summary_title: 'ملخص {shop} · {d}',
@@ -52,14 +52,14 @@
     open_orders: 'Open', done_orders: 'Done', customer_handle: 'Account handle', delivery: 'Delivery', pickup: 'Pickup', deposit: 'Deposit', paid: 'Paid', due: 'Due',
     add_payment: 'Record a payment', pay_all: 'Full amount', confirm_order: 'Confirm order', mark_ready: 'Mark packed', mark_shipped: 'Mark shipped', mark_delivered: 'Mark delivered', cancel_order: 'Cancel order', delete_order: 'Delete order',
     remind: 'Reminder message', reminder_text: 'Hi {name}, a gentle reminder that {due} is still due on your order #{no} from {shop}. Thank you!', order_items: 'Pieces', choose_items: 'Add pieces', order_saved: 'Order saved',
-    no_orders: 'No orders here', no_orders_sub: 'Log orders from Instagram and WhatsApp here and follow them until they are delivered.', due_date: 'Pay by', money_owed: 'Money owed to you', owed_n: '{n} orders',
+    no_orders: 'No orders here', no_orders_sub: 'Log orders from Instagram and WhatsApp here and follow them until they are delivered.', due_date: 'Pay by', money_owed: 'Money owed to you', owed_n: '{n} orders', owed_1: '1 order',
     nobody_owes: 'Nobody owes you anything', preorder_note: 'Not enough in stock; saved as a pre-order', held_note: 'Pieces are held from sale until the order is delivered or cancelled.', view_receipt: 'View receipt',
     delivered_paid: 'Delivered and paid in full', delivered_owes: 'Delivered, still owes {m}', deliver_q: 'Deliver the order', deliver_sub: 'A receipt is made and the pieces come out of stock.', items_required: 'Add at least one piece', customer_required: 'Enter the customer name or handle',
     order_no: 'Order #{n}', last_paid: 'Last payment', payments: 'Payments', no_payments: 'No payments yet', days_ago: '{n} days ago', today_word: 'Today', record: 'Record',
     real_profit_title: 'Your real profit', keep_per_100: 'From every 100 EGP you sell, you keep', after_all: 'after the cost of goods and every expense', real_per_piece: 'Real profit per product', per_piece_short: 'each',
     stuck_60: 'Unsold for 60 days', stuck_sub: '{m} of your money is sitting in these', idea_offer: 'Idea: put them in an offer or a set', restock_first: 'Restock these first', days_left: 'Runs out in {n} days', sold_30: '{n} sold in 30 days',
     suggest_order: 'Order {n}', no_stuck: 'Nothing is sitting unsold', no_restock_need: 'Nothing is close to running out', expenses_share: 'Expenses = {n}% of sales', owner_only: 'This screen is for the shop owner only',
-    bazaar_mode: 'Bazaar mode', bazaar_sub: 'Fast selling at pop-ups, works without internet', start_bazaar: 'Start a bazaar', bazaar_name: 'Bazaar name', booth_cost: 'Booth cost', end_bazaar: 'End bazaar',
+    bazaar_mode: 'Bazaar mode', bazaar_hero: 'Tap a photo to sell it. Every bazaar gets its own report.', bazaar_go: 'Ready when you are', bazaar_sub: 'Fast selling at pop-ups, works without internet', start_bazaar: 'Start a bazaar', bazaar_name: 'Bazaar name', booth_cost: 'Booth cost', end_bazaar: 'End bazaar',
     bazaar_live: 'Bazaar is on', past_bazaars: 'Past bazaars', bazaar_report: 'Bazaar report', net_after_booth: 'Net after booth', tap_to_sell: 'Tap a piece, then how they paid', sold_toast: 'Sold · {m}',
     no_bazaars: 'No bazaars yet', share_report: 'Share report', bazaar_on: '{name} is on now', end_q: 'End the bazaar?', end_sub: 'The bazaar closes and its report opens.', name_required: 'Enter a name', other_pay: 'Other', clear_cart: 'Clear',
     daily_summary: "Today's summary", daily_sub: 'Sales, profit and low stock in one message', send_to_me: 'Send on WhatsApp', summary_hint: 'WhatsApp opens; pick your own chat or any chat you like.', summary_title: '{shop} summary · {d}',
@@ -96,7 +96,7 @@
   A.goContacts = () => { location.hash = '#/settings'; setTimeout(() => { const el = document.getElementById('contacts'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); };
   A.moreExtras = (row) => {
     const ow = ST.owed(); const owT = ow.reduce((a, o) => a + ST.orderDue(o), 0); const open = ST.openOrders().length; const ev = ST.activeEvent();
-    return '<div class="list">' + row('inbox', t('nav_orders'), open ? '<span class="num">' + open + '</span> ' + t('open_orders') : t('no_orders_sub'), "A.go('orders')") + row('coins', t('money_owed'), owT ? money(owT) + ' · ' + t('owed_n', { n: ow.length }) : t('nobody_owes'), "A.go('owed')") +
+    return '<div class="list">' + row('inbox', t('nav_orders'), open ? '<span class="num">' + open + '</span> ' + t('open_orders') : t('no_orders_sub'), "A.go('orders')") + row('coins', t('money_owed'), owT ? money(owT) + ' · ' + (ow.length === 1 ? t('owed_1') : t('owed_n', { n: ow.length })) : t('nobody_owes'), "A.go('owed')") +
       (ST.canSeeProfit() ? row('trend', t('real_profit_title'), t('after_all'), "A.go('profit')") : '') + row('tent', t('bazaar_mode'), ev ? t('bazaar_on', { name: esc(ev.name) }) : t('bazaar_sub'), "A.go('bazaar')") + '</div>' +
       '<div class="list">' + row('pdf', t('catalog'), t('catalog_sub'), "A.go('catalog')") + row('sun', t('daily_summary'), t('daily_sub'), 'A.dailySheet()') + '</div>';
   };
@@ -112,7 +112,7 @@
     const list = A.ofilter === 'open' ? ST.openOrders() : ST.ORD.filter(o => o.status === 'delivered' || o.status === 'cancelled');
     const ow = ST.owed(); const owT = ow.reduce((a, o) => a + ST.orderDue(o), 0);
     let h = '<div class="screen narrow">' + header(t('nav_orders'), { right: '<button class="iconbtn gold" onclick="A.editOrder()">' + IC.plus + '</button>' }) + demoBanner();
-    if (owT > 0) h += '<button class="card owedcard" onclick="A.go(\'owed\')"><div><div class="muted">' + t('money_owed') + '</div><b>' + money(owT) + '</b></div><span>' + t('owed_n', { n: ow.length }) + IC.chev.replace('<svg', '<svg class="chev"') + '</span></button>';
+    if (owT > 0) h += '<button class="card owedcard" onclick="A.go(\'owed\')"><div><div class="muted">' + t('money_owed') + '</div><b>' + money(owT) + '</b></div><span>' + (ow.length === 1 ? t('owed_1') : t('owed_n', { n: ow.length })) + IC.chev.replace('<svg', '<svg class="chev"') + '</span></button>';
     h += '<div class="seg" style="margin-bottom:14px"><button class="' + (A.ofilter === 'open' ? 'on' : '') + '" onclick="A.ofilter=\'open\';A.render()">' + t('open_orders') + ' · <span class="num">' + ST.openOrders().length + '</span></button><button class="' + (A.ofilter === 'done' ? 'on' : '') + '" onclick="A.ofilter=\'done\';A.render()">' + t('done_orders') + '</button></div>';
     if (!list.length) return h + '<div class="empty">' + IC.inbox + '<b>' + t('no_orders') + '</b><div class="muted" style="max-width:300px;margin:6px auto 0">' + t('no_orders_sub') + '</div><div class="sp"></div><button class="btn primary" onclick="A.editOrder()">' + IC.plus + t('new_order') + '</button></div></div>';
     return h + '<div class="list">' + list.map(orderRow).join('') + '</div></div>';
@@ -231,7 +231,7 @@
   ROUTES.owed = () => {
     const ow = ST.owed(); const tot = ow.reduce((a, o) => a + ST.orderDue(o), 0);
     let h = '<div class="screen narrow">' + back(t('money_owed')) + demoBanner();
-    h += '<div class="hero" style="margin-bottom:16px"><div class="lbl">' + t('money_owed') + ' · ' + t('owed_n', { n: ow.length }) + '</div><div class="big"><span class="num">' + fmtNum(tot) + '</span> <small>' + t('cur') + '</small></div></div>';
+    h += '<div class="hero" style="margin-bottom:16px"><div class="lbl">' + t('money_owed') + ' · ' + (ow.length === 1 ? t('owed_1') : t('owed_n', { n: ow.length })) + '</div><div class="big"><span class="num">' + fmtNum(tot) + '</span> <small>' + t('cur') + '</small></div></div>';
     if (!ow.length) return h + '<div class="empty">' + IC.check + '<b>' + t('nobody_owes') + '</b></div></div>';
     h += ow.map(o => '<div class="card owe"><button class="owe-top" onclick="A.go(\'order/' + o.id + '\')"><div style="flex:1;min-width:0"><b>' + esc(custName(o)) + ' <span class="muted num" style="font-weight:400">#' + o.no + '</span></b><div class="muted">' + stBadge(o) + ' · ' + t('paid') + ' ' + fm(ST.orderPaid(o)) + ' · ' + (o.dueDate ? fmtDate(o.dueDate) : ago(o.date)) + '</div></div><div class="owe-amt">' + money(ST.orderDue(o)) + '</div></button><div class="btnrow"><button class="btn sm" onclick="A.paySheet(\'' + o.id + '\')">' + IC.cash + t('add_payment') + '</button><button class="btn sm" onclick="A.remind(\'' + o.id + '\')">' + IC.wa + t('remind') + '</button></div></div>').join('');
     return h + '</div>';
@@ -265,7 +265,7 @@
     const ev = ST.activeEvent();
     let h = '<div class="screen' + (ev ? '' : ' narrow') + '" style="' + (ev ? 'padding-bottom:calc(var(--navh) + 150px)' : '') + '">' + header(t('bazaar_mode'), { sub: ev ? '' : t('bazaar_sub') }) + demoBanner();
     if (!ev) {
-      h += '<div class="bz-intro"><div class="hero"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="#E6CB8B" stroke-width=".6"><path d="M12 3 2 20h20z"/><path d="M12 3v17M8.5 20 12 13l3.5 7"/></svg><div class="lbl">' + t('bazaar_sub') + '</div><div class="big" style="font-size:26px">' + t('start_bazaar') + '</div><div class="sp"></div><button class="btn gold-btn" onclick="A.startBazaarSheet()">' + IC.tent + t('start_bazaar') + '</button></div></div>';
+      h += '<div class="bz-intro"><div class="hero"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="#E6CB8B" stroke-width=".6"><path d="M12 3 2 20h20z"/><path d="M12 3v17M8.5 20 12 13l3.5 7"/></svg><div class="lbl">' + t('bazaar_hero') + '</div><div class="big" style="font-size:26px">' + t('bazaar_go') + '</div><div class="sp"></div><button class="btn gold-btn" onclick="A.startBazaarSheet()">' + IC.tent + t('start_bazaar') + '</button></div></div>';
       const past = ST.EV.filter(e => e.end);
       h += '<div class="section-title"><span>' + t('past_bazaars') + '</span></div>';
       h += past.length ? '<div class="list">' + past.map(e => { const st = ST.eventStats(e); return '<button class="li" onclick="A.go(\'event/' + e.id + '\')"><span class="ico">' + IC.tent + '</span><div class="t"><b>' + esc(e.name) + '</b><span>' + fmtDate(e.start) + ' · <span class="num">' + st.pieces + '</span> ' + t('pieces') + '</span></div><div class="e">' + money(ST.canSeeProfit() ? st.net : st.revenue) + '<span>' + (ST.canSeeProfit() ? t('net_after_booth') : t('revenue')) + '</span></div></button>'; }).join('') + '</div>' : '<div class="card muted center">' + t('no_bazaars') + '</div>';

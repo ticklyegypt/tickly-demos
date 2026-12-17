@@ -76,6 +76,9 @@
     // current stock: some healthy, some low, a couple sold out
     products.forEach((p, i) => p.variants.forEach((v, j) => { v.qty = i === 6 && j === 0 ? 0 : i === 11 ? 1 : (i + j) % 5 === 0 ? 2 : 4 + Math.floor(rnd() * 14); }));
     products[9].createdAt = new Date(Date.now() - 50 * 864e5).toISOString();
+    // the everyday set is a real set: a fine chain and mini hoops, so selling it takes one of each
+    const soft = products[13]; soft.bundle = [{ pid: products[2].id, vid: products[2].variants[0].id, qty: 1 }, { pid: products[7].id, vid: products[7].variants[0].id, qty: 1 }];
+    soft.cost = 0; soft.hasVariants = false; soft.variants = [Object.assign(soft.variants[0], { qty: 0, metal: '', color: '', size: '' })];
     // expenses
     const expenses = [];
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -109,7 +112,7 @@
     ST.log = log.sort((a, b) => b.date.localeCompare(a.date));
     await ST.saveProducts();
     for (const k of ['sales', 'expenses', 'log']) { const months = new Set(ST[k].map(x => ST.monthKey(x.date))); for (const m of months) await ST.saveMonth(k, m); }
-    await ST.saveSettings({ demo: true, onboarded: true });
+    await ST.saveSettings({ demo: true, onboarded: true, demoV: 12 });
     onProgress && onProgress(1);
   };
 })();
