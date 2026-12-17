@@ -46,10 +46,11 @@
   const DESK = () => matchMedia('(min-width: 1024px)').matches;
   A.isDesk = DESK;
   // Tickly signature (maker credit)
+  try { const k = new URLSearchParams(location.search).get('tk'); if (/^[abc]$/.test(k || '')) document.documentElement.dataset.tk = k; } catch (e) { }
   function tk() {
     return '<span class="tk-by">' + t('made_by_label') + '</span>' +
       '<span class="tk" dir="ltr"><img class="tk-m" src="img/tickly-mark.png" alt="" aria-hidden="true">' +
-      '<img class="tk-w" src="img/tickly-word.png" alt="Tickly"></span>';
+      '<i class="tk-w" role="img" aria-label="Tickly"></i></span>';
   }
   function nav() {
     const r = (location.hash.slice(2) || 'home').split('/')[0];
