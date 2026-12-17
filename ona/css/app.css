@@ -314,6 +314,7 @@ html[lang="ar"] .tk-by { letter-spacing: 0; text-transform: none; font-size: 12p
 
 /* ---------- shared bits used by the computer layout ---------- */
 .dk, .dk-greet { display: none; }
+nav.tabs .dk { display: none; }
 .psort { display: flex; justify-content: flex-end; margin: -4px 0 10px; }
 .ptable .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
 
@@ -390,7 +391,8 @@ html[lang="ar"] .tk-by { letter-spacing: 0; text-transform: none; font-size: 12p
   .pcell { display: flex; align-items: center; gap: 12px; min-width: 220px; }
   .pcell .thumb { width: 44px; height: 44px; }
   .pcell b { display: block; font-weight: 600; }
-  .pcell span { display: block; font-size: 12px; color: var(--muted); }
+  .pcell > div > span { display: block; font-size: 12px; color: var(--muted); }
+  .pcell > div > span > span { display: inline; }
 
   /* grids for selling */
   .grid { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 16px; }
