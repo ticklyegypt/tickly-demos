@@ -9,7 +9,7 @@
   const t = window.t;
   const nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
   const nf2 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
-  window.fmtNum = (v) => (Math.abs(v - Math.round(v)) > 0.004 ? nf2 : nf0).format(v || 0);
+  window.fmtNum = (v) => (Math.abs(v) < 100 && Math.abs(v - Math.round(v)) > 0.004 ? nf2 : nf0).format(v || 0); // whole pounds for totals; shared discounts no longer show as .15
   window.fmtMoney = (v) => fmtNum(v) + ' ' + t('cur');
   const money = (v) => '<span class="num">' + fmtNum(v) + '</span> <small>' + t('cur') + '</small>';
   const loc = () => LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
@@ -270,7 +270,7 @@
     if (A.pfilter === 'low') list = list.filter(p => ST.stockState(p) !== 'ok'); else if (A.pfilter !== 'all') list = list.filter(p => p.cat === A.pfilter);
     const sold = {}; if (A.psort === 'best') ST.SALES.forEach(s => s.items.forEach(i => sold[i.pid] = (sold[i.pid] || 0) + i.qty));
     list.sort(A.psort === 'name' ? (a, b) => a.name.localeCompare(b.name) : A.psort === 'stock' ? (a, b) => ST.stockOf(a) - ST.stockOf(b) : A.psort === 'best' ? (a, b) => (sold[b.id] || 0) - (sold[a.id] || 0) : (a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-    const total = ST.P.reduce((a, p) => a + ST.stockOf(p), 0);
+    const total = ST.P.reduce((a, p) => a + (ST.isSet(p) ? 0 : ST.stockOf(p)), 0); // a set's pieces are already counted in their own products
     let h = '<div class="screen">' + header(t('products'), { sub: '<span class="num">' + ST.P.length + '</span> · <span class="num">' + total + '</span> ' + t('pieces_in_stock'), right: '<button class="iconbtn gold" onclick="A.editProduct()">' + IC.plus + '</button>' }) + demoBanner();
     h += '<div class="ptools"><div class="search">' + IC.search + '<input placeholder="' + t('search') + '" value="' + esc(A.q) + '" oninput="A.q=this.value;A.refreshGrid()"></div>';
     h += '<div class="chips">' + [['all', t('all')], ['low', t('low_stock')]].concat(ST.settings.categories.map(c => [c.id, c[LANG] || c.ar])).map(([k, l]) => '<button class="chip ' + (A.pfilter === k ? 'on' : '') + '" onclick="A.pfilter=\'' + k + '\';A.render()">' + esc(l) + '</button>').join('') + '</div>';
