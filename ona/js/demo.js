@@ -84,6 +84,23 @@
       if (d.getDate() === 12) expenses.push({ id: ST.uid('e'), u: Date.now(), date: new Date(d).toISOString(), amount: 300 + Math.round(rnd() * 8) * 50, type: 'packaging', note: lang === 'ar' ? 'علب وأكياس بالشعار' : 'Branded boxes and bags', photo: null });
       if (d.getDate() === 20 && rnd() < .7) expenses.push({ id: ST.uid('e'), u: Date.now(), date: new Date(d).toISOString(), amount: 200 + Math.round(rnd() * 6) * 50, type: 'materials', note: lang === 'ar' ? 'خرز وسلاسل' : 'Beads and chains', photo: null });
     }
+    // a few orders from chats (one with a deposit) and one past bazaar, so every screen has something to show
+    const ago = (d) => new Date(Date.now() - d * 864e5).toISOString();
+    const oi = (p, q) => ({ pid: p.id, vid: p.variants[0].id, qty: q, price: p.price });
+    const AR = lang === 'ar';
+    ST.orders = [
+      { id: ST.uid('o'), u: Date.now(), no: 3, date: ago(0.2), status: 'new', customer: { name: AR ? 'منة' : 'Menna', phone: '', handle: '@menna.demo' }, channel: 'whatsapp', items: [oi(products[5], 1)], delivery: 'pickup', address: '', fee: 0, discount: 0, payments: [], note: '', dueDate: '' },
+      { id: ST.uid('o'), u: Date.now(), no: 2, date: ago(1), status: 'confirmed', customer: { name: AR ? 'سلمى' : 'Salma', phone: '', handle: '@salma.demo' }, channel: 'instagram', items: [oi(products[0], 1), oi(products[3], 1)], delivery: 'delivery', address: AR ? 'التجمع الخامس' : 'New Cairo', fee: 60, discount: 0, payments: [{ id: ST.uid('pay'), date: ago(1), amount: 300, method: 'instapay' }], note: AR ? 'تغليف هدية' : 'Gift wrap', dueDate: '' },
+      { id: ST.uid('o'), u: Date.now(), no: 1, date: ago(4), status: 'shipped', customer: { name: AR ? 'ياسمين' : 'Yasmine', phone: '', handle: '@yasmine.demo' }, channel: 'instagram', items: [oi(products[8], 1)], delivery: 'delivery', address: AR ? 'الشروق' : 'El Shorouk', fee: 50, discount: 0, payments: [{ id: ST.uid('pay'), date: ago(4), amount: 150, method: 'instapay' }], note: '', dueDate: '' },
+    ];
+    const evDay = new Date(Date.now() - 19 * 864e5); evDay.setHours(12, 0, 0, 0);
+    const ev = { id: ST.uid('ev'), u: Date.now(), name: AR ? 'بازار الشتاء' : 'Winter bazaar', start: evDay.toISOString(), end: new Date(+evDay + 8 * 36e5).toISOString(), booth: 800 };
+    const dayKey = evDay.toISOString().slice(0, 10);
+    sales.filter(s => s.date.slice(0, 10) === dayKey).forEach(s => { s.event = ev.id; s.channel = 'bazaar'; });
+    const bx = { id: ST.uid('e'), u: Date.now(), date: ev.start, amount: 800, type: 'bazaar', note: ev.name, photo: null, event: ev.id }; expenses.push(bx); ev.expenseId = bx.id;
+    ST.events = [ev];
+    await DB.set('orders', ST.orders); await DB.set('events', ST.events);
+    await ST.saveSettings({ orderCounter: 3, activeEvent: '' });
     const log = [];
     sales.forEach(s => s.items.forEach(it => log.push({ id: ST.uid('l'), u: Date.now(), date: s.date, pid: it.pid, vid: it.vid, change: -it.qty, after: null, type: 'sale', ref: s.no })));
     products.forEach(p => p.variants.forEach(v => log.push({ id: ST.uid('l'), u: Date.now(), date: p.createdAt, pid: p.id, vid: v.id, change: v.qty, after: v.qty, type: 'add' })));

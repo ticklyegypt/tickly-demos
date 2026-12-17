@@ -30,7 +30,7 @@
     clear: () => req(tx('readwrite').clear()),
   };
 
-  const isList = (k) => k === 'products' || /^(sales|expenses|log):/.test(k);
+  const isList = (k) => k === 'products' || k === 'orders' || k === 'events' || /^(sales|expenses|log):/.test(k);
   const isBlob = (k) => /^(photo|thumb):/.test(k);
 
   function mergeLists(a, b) {

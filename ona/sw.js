@@ -1,5 +1,5 @@
 /* ONA service worker: the app works offline after the first visit */
-const CACHE = 'ona-1.1.2';
+const CACHE = 'ona-1.2.0';
 const CORE = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ const CORE = [
   'css/app.css',
   'css/fonts.css',
   'js/app.js',
+  'js/plus.js',
   'js/config.js',
   'js/db.js',
   'js/demo.js',

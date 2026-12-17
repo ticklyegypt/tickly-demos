@@ -22,7 +22,7 @@
 
   const CHANNELS = [['instagram', 'ig'], ['whatsapp', 'wa'], ['store', 'store'], ['facebook', 'fb'], ['tiktok', 'tiktok'], ['other', 'dots']];
   const PAYS = [['cash', 'cash'], ['instapay', 'zap'], ['wallet', 'phone'], ['card', 'card'], ['cod', 'truck'], ['other', 'dots']];
-  const EXTYPES = [['packaging', 'box'], ['delivery', 'truck'], ['ads', 'megaphone'], ['materials', 'scissors'], ['other', 'dots']];
+  const EXTYPES = [['packaging', 'box'], ['delivery', 'truck'], ['ads', 'megaphone'], ['materials', 'scissors'], ['bazaar', 'tent'], ['other', 'dots']];
   const METALS = ['gold', 'silver', 'rose', 'other'];
   const COLORS = ['#B48A45', '#2A231C', '#D9B874', '#8A7F72', '#C9A15A', '#E6CB8B', '#6E5A3E'];
 
@@ -55,12 +55,14 @@
   function nav() {
     const r = (location.hash.slice(2) || 'home').split('/')[0];
     const desk = DESK(); const deskOwn = ['receipts', 'restock'];
+    const deskOwn2 = { orders: 'orders', order: 'orders', owed: 'orders', profit: 'profit', bazaar: 'bazaar', event: 'bazaar' };
     let tab = { home: 'home', products: 'products', product: 'products', sell: 'sell', expenses: 'expenses' }[r] || 'more';
     if (desk && deskOwn.includes(r)) tab = r;
+    if (desk && deskOwn2[r]) tab = deskOwn2[r];
     const b = (id, ic, label, cls) => '<button class="' + (cls || '') + (tab === id ? ' on' : '') + '" onclick="A.go(\'' + id + '\')">' + IC[ic] + '<span>' + t(label) + '</span></button>';
     return '<nav class="tabs"><div class="dk dk-brand"><img src="img/logo-word.png" alt="ONA"></div>' + b('home', 'home', 'nav_home') + b('products', 'gem', 'nav_products') +
       '<button class="sellbtn ' + (tab === 'sell' ? 'on' : '') + '" onclick="A.go(\'sell\')"><i>' + IC.bag + '</i><span>' + t('nav_sell') + '</span></button>' +
-      b('expenses', 'wallet', 'nav_expenses') + b('receipts', 'receipt', 'sales_history', 'dk') + b('restock', 'truck', 'nav_restock', 'dk') + b('more', 'grid', 'nav_more') +
+      b('expenses', 'wallet', 'nav_expenses') + b('orders', 'inbox', 'nav_orders', 'dk') + b('receipts', 'receipt', 'sales_history', 'dk') + b('profit', 'trend', 'nav_profit', 'dk') + b('bazaar', 'tent', 'nav_bazaar', 'dk') + b('restock', 'truck', 'nav_restock', 'dk') + b('more', 'grid', 'nav_more') +
       '<div class="dk dk-foot"><button class="iconbtn" title="' + esc(t('theme')) + '" onclick="A.toggleTheme()">' + IC.moon + '</button><button class="iconbtn" title="' + esc(t('language')) + '" onclick="A.setLang(\'' + (LANG === 'ar' ? 'en' : 'ar') + '\')">' + IC.globe + '</button><button class="iconbtn" title="' + esc(t('settings')) + '" onclick="A.go(\'settings\')">' + IC.cog + '</button>' + syncDot() + '</div></nav>';
   }
   try { matchMedia('(min-width: 1024px)').addEventListener('change', () => { if (!sheets.length && $('#app .screen')) render(); }); } catch (e) { }
@@ -131,11 +133,12 @@
       else if (r === 'restock') html = restock();
       else if (r === 'activity') html = activity();
       else if (r === 'settings') html = settings();
+      else if (window.ROUTES && ROUTES[r]) html = ROUTES[r](parts);
       else html = home();
     } catch (e) { console.error(e); html = '<div class="screen"><div class="empty">' + esc(e.message) + '</div></div>'; }
-    app.innerHTML = html + nav() + (r === 'sell' ? cartBar() : '');
+    app.innerHTML = html + nav() + (r === 'sell' ? cartBar() : r === 'bazaar' && A.bzCartBar ? A.bzCartBar() : '');
     hydrate(app);
-    if (A._scrollTop) { window.scrollTo(0, 0); }
+    if (A._scrollTop) { window.scrollTo(0, 0); const sc = $('.screen', app); if (sc) sc.classList.add('enter'); }
   }
   A.render = render;
   window.addEventListener('hashchange', () => { while (sheets.length) { const rec = sheets.pop(); rec.ov.remove(); rec.sh.remove(); } document.body.style.overflow = ''; A._scrollTop = true; render(); A._scrollTop = false; });
@@ -172,7 +175,7 @@
     const rangeLbl = A.period === 'custom' ? fmtDate(new Date(r.from).toISOString()) + ' – ' + fmtDate(new Date(r.to - 1).toISOString()) : t(A.period);
     let h = '<div class="screen">' + '<div class="top"><img class="brandmark" src="img/logo-word.png" alt="ONA"><div class="dk-greet"><h1>' + greet + '</h1><div class="sub">' + fmtDate(new Date().toISOString()) + '</div></div><div style="flex:1"></div>' + syncDot() + '<button class="iconbtn" onclick="A.toggleTheme()">' + IC.moon + '</button><button class="iconbtn" onclick="A.go(\'receipts\')">' + IC.receipt + '</button></div>' +
       demoBanner() + '<div class="m-greet" style="margin:-2px 2px 12px"><div class="muted" style="font-size:13px">' + greet + ' · ' + fmtDate(new Date().toISOString()) + '</div></div>' +
-      periodChips(A.period, 'A.setPeriod') + '<div class="dash"><div class="d d-hero">';
+      (A.homeExtras ? A.homeExtras() : '') + periodChips(A.period, 'A.setPeriod') + '<div class="dash"><div class="d d-hero">';
     h += '<div class="hero"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="#E6CB8B" stroke-width=".6"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18"/></svg>' +
       '<div class="lbl">' + (prof ? t('net_profit') : t('revenue')) + ' · ' + rangeLbl + ' ' + delta(prof ? st.net : st.revenue, prof ? pv.net : pv.revenue) + '</div>' +
       '<div class="big"><span class="num">' + fmtNum(prof ? st.net : st.revenue) + '</span> <small>' + t('cur') + '</small></div>' +
@@ -208,7 +211,7 @@
     h += '<div class="d d-third"><div class="card"><h3>' + t('by_payment') + '</h3>' + bars(st.byPayment, k => t('pay_' + k), st.revenue) + '</div></div>';
     h += '<div class="d d-third"><div class="card"><h3><span class="grow">' + t('expense_breakdown') + '</span><small>' + money(st.expenses) + '</small></h3>' + bars(st.byExpType, k => t('ex_' + k), st.expenses) + '</div></div>';
     const slow = ST.slowMovers(30);
-    if (slow.length) h += '<div class="d d-full"><div class="section-title"><span>' + t('slow_movers') + ' · <span style="font-weight:400">' + t('slow_hint') + '</span></span></div><div class="list slowlist">' + slow.slice(0, 6).map(p => productRow(p)).join('') + '</div></div>';
+    if (slow.length) h += '<div class="d d-full"><div class="section-title"><span>' + t('slow_movers') + ' · <span style="font-weight:400">' + t('slow_hint') + '</span></span><a onclick="A.go(\'profit\')">' + t('nav_profit') + '</a></div><div class="list slowlist">' + slow.slice(0, 6).map(p => productRow(p)).join('') + '</div></div>';
     h += '</div><div class="credit" style="margin-top:28px">' + tk() + '</div>';
     return h + '</div>';
   }
@@ -284,11 +287,11 @@
     const th = (l, cls) => '<th' + (cls ? ' class="' + cls + '"' : '') + '>' + l + '</th>';
     let h = '<div class="tablewrap"><table class="ptable"><thead><tr>' + th(t('product')) + th(t('sku')) + th(t('category')) + (prof ? th(t('cost'), 'n') : '') + th(t('price'), 'n') + (prof ? th(t('profit'), 'n') : '') + th(t('stock'), 'n') + th('', 'a') + '</tr></thead><tbody>';
     h += list.map(p => {
-      const s = ST.stockOf(p), st = ST.stockState(p); const pr = (+p.price || 0) - (+p.cost || 0); const m = +p.price ? Math.round(pr / p.price * 100) : 0;
-      const vn = (p.variants || []).length;
-      return '<tr onclick="A.go(\'product/' + p.id + '\')"><td><div class="pcell"><div class="thumb">' + productThumb(p) + '</div><div><b>' + esc(p.name) + '</b>' + (vn > 1 ? '<span><span class="num">' + vn + '</span> ' + t('variants_n') + '</span>' : '') + '</div></div></td>' +
+      const s = ST.stockOf(p), st = ST.stockState(p); const pc = ST.costOf(p); const pr = (+p.price || 0) - pc; const m = +p.price ? Math.round(pr / p.price * 100) : 0;
+      const vn = ST.isSet(p) ? 0 : (p.variants || []).length;
+      return '<tr onclick="A.go(\'product/' + p.id + '\')"><td><div class="pcell"><div class="thumb">' + productThumb(p) + '</div><div><b>' + esc(p.name) + '</b>' + (ST.isSet(p) ? '<span>' + t('set_of', { n: p.bundle.length }) + '</span>' : '') + (vn > 1 ? '<span><span class="num">' + vn + '</span> ' + t('variants_n') + '</span>' : '') + '</div></div></td>' +
         '<td class="muted"><span class="num">' + esc(p.sku) + '</span></td><td>' + esc(catName(p.cat)) + '</td>' +
-        (prof ? '<td class="n">' + money(p.cost) + '</td>' : '') + '<td class="n"><b>' + money(p.price) + '</b></td>' +
+        (prof ? '<td class="n">' + money(pc) + '</td>' : '') + '<td class="n"><b>' + money(p.price) + '</b></td>' +
         (prof ? '<td class="n">' + money(pr) + '<span class="sub"><span class="num">' + m + '%</span></span></td>' : '') +
         '<td class="n"><span class="badge ' + (st === 'ok' ? '' : st) + '"><span class="num">' + s + '</span> ' + t('pieces') + '</span></td>' +
         '<td class="a"><button class="btn sm primary" onclick="event.stopPropagation();A.quickSell(\'' + p.id + '\')">' + IC.bag + t('sell') + '</button></td></tr>';
@@ -299,17 +302,21 @@
 
   function productPage(id) {
     const p = ST.product(id); if (!p || p._del) return '<div class="screen">' + header('', { back: true }) + '<div class="empty">' + t('none') + '</div></div>';
-    const prof = ST.canSeeProfit(); const so = ST.soldOf(p.id); const st = ST.stockState(p);
+    const prof = ST.canSeeProfit(); const so = ST.soldOf(p.id); const st = ST.stockState(p); const pc = ST.costOf(p);
     let h = '<div class="screen">' + header('', { back: true, right: '<button class="iconbtn" onclick="A.shareCard(\'' + p.id + '\')">' + IC.share + '</button><button class="iconbtn" onclick="A.editProduct(\'' + p.id + '\')">' + IC.edit + '</button>' });
     const photos = p.photos || [];
     h += '<div class="pp"><div class="pp-media"><div class="gallery" onscroll="A.galScroll(this)">' + (photos.length ? photos.map(ph => img('photo:' + ph)).join('') : '<div class="ph-empty">' + IC.gem + '</div>') + '</div>';
     if (photos.length > 1) h += '<div class="dots">' + photos.map((_, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join('') + '</div>';
     h += '</div><div class="pp-info"><h2 class="ptitle">' + esc(p.name) + '</h2><div class="pmeta"><span class="num">' + esc(p.sku) + '</span>' + (p.cat ? '<span>·</span><span>' + esc(catName(p.cat)) + '</span>' : '') + '<span class="badge ' + (st === 'ok' ? '' : st) + '">' + t(st === 'ok' ? 'in_stock' : st === 'low' ? 'low_stock' : 'out_of_stock') + '</span></div>';
     if (p.note) h += '<p class="muted" style="margin:-6px 0 14px">' + esc(p.note) + '</p>';
-    h += '<div class="card"><div class="' + (prof ? 'three' : 'two') + '">' + (prof ? '<div><div class="muted" style="font-size:12px">' + t('cost') + '</div><b style="font-size:18px">' + money(p.cost) + '</b></div>' : '') + '<div><div class="muted" style="font-size:12px">' + t('price') + '</div><b style="font-size:18px">' + money(p.price) + '</b></div>' + (prof ? '<div><div class="muted" style="font-size:12px">' + t('profit') + ' · <span class="num">' + (p.price ? Math.round((p.price - p.cost) / p.price * 100) : 0) + '%</span></div><b style="font-size:18px;color:var(--gold-d)">' + money(p.price - p.cost) + '</b></div>' : '') + '</div></div>';
+    h += '<div class="card"><div class="' + (prof ? 'three' : 'two') + '">' + (prof ? '<div><div class="muted" style="font-size:12px">' + t('cost') + '</div><b style="font-size:18px">' + money(pc) + '</b></div>' : '') + '<div><div class="muted" style="font-size:12px">' + t('price') + '</div><b style="font-size:18px">' + money(p.price) + '</b></div>' + (prof ? '<div><div class="muted" style="font-size:12px">' + t('profit') + ' · <span class="num">' + (p.price ? Math.round((p.price - pc) / p.price * 100) : 0) + '%</span></div><b style="font-size:18px;color:var(--gold-d)">' + money(p.price - pc) + '</b></div>' : '') + '</div></div>';
     h += '<div class="stat3"><div>' + t('sold') + '<b class="num">' + so.qty + '</b></div><div>' + t('revenue') + '<b class="num">' + fmtNum(so.revenue) + '</b></div><div>' + (prof ? t('profit') + '<b class="num">' + fmtNum(so.profit) + '</b>' : t('stock') + '<b class="num">' + ST.stockOf(p) + '</b>') + '</div></div>';
+    if (ST.isSet(p)) {
+      h += '<div class="section-title"><span>' + t('set_pieces') + ' · ' + t('sets_ready', { n: ST.stockOf(p) }) + '</span></div><div class="list">' + p.bundle.map(c => { const cp = ST.product(c.pid); const cv = ST.variant(c.pid, c.vid); if (!cp || cp._del) return '<div class="li"><div class="t"><b>' + t('missing_piece') + '</b></div></div>'; return '<button class="li" onclick="A.go(\'product/' + cp.id + '\')"><div class="thumb">' + productThumb(cp) + '</div><div class="t"><b>' + esc(cp.name) + '</b><span>' + esc(ST.variantLabel(cv) || '') + (ST.variantLabel(cv) ? ' · ' : '') + '× <span class="num">' + c.qty + '</span></span></div><span class="badge ' + (+cv.qty < c.qty ? 'out' : '') + '"><span class="num">' + (+cv.qty || 0) + '</span> ' + t('pieces') + '</span></button>'; }).join('') + '</div>';
+    } else {
     h += '<div class="section-title"><span>' + t('stock') + ' · <span class="num">' + ST.stockOf(p) + '</span> ' + t('pieces') + '</span><a onclick="A.adjustSheet(\'' + p.id + '\')">' + t('adjust_stock') + '</a></div><div class="list">' +
-      p.variants.map(v => '<div class="li"><div class="t"><b>' + esc(ST.variantLabel(v) || t('default_variant')) + '</b><span>' + t('low_alert_at') + ' <span class="num">' + ST.lowAt(p) + '</span></span></div><span class="badge ' + (+v.qty <= 0 ? 'out' : +v.qty <= ST.lowAt(p) ? 'low' : '') + '"><span class="num">' + (+v.qty || 0) + '</span> ' + t('pieces') + '</span><button class="iconbtn" style="width:36px;height:36px;border-radius:11px" onclick="A.adjustSheet(\'' + p.id + '\',\'' + v.id + '\')">' + IC.plus + '</button></div>').join('') + '</div>';
+      p.variants.map(v => '<div class="li"><div class="t"><b>' + esc(ST.variantLabel(v) || t('default_variant')) + '</b><span>' + t('low_alert_at') + ' <span class="num">' + ST.lowAt(p) + '</span></span></div><span class="badge ' + (+v.qty <= 0 ? 'out' : +v.qty <= ST.lowAt(p) ? 'low' : '') + '"><span class="num">' + (+v.qty || 0) + '</span> ' + t('pieces') + '</span>' + (ST.heldOf(v.id) ? '<span class="badge held"><span class="num">' + ST.heldOf(v.id) + '</span> ' + t('held') + '</span>' : '') + '<button class="iconbtn" style="width:36px;height:36px;border-radius:11px" onclick="A.adjustSheet(\'' + p.id + '\',\'' + v.id + '\')">' + IC.plus + '</button></div>').join('') + '</div>';
+    }
     h += '<div class="btnrow" style="margin-bottom:8px"><button class="btn" onclick="A.shareCard(\'' + p.id + '\')">' + IC.image + t('share_card') + '</button><button class="btn primary" onclick="A.quickSell(\'' + p.id + '\')">' + IC.bag + t('sell') + '</button></div></div></div>';
     const logs = ST.log.filter(l => l.pid === p.id && !l._del).slice(0, 30);
     h += '<div class="section-title"><span>' + t('stock_history') + '</span></div>' + (logs.length ? '<div class="list log">' + logs.map(logRow).join('') + '</div>' : '<div class="card muted center">' + t('none') + '</div>');
@@ -328,7 +335,7 @@
   /* product editor */
   A.editProduct = (id) => {
     const p = id ? JSON.parse(JSON.stringify(ST.product(id))) : { name: '', cat: (ST.settings.categories[0] || {}).id || '', cost: '', price: '', photos: [], note: '', lowStock: '', hasVariants: false, variants: [{ id: ST.uid('v'), metal: '', color: '', size: '', qty: '' }] };
-    A.form = { p, isNew: !id, newPhotos: {}, removed: [] };
+    A.form = { p, isNew: !id, newPhotos: {}, removed: [], isSet: ST.isSet(p) };
     const sh = openSheet({ title: id ? t('edit_product') : t('add_product'), full: true, body: '<div id="pf"></div>', foot: '<button class="btn primary block" onclick="A.saveProduct()">' + IC.check + t('save') + '</button>' });
     drawForm();
   };
@@ -338,6 +345,14 @@
     let h = '<div class="field"><label>' + t('photos') + '</label><div class="photos">' + ph + '<label class="add">' + IC.camera + t('add_photos') + '<input type="file" accept="image/*" multiple hidden onchange="A.addPhotos(this)"></label></div><div class="hint">' + t('photos_hint') + '</div></div>';
     h += '<div class="field"><label>' + t('product_name') + '</label><input id="f_name" value="' + esc(p.name) + '" oninput="A.form.p.name=this.value" placeholder="' + (LANG === 'ar' ? 'مثال: قلادة القمر' : 'e.g. Moon necklace') + '"></div>';
     h += '<div class="field"><label>' + t('category') + '</label><div class="pick">' + ST.settings.categories.map(c => '<button class="' + (p.cat === c.id ? 'on' : '') + '" onclick="A.form.p.cat=\'' + c.id + '\';A.drawForm()">' + esc(c[LANG] || c.ar) + '</button>').join('') + '</div></div>';
+    h += '<div class="toggle" onclick="A.toggleSet()"><span>' + t('is_set') + '<small class="muted" style="display:block;font-size:12px;font-weight:400">' + t('is_set_sub') + '</small></span><div class="sw ' + (f.isSet ? 'on' : '') + '"></div></div>';
+    if (f.isSet) {
+      const bl = p.bundle || [];
+      h += '<div class="field"><label>' + t('set_pieces') + '</label><div class="list" style="margin:0 0 10px">' + (bl.length ? bl.map((c, i) => { const cp = ST.product(c.pid); const cv = ST.variant(c.pid, c.vid); if (!cp || !cv) return ''; return '<div class="li"><div class="thumb">' + productThumb(cp) + '</div><div class="t"><b>' + esc(cp.name) + '</b><span>' + esc(ST.variantLabel(cv)) + (ST.variantLabel(cv) ? ' · ' : '') + '<span class="num">' + (+cv.qty || 0) + '</span> ' + t('in_stock') + '</span></div><div class="stepper"><button onclick="A.bq(' + i + ',-1)">' + (c.qty === 1 ? IC.trash : IC.minus) + '</button><b class="num">' + c.qty + '</b><button onclick="A.bq(' + i + ',1)">' + IC.plus + '</button></div></div>'; }).join('') : '<div class="li muted" style="font-size:13.5px">' + t('set_empty') + '</div>') + '</div><button class="btn sm" onclick="A.pickPiece()">' + IC.plus + t('add_piece') + '</button></div>';
+      h += '<div class="field"><label>' + t('set_price') + '</label><input inputmode="decimal" value="' + esc(p.price) + '" oninput="A.form.p.price=A.n(this.value);A.calc()" placeholder="0"></div>';
+      if (prof) h += '<div id="calc">' + calcBox() + '</div>';
+      h += '<div class="hint" style="margin:-4px 0 16px">' + t('set_stock_hint', { n: bl.length ? ST.setCount({ bundle: bl }) : 0 }) + '</div>';
+    } else {
     h += '<div class="two">' + (prof ? '<div class="field"><label>' + t('cost') + '</label><input inputmode="decimal" value="' + esc(p.cost) + '" oninput="A.form.p.cost=A.n(this.value);A.calc()" placeholder="0"></div>' : '') + '<div class="field"><label>' + t('price') + '</label><input inputmode="decimal" value="' + esc(p.price) + '" oninput="A.form.p.price=A.n(this.value);A.calc()" placeholder="0"></div></div>';
     if (prof) h += '<div id="calc">' + calcBox() + '</div>';
     h += '<div class="toggle" onclick="A.toggleVariants()"><span>' + t('has_variants') + '</span><div class="sw ' + (p.hasVariants ? 'on' : '') + '"></div></div>';
@@ -349,6 +364,7 @@
     } else {
       h += '<div class="field"><label>' + t('qty') + ' (' + t('stock') + ')</label><input inputmode="numeric" value="' + esc(p.variants[0].qty) + '" oninput="A.form.p.variants[0].qty=A.int(this.value)" placeholder="0"></div>';
     }
+    }
     h += '<div class="two"><div class="field"><label>' + t('low_alert_at') + '</label><input inputmode="numeric" value="' + esc(p.lowStock) + '" placeholder="' + ST.settings.lowStock + '" oninput="A.form.p.lowStock=this.value===\'\'?\'\':A.int(this.value)"></div><div class="field"><label>' + t('sku') + '</label><input value="' + esc(p.sku || '') + '" placeholder="' + (LANG === 'ar' ? 'تلقائي' : 'Automatic') + '" oninput="A.form.p.sku=this.value"></div></div>';
     h += '<div class="field"><label>' + t('product_note') + ' <span class="muted">(' + t('optional') + ')</span></label><textarea oninput="A.form.p.note=this.value">' + esc(p.note) + '</textarea></div>';
     const el = $('#pf'); el.innerHTML = h; hydrate(el);
@@ -356,8 +372,16 @@
   A.drawForm = drawForm;
   A.n = (v) => { v = String(v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g, '.').replace(/[^\d.]/g, ''); return v === '' ? '' : +v; };
   A.int = (v) => { const x = A.n(v); return x === '' ? '' : Math.max(0, Math.round(x)); };
-  function calcBox() { const p = A.form.p; const pr = (+p.price || 0) - (+p.cost || 0); const m = +p.price ? pr / p.price * 100 : 0; return '<div class="calc ' + (pr < 0 ? 'neg' : '') + '"><div>' + t('profit') + ' ' + t('per_piece') + '<b class="num">' + fmtMoney(pr) + '</b></div><div>' + t('margin') + '<b class="num">' + Math.round(m) + '%</b></div></div>'; }
+  function calcBox() { const p = A.form.p; const cost = A.form.isSet ? ST.setCost({ bundle: p.bundle || [] }) : (+p.cost || 0); const pr = (+p.price || 0) - cost; const m = +p.price ? pr / p.price * 100 : 0; return '<div class="calc ' + (pr < 0 ? 'neg' : '') + '">' + (A.form.isSet ? '<div>' + t('cost') + '<b class="num">' + fmtMoney(cost) + '</b></div>' : '') + '<div>' + t('profit') + ' ' + t('per_piece') + '<b class="num">' + fmtMoney(pr) + '</b></div><div>' + t('margin') + '<b class="num">' + Math.round(m) + '%</b></div></div>'; }
   A.calc = () => { const c = $('#calc'); if (c) c.innerHTML = calcBox(); };
+  A.toggleSet = () => { const f = A.form; f.isSet = !f.isSet; if (f.isSet) f.p.bundle = f.p.bundle || []; drawForm(); };
+  A.bq = (i, d) => { const b = A.form.p.bundle; b[i].qty += d; if (b[i].qty <= 0) b.splice(i, 1); drawForm(); };
+  A.pickPiece = () => {
+    const self = A.form.p.id; const list = ST.P.filter(x => !ST.isSet(x) && x.id !== self);
+    const body = list.length ? '<div class="list">' + list.map(x => '<div class="li" style="flex-wrap:wrap"><div class="thumb">' + productThumb(x) + '</div><div class="t"><b>' + esc(x.name) + '</b><span>' + catName(x.cat) + '</span></div><div class="pick" style="flex-basis:100%;margin-top:8px">' + x.variants.map(v => '<button onclick="A.addPiece(\'' + x.id + '\',\'' + v.id + '\')">' + esc(ST.variantLabel(v) || t('add')) + ' · <span class="num">' + (+v.qty || 0) + '</span></button>').join('') + '</div></div>').join('') + '</div>' : '<div class="empty">' + t('no_products') + '</div>';
+    openSheet({ title: t('add_piece'), body });
+  };
+  A.addPiece = (pid, vid) => { const b = A.form.p.bundle = A.form.p.bundle || []; const ex = b.find(c => c.vid === vid); if (ex) ex.qty++; else b.push({ pid, vid, qty: 1 }); closeSheet(); drawForm(); };
   A.toggleVariants = () => { const p = A.form.p; p.hasVariants = !p.hasVariants; if (p.hasVariants && !p.variants[0].metal) p.variants[0].metal = 'gold'; if (!p.hasVariants) { const tot = p.variants.reduce((a, v) => a + (+v.qty || 0), 0); p.variants = [Object.assign(p.variants[0], { qty: tot, metal: '', color: '', size: '' })]; } drawForm(); };
   A.addVariant = () => { A.form.p.variants.push({ id: ST.uid('v'), metal: 'gold', color: '', size: '', qty: '' }); drawForm(); };
   A.rmVariant = (i) => { A.form.p.variants.splice(i, 1); drawForm(); };
@@ -383,6 +407,10 @@
     if (!String(p.name).trim()) return toast(t('name_required'), 'alert');
     if (p.price === '' || p.price == null) return toast(t('price_required'), 'alert');
     p.name = p.name.trim(); p.cost = +p.cost || 0; p.price = +p.price || 0;
+    if (f.isSet) {
+      if ((p.bundle || []).reduce((a, c) => a + c.qty, 0) < 2) return toast(t('set_need_two'), 'alert');
+      p.cost = 0; p.hasVariants = false; p.variants = [Object.assign(p.variants[0], { qty: 0, metal: '', color: '', size: '' })];
+    } else delete p.bundle;
     p.variants.forEach(v => v.qty = +v.qty || 0);
     for (const id of Object.keys(f.newPhotos)) { if (!p.photos.includes(id)) continue; await DB.setBlob('photo:' + id, f.newPhotos[id].full); await DB.setBlob('thumb:' + id, f.newPhotos[id].thumb); }
     for (const id of f.removed) { DB.remove('photo:' + id); DB.remove('thumb:' + id); }
@@ -437,16 +465,25 @@
     const n = A.cart.reduce((a, c) => a + c.qty, 0), tot = A.cart.reduce((a, c) => a + c.qty * c.price, 0);
     return '<div class="cartbar"><div class="t"><span><span class="num">' + n + '</span> ' + t('pieces') + '</span><b>' + money(tot) + '</b></div><button class="btn primary" onclick="A.checkout()">' + t('checkout') + IC.chev.replace('<svg', LANG === 'ar' ? '<svg style="transform:scaleX(-1)"' : '<svg') + '</button></div>';
   }
-  const availFor = (pid, vid) => { const v = ST.product(pid).variants.find(x => x.id === vid); const inCart = A.cart.filter(c => c.vid === vid).reduce((a, c) => a + c.qty, 0); return (+v.qty || 0) - inCart; };
+  /* pieces of one variant already used by the cart, directly or inside a set */
+  const cartUse = (vid, cart) => (cart || A.cart).reduce((a, c) => { const p = ST.product(c.pid); if (ST.isSet(p)) return a + p.bundle.filter(b => b.vid === vid).reduce((x, b) => x + b.qty * c.qty, 0); return a + (c.vid === vid ? c.qty : 0); }, 0);
+  const availFor = (pid, vid, cart) => {
+    const p = ST.product(pid);
+    if (ST.isSet(p)) return ST.setCount(p, (v) => cartUse(v, cart) + ST.heldOf(v));
+    const v = p.variants.find(x => x.id === vid); return (+v.qty || 0) - cartUse(vid, cart) - ST.heldOf(vid);
+  };
+  A.availFor = availFor; A.cartUse = cartUse;
   A.quickSell = (pid) => { location.hash = '#/sell'; setTimeout(() => A.tapSell(pid), 60); };
   A.tapSell = (pid) => {
-    const p = ST.product(pid); const vs = p.variants.filter(v => +v.qty > 0);
+    const p = ST.product(pid);
+    if (ST.isSet(p)) return A.addToCart(pid, p.variants[0].id);
+    const vs = p.variants.filter(v => +v.qty > 0);
     if (!vs.length) return toast(t('out_of_stock'), 'alert');
     if (p.variants.length === 1 || vs.length === 1) return A.addToCart(pid, vs[0].id);
     const sh = openSheet({ title: esc(p.name), body: '<div class="muted" style="margin:-6px 0 12px">' + t('choose_variant') + '</div><div class="list">' + p.variants.map(v => '<button class="li" ' + (+v.qty > 0 ? 'onclick="A.addToCart(\'' + pid + '\',\'' + v.id + '\');A.closeSheet()"' : 'disabled style="opacity:.4"') + '><div class="t"><b>' + esc(ST.variantLabel(v) || t('default_variant')) + '</b><span><span class="num">' + v.qty + '</span> ' + t('available') + '</span></div>' + IC.plus.replace('<svg', '<svg class="chev"') + '</button>').join('') + '</div>' });
   };
   A.addToCart = (pid, vid) => {
-    if (availFor(pid, vid) <= 0) { const v = ST.product(pid).variants.find(x => x.id === vid); return toast(t('not_enough', { n: v.qty }), 'alert'); }
+    if (availFor(pid, vid) <= 0) { const p = ST.product(pid); const v = p.variants.find(x => x.id === vid); const held = ST.isSet(p) ? 0 : ST.heldOf(vid); return toast(held ? t('held_for_orders', { n: held }) : t('not_enough', { n: ST.isSet(p) ? ST.setCount(p) : v.qty }), 'alert'); }
     const ex = A.cart.find(c => c.vid === vid); if (ex) ex.qty++; else A.cart.push({ pid, vid, qty: 1, price: ST.product(pid).price });
     vib(10); const y = scrollY; render(); scrollTo(0, y);
   };
@@ -468,7 +505,7 @@
     $('#cofoot').innerHTML = '<div class="sumrow"><span>' + t('subtotal') + '</span><span>' + money(sub) + '</span></div>' + (disc ? '<div class="sumrow"><span>' + t('discount') + '</span><span>− ' + money(disc) + '</span></div>' : '') + '<div class="sumrow big" style="margin-bottom:12px"><span>' + t('total') + '</span><span>' + money(tot) + '</span></div><button class="btn primary block" id="cobtn" onclick="A.completeSale()">' + IC.check + t('complete_sale') + '</button>';
   }
   A.drawCheckout = drawCheckout;
-  A.cq = (i, d) => { const x = A.cart[i]; if (d > 0 && availFor(x.pid, x.vid) <= 0) { const v = ST.product(x.pid).variants.find(y => y.id === x.vid); return toast(t('not_enough', { n: v.qty }), 'alert'); } x.qty += d; if (x.qty <= 0) A.cart.splice(i, 1); drawCheckout(); };
+  A.cq = (i, d) => { const x = A.cart[i]; if (d > 0 && availFor(x.pid, x.vid) <= 0) { return toast(t('not_enough', { n: ST.stockOf(ST.product(x.pid)) }), 'alert'); } x.qty += d; if (x.qty <= 0) A.cart.splice(i, 1); drawCheckout(); };
   A.completeSale = async () => {
     const b = $('#cobtn'); if (b) b.disabled = true;
     const c = A.co;
@@ -484,6 +521,7 @@
     const body = (fresh ? '<div class="success"><div class="ring">' + IC.check + '</div><h2>' + t('sale_done') + '</h2><p>' + t('receipt') + ' <span class="num">#' + sale.no + '</span> · ' + money(sale.total) + '</p></div>' : '') +
       '<div class="actions4">' + '<button class="wa" onclick="A.rcWa(\'' + sale.id + '\')"><i>' + IC.wa + '</i>' + t('send_whatsapp') + '</button><button onclick="A.rcShare(\'' + sale.id + '\')"><i>' + IC.image + '</i>' + t('share_image') + '</button><button onclick="A.rcPdf(\'' + sale.id + '\')"><i>' + IC.pdf + '</i>' + t('pdf') + '</button><button onclick="A.rcPrint(\'' + sale.id + '\')"><i>' + IC.print + '</i>' + t('print_receipt') + '</button></div>' +
       '<div class="rprev" id="rcw"><div class="center muted" style="padding:80px 0">' + t('generating') + '</div></div>' +
+      '<button class="btn block gift-btn" onclick="A.giftSheet(\'' + sale.id + '\')">' + IC.gift + t('gift_receipt') + '</button><div class="sp"></div>' +
       (!fresh && st !== 'returned' ? '<button class="btn block" onclick="A.returnSheet(\'' + sale.id + '\')">' + IC.return + t('return_items') + '</button>' : '');
     const sh = openSheet({ title: t('receipt') + ' <span class="num">#' + sale.no + '</span>', full: true, body, foot: fresh ? '<button class="btn primary block" onclick="A.closeSheet()">' + IC.plus + t('new_sale_again') + '</button>' : '' });
     const c = await R.receipt(sale); const w = $('#rcw', sh); if (w) { w.innerHTML = ''; w.appendChild(c); }
@@ -500,8 +538,8 @@
     const S = ST.settings; const L = [];
     L.push((S.shopName || 'ONA') + ' — ' + t('receipt') + ' #' + s.no, fmtDate(s.date, true), '');
     s.items.forEach(i => L.push('• ' + i.name + (i.vlabel ? ' (' + i.vlabel + ')' : '') + '  ' + i.qty + ' × ' + fmtMoney(i.price)));
-    L.push(''); if (s.discount) L.push(t('discount') + ': − ' + fmtMoney(s.discount));
-    L.push(t('total') + ': ' + fmtMoney(s.total), t('payment') + ': ' + t('pay_' + s.payment), '', S.receiptFooter || t('thank_you')); if (S.instagram) L.push(S.instagram);
+    L.push(''); if (s.discount) L.push(t('discount') + ': − ' + fmtMoney(s.discount)); if (s.fee) L.push(t('delivery_fee') + ': ' + fmtMoney(s.fee));
+    L.push(t('total') + ': ' + fmtMoney(s.total), t('payment') + ': ' + t('pay_' + s.payment), '', S.receiptFooter || t('thank_you')); R.contacts().forEach(x => L.push(x));
     return L.join('\n');
   }
   const waPhone = (p) => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '20' + d.slice(1); return d; };
@@ -580,7 +618,7 @@
     h += '</div>';
     if (!list.length) return h + '<div class="empty">' + IC.wallet + '<b>' + t('no_expenses') + '</b><div class="sp"></div><button class="btn primary" onclick="A.editExpense()">' + IC.plus + t('add_expense') + '</button></div></div>';
     let lastM = '';
-    h += list.map(e => { const m = ST.monthKey(e.date); let pre = ''; if (m !== lastM) { pre = (lastM ? '</div>' : '') + '<div class="section-title"><span>' + fmtMonth(m) + '</span></div><div class="list">'; lastM = m; } const ic = (EXTYPES.find(x => x[0] === e.type) || EXTYPES[4])[1]; return pre + '<button class="li" onclick="A.editExpense(\'' + e.id + '\')"><span class="ico">' + IC[ic] + '</span><div class="t"><b>' + t('ex_' + e.type) + '</b><span>' + fmtDate(e.date) + (e.note ? ' · ' + esc(e.note) : '') + '</span></div><div class="e">' + money(e.amount) + (e.photo ? '<span>' + IC.image.replace('<svg', '<svg width="14" style="vertical-align:-2px"') + '</span>' : '') + '</div></button>'; }).join('') + '</div>';
+    h += list.map(e => { const m = ST.monthKey(e.date); let pre = ''; if (m !== lastM) { pre = (lastM ? '</div>' : '') + '<div class="section-title"><span>' + fmtMonth(m) + '</span></div><div class="list">'; lastM = m; } const ic = (EXTYPES.find(x => x[0] === e.type) || EXTYPES[EXTYPES.length - 1])[1]; return pre + '<button class="li" onclick="A.editExpense(\'' + e.id + '\')"><span class="ico">' + IC[ic] + '</span><div class="t"><b>' + t('ex_' + e.type) + '</b><span>' + fmtDate(e.date) + (e.note ? ' · ' + esc(e.note) : '') + '</span></div><div class="e">' + money(e.amount) + (e.photo ? '<span>' + IC.image.replace('<svg', '<svg width="14" style="vertical-align:-2px"') + '</span>' : '') + '</div></button>'; }).join('') + '</div>';
     return h + '</div>';
   }
   A.setEper = (k) => { A.eper = k; render(); };
@@ -615,7 +653,7 @@
     const row = (ic, title, sub, act) => '<button class="li" onclick="' + act + '"><span class="ico">' + IC[ic] + '</span><div class="t"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' + IC.chev.replace('<svg', '<svg class="chev"') + '</button>';
     const lowN = ST.stockStats(); const ln = lowN.low.length + lowN.out.length;
     let h = '<div class="screen narrow">' + header(t('more')) + demoBanner();
-    h += '<div class="list">' + row('receipt', t('sales_history'), '<span class="num">' + ST.SALES.length + '</span> ' + t('receipts'), "A.go('receipts')") + row('truck', t('restock_list'), ln ? '<span class="num">' + ln + '</span> · ' + t('restock_sub') : t('all_good_stock'), "A.go('restock')") + row('history', t('all_activity'), '', "A.go('activity')") + '</div>';
+    h += '<div class="list">' + row('receipt', t('sales_history'), '<span class="num">' + ST.SALES.length + '</span> ' + t('receipts'), "A.go('receipts')") + row('truck', t('restock_list'), ln ? '<span class="num">' + ln + '</span> · ' + t('restock_sub') : t('all_good_stock'), "A.go('restock')") + row('history', t('all_activity'), '', "A.go('activity')") + '</div>' + (A.moreExtras ? A.moreExtras(row) : '');
     h += '<div class="list">' + row('pdf', t('monthly_report'), t('monthly_report_sub'), 'A.reportSheet()') + row('excel', t('export_excel'), t('export_excel_sub'), 'A.exportExcel()') + '</div>';
     h += '<div class="list">' + row('cog', t('settings'), t('shop_info') + ' · ' + t('language') + ' · ' + t('theme'), "A.go('settings')") + '</div>';
     h += '<div class="card" style="display:flex;gap:12px;align-items:center"><span class="ico" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--goldbg);color:var(--gold-d)">' + IC.cloud + '</span><div style="flex:1"><b style="font-size:14.5px">' + t('cloud') + '</b><div class="muted" style="font-size:12.5px">' + (DB.signedIn() ? t('cloud_on') + ' · ' + esc(DB.userEmail()) : t('cloud_off')) + '</div></div>' + syncDot() + '</div>';
@@ -628,7 +666,7 @@
   /* restock */
   function restockItems() {
     const out = [];
-    ST.P.forEach(p => p.variants.forEach(v => { const low = ST.lowAt(p); if ((+v.qty || 0) <= low) { const key = p.id + v.id; const need = A.need && A.need[key] != null ? A.need[key] : Math.max(1, low * 2 - (+v.qty || 0)); out.push({ key, pid: p.id, name: p.name, sku: p.sku, vlabel: ST.variantLabel(v), qty: +v.qty || 0, need, photo: (p.photos || [])[0], cost: +p.cost || 0 }); } }));
+    ST.P.forEach(p => !ST.isSet(p) && p.variants.forEach(v => { const low = ST.lowAt(p); if ((+v.qty || 0) <= low) { const key = p.id + v.id; const need = A.need && A.need[key] != null ? A.need[key] : Math.max(1, low * 2 - (+v.qty || 0)); out.push({ key, pid: p.id, name: p.name, sku: p.sku, vlabel: ST.variantLabel(v), qty: +v.qty || 0, need, photo: (p.photos || [])[0], cost: +p.cost || 0 }); } }));
     return out.sort((a, b) => a.qty - b.qty);
   }
   function restock() {
@@ -693,9 +731,10 @@
   function settings() {
     const S = ST.settings; const f = (k, label, ph, type) => '<div class="field"><label>' + label + '</label><input ' + (type ? 'inputmode="' + type + '" ' : '') + 'value="' + esc(S[k]) + '" placeholder="' + esc(ph || '') + '" onchange="A.setS(\'' + k + '\',this.value)"></div>';
     let h = '<div class="screen narrow">' + header(t('settings'), { back: true });
-    h += '<div class="section-title mt0"><span>' + t('shop_info') + '</span></div><div class="card">' + f('shopName', t('shop_name')) + f('instagram', t('instagram'), '@ona.accessories') + f('phone', t('phone'), '01xxxxxxxxx', 'tel') + f('receiptFooter', t('receipt_footer'), t('thank_you')) +
+    h += '<div class="section-title mt0"><span>' + t('shop_info') + '</span></div><div class="card">' + f('shopName', t('shop_name')) + f('receiptFooter', t('receipt_footer'), t('thank_you')) +
       '<div class="field"><label>' + t('printer_width') + '</label><div class="seg"><button class="' + (S.printerWidth == 58 ? 'on' : '') + '" onclick="A.setS(\'printerWidth\',58,1)">58 mm</button><button class="' + (S.printerWidth != 58 ? 'on' : '') + '" onclick="A.setS(\'printerWidth\',80,1)">80 mm</button></div></div>' +
       '<div class="field" style="margin:0"><label>' + t('low_default') + '</label><input inputmode="numeric" value="' + esc(S.lowStock) + '" onchange="A.setS(\'lowStock\',A.int(this.value)||0)"></div></div>';
+    h += '<div class="section-title" id="contacts"><span>' + t('contact_details') + '</span></div><div class="card"><div class="hint" style="margin:0 0 14px">' + t('contact_hint') + '</div>' + f('instagram', t('instagram'), '@username') + f('whatsapp', t('whatsapp_number'), '01xxxxxxxxx', 'tel') + f('tiktok', t('tiktok'), '@username') + f('phone', t('phone'), '01xxxxxxxxx', 'tel') + '<div class="field" style="margin:0"><label>' + t('address') + '</label><input value="' + esc(S.address) + '" placeholder="' + t('optional') + '" onchange="A.setS(\'address\',this.value)"></div></div>';
     h += '<div class="section-title"><span>' + t('language') + ' · ' + t('theme') + '</span></div><div class="card"><div class="seg" style="margin-bottom:12px"><button class="' + (LANG === 'ar' ? 'on' : '') + '" onclick="A.setS(\'lang\',\'ar\',1)">العربية</button><button class="' + (LANG === 'en' ? 'on' : '') + '" onclick="A.setS(\'lang\',\'en\',1)">English</button></div><div class="seg">' + ['light', 'dark', 'auto'].map(k => '<button class="' + ((S.theme || 'light') === k ? 'on' : '') + '" onclick="A.setS(\'theme\',\'' + k + '\',1)">' + t('theme_' + k) + '</button>').join('') + '</div></div>';
     h += '<div class="section-title"><span>' + t('categories') + '</span></div><div class="list">' + S.categories.map((c, i) => '<div class="li"><div class="t"><b>' + esc(c[LANG] || c.ar) + '</b><span>' + esc(LANG === 'ar' ? c.en : c.ar) + '</span></div><button class="iconbtn" style="width:36px;height:36px;box-shadow:none;color:var(--bad)" onclick="A.rmCat(' + i + ')">' + IC.trash + '</button></div>').join('') + '<div class="li"><input class="input" id="newcat" placeholder="' + t('add_category') + '" style="flex:1"><button class="btn sm primary" onclick="A.addCat()">' + IC.plus + '</button></div></div>';
     h += '<div class="section-title"><span>' + t('cloud') + '</span></div><div class="card"><div style="display:flex;gap:10px;align-items:center">' + syncDot() + '<div style="flex:1"><b style="font-size:14.5px">' + (DB.signedIn() ? t('cloud_on') : t('cloud_off')) + '</b><div class="muted" style="font-size:12.5px">' + (DB.signedIn() ? esc(DB.userEmail()) : t('cloud_off_sub')) + '</div></div></div>' + (DB.signedIn() ? '<div class="sp"></div><button class="btn block" onclick="A.signOut()">' + IC.out + t('sign_out') + '</button>' : '') + '</div>';
@@ -708,7 +747,7 @@
   A.rmCat = async (i) => { const cats = ST.settings.categories.slice(); const c = cats[i]; if (!(await confirmSheet(t('delete'), (c[LANG] || c.ar) + ' — ' + t('are_you_sure'), t('delete'), true))) return; cats.splice(i, 1); await ST.saveSettings({ categories: cats }); render(); };
   A.clearAll = async (fromDemo) => {
     if (!(await confirmSheet(fromDemo ? t('demo_clear') : t('clear_all'), t('clear_all_sub') + '. ' + t('cant_undo'), t('delete'), true))) return;
-    const keep = { lang: ST.settings.lang, theme: ST.settings.theme, shopName: ST.settings.shopName, instagram: ST.settings.instagram, phone: ST.settings.phone, receiptFooter: ST.settings.receiptFooter, printerWidth: ST.settings.printerWidth, lowStock: ST.settings.lowStock };
+    const keep = { lang: ST.settings.lang, theme: ST.settings.theme, shopName: ST.settings.shopName, instagram: ST.settings.instagram, whatsapp: ST.settings.whatsapp, tiktok: ST.settings.tiktok, address: ST.settings.address, phone: ST.settings.phone, receiptFooter: ST.settings.receiptFooter, printerWidth: ST.settings.printerWidth, lowStock: ST.settings.lowStock };
     await DB.wipe(); DB._blobCache.clear(); await ST.load(); await ST.saveSettings(Object.assign(keep, { demo: false, onboarded: true, skuCounter: 0 }));
     A.cart = []; toast(t('cleared')); location.hash = '#/home'; render();
   };
@@ -747,6 +786,8 @@
     }
     render();
   }
+  /* shared helpers for the extra screens in plus.js */
+  A._h = { esc, money, header, img, productThumb, openSheet, closeSheet, confirmSheet, toast, periodChips, hydrate, shareFile, fmtTime, catName, productRow, vib, CHANNELS, PAYS, waPhone, demoBanner, tk, DESK, loadScript, receiptText, showReceipt, delta, bars, syncDot, $, $$ };
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); A.installEvt = e; });
   window.addEventListener('DOMContentLoaded', boot);
 })();
