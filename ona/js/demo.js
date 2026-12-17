@@ -49,6 +49,9 @@
       products.push(p);
     }
     ST.products = products;
+    // the everyday set is a real set: a fine chain and mini hoops, so selling it takes one of each
+    const soft = products[12]; soft.bundle = [{ pid: products[2].id, vid: products[2].variants[0].id, qty: 1 }, { pid: products[7].id, vid: products[7].variants[0].id, qty: 1 }];
+    soft.cost = 0; soft.hasVariants = false; soft.variants = [Object.assign(soft.variants[0], { qty: 0, metal: '', color: '', size: '' })];
     ST.settings.skuCounter = ITEMS.length;
     // sales over the last ~4 months
     const sales = []; let no = 1000; const start = new Date(created); const end = new Date();
@@ -63,7 +66,9 @@
         for (let j = 0; j < cnt; j++) {
           const p = products[Math.floor(Math.pow(rnd(), 1.6) * products.length)]; const v = pick(p.variants);
           if (items.find(x => x.vid === v.id)) continue;
-          items.push({ pid: p.id, vid: v.id, name: p.name, vlabel: ST.variantLabel(v), sku: p.sku, qty: rnd() < .85 ? 1 : 2, price: p.price, cost: p.cost, photo: p.photos[0], cat: p.cat });
+          const row = { pid: p.id, vid: v.id, name: p.name, vlabel: ST.isSet(p) ? '' : ST.variantLabel(v), sku: p.sku, qty: rnd() < .85 ? 1 : 2, price: p.price, cost: ST.costOf(p), photo: p.photos[0], cat: p.cat };
+          if (ST.isSet(p)) row.bundle = p.bundle.map(c => ({ pid: c.pid, vid: c.vid, qty: c.qty }));
+          items.push(row);
         }
         const subtotal = items.reduce((a, i) => a + i.qty * i.price, 0);
         const disc = rnd() < .2 ? (rnd() < .5 ? { t: 'percent', v: 10 } : { t: 'amount', v: 50 }) : { t: 'amount', v: 0 };
@@ -74,11 +79,8 @@
       }
     }
     // current stock: some healthy, some low, a couple sold out
-    products.forEach((p, i) => p.variants.forEach((v, j) => { v.qty = i === 6 && j === 0 ? 0 : i === 11 ? 1 : (i + j) % 5 === 0 ? 2 : 4 + Math.floor(rnd() * 14); }));
+    products.forEach((p, i) => p.variants.forEach((v, j) => { v.qty = ST.isSet(p) ? 0 : i === 6 && j === 0 ? 0 : i === 11 ? 1 : (i + j) % 5 === 0 ? 2 : 4 + Math.floor(rnd() * 14); }));
     products[9].createdAt = new Date(Date.now() - 50 * 864e5).toISOString();
-    // the everyday set is a real set: a fine chain and mini hoops, so selling it takes one of each
-    const soft = products[13]; soft.bundle = [{ pid: products[2].id, vid: products[2].variants[0].id, qty: 1 }, { pid: products[7].id, vid: products[7].variants[0].id, qty: 1 }];
-    soft.cost = 0; soft.hasVariants = false; soft.variants = [Object.assign(soft.variants[0], { qty: 0, metal: '', color: '', size: '' })];
     // expenses
     const expenses = [];
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
@@ -106,13 +108,13 @@
     await ST.saveSettings({ orderCounter: 3, activeEvent: '' });
     const log = [];
     sales.forEach(s => s.items.forEach(it => log.push({ id: ST.uid('l'), u: Date.now(), date: s.date, pid: it.pid, vid: it.vid, change: -it.qty, after: null, type: 'sale', ref: s.no })));
-    products.forEach(p => p.variants.forEach(v => log.push({ id: ST.uid('l'), u: Date.now(), date: p.createdAt, pid: p.id, vid: v.id, change: v.qty, after: v.qty, type: 'add' })));
+    products.forEach(p => !ST.isSet(p) && p.variants.forEach(v => log.push({ id: ST.uid('l'), u: Date.now(), date: p.createdAt, pid: p.id, vid: v.id, change: v.qty, after: v.qty, type: 'add' })));
     ST.sales = sales.sort((a, b) => b.date.localeCompare(a.date));
     ST.expenses = expenses.sort((a, b) => b.date.localeCompare(a.date));
     ST.log = log.sort((a, b) => b.date.localeCompare(a.date));
     await ST.saveProducts();
     for (const k of ['sales', 'expenses', 'log']) { const months = new Set(ST[k].map(x => ST.monthKey(x.date))); for (const m of months) await ST.saveMonth(k, m); }
-    await ST.saveSettings({ demo: true, onboarded: true, demoV: 12 });
+    await ST.saveSettings({ demo: true, onboarded: true, demoV: 13 });
     onProgress && onProgress(1);
   };
 })();

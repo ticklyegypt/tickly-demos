@@ -7,4 +7,4 @@ window.ONA_CONFIG = {
   SUPABASE_ANON_KEY: '',
   SHOP: 'ona',
 };
-window.APP_VERSION = '1.2.1';
+window.APP_VERSION = '1.2.2';
