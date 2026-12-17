@@ -1,5 +1,5 @@
 /* ONA service worker: the app works offline after the first visit */
-const CACHE = 'ona-1.0.1-css1';
+const CACHE = 'ona-1.0.2';
 const CORE = [
   './',
   'index.html',
@@ -44,7 +44,8 @@ const CORE = [
   'fonts/IBMPlexSansArabic-700-latin.woff2'
 ];
 const LAZY = ['vendor/jspdf.umd.min.js', 'vendor/xlsx.full.min.js'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => caches.open(CACHE).then(c => c.addAll(LAZY).catch(() => {})))); });
+self.addEventListener('install', e => { const fresh = l => l.map(u => new Request(u, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(fresh(CORE))).then(() => caches.open(CACHE).then(c => c.addAll(fresh(LAZY)).catch(() => {})))); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
