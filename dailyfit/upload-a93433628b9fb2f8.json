@@ -1,0 +1,62 @@
+{
+ "name": "Daily Fit",
+ "short_name": "Daily Fit",
+ "description": "One outfit a day from your own wardrobe, picked for Cairo's weather, with a photo diary.",
+ "id": "./",
+ "start_url": "./#today",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#22324a",
+ "theme_color": "#22324a",
+ "categories": [
+  "lifestyle",
+  "personalization"
+ ],
+ "icons": [
+  {
+   "src": "upload-83973e7d5c32e658.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "upload-0ccead19205c9692.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "upload-cbede3e24f23070e.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Today's look",
+   "url": "./#today",
+   "icons": [
+    {
+     "src": "upload-83973e7d5c32e658.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Outfit diary",
+   "url": "./#diary",
+   "icons": [
+    {
+     "src": "upload-83973e7d5c32e658.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
