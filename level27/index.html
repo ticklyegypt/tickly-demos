@@ -187,7 +187,9 @@ const LKEY='level27-local';
 function lsave(){try{localStorage.setItem(LKEY,JSON.stringify({settings:S.settings,...Object.fromEntries(COLS.map(c=>[c,S[c]]))}))}catch(e){}}
 function lload(){try{const o=JSON.parse(localStorage.getItem(LKEY)||'{}');S.settings=o.settings||null;COLS.forEach(c=>S[c]=o[c]||{})}catch(e){}}
 const queues={};
-function q(key,fn){const p=(queues[key]||Promise.resolve()).then(fn).catch(e=>{console.error(e);if(e&&e.code==='quota_exceeded')toast('Storage is full, so this didn\'t save.');else toast('That didn\'t save. Try again.')});queues[key]=p;return p}
+function q(key,fn){const p=(queues[key]||Promise.resolve()).then(fn).catch(e=>{console.error(e);if(e&&e.code==='quota_exceeded')toast('Storage is full, so this didn\'t save.');else if(S.mode==='sb'){S.syncErr=(e&&(e.message||e.code))||'unknown';showSyncErr()}else toast('That didn\'t save. Try again.')});queues[key]=p;return p}
+function showSyncErr(){if(!S.syncErr||document.getElementById('syncerr'))return;const b=document.createElement('div');b.id='syncerr';b.className='offline wrap';b.style.cssText='position:sticky;top:56px;z-index:7';b.innerHTML='<b>Some changes haven\'t reached your account yet.</b> They are kept on this device. <button class="sm" id="syncretry">Send them again</button><div class="tiny mute" id="syncmsg"></div>';document.querySelector('header.top').after(b);b.querySelector('#syncmsg').textContent='Reason: '+S.syncErr;b.querySelector('#syncretry').onclick=retrySync}
+async function retrySync(){S.syncErr=null;document.getElementById('syncerr')?.remove();const all=[['settings','settings',S.settings],...COLS.flatMap(c=>Object.entries(S[c]).map(([id,v])=>[c,id,v]))].filter(x=>x[2]);for(const [c,id,v] of all){await q(c+'/'+id,async()=>{const r=await SB.from('l27_docs').upsert({user_id:SBUSER.id,col:c,id:c==='settings'?'settings':id,data:JSON.parse(JSON.stringify(v)),updated_at:new Date().toISOString()});if(r.error)throw r.error});if(S.syncErr)return}toast('Everything is saved to your account.')}
 function put(col,id,data){if(col==='settings'){S.settings=data}else{S[col]={...S[col],[id]:data}}render();
  if(S.mode==='local'){lsave();return Promise.resolve()}
  if(S.mode==='sb'){lsave();return q(col+'/'+id,async()=>{const r=await SB.from('l27_docs').upsert({user_id:SBUSER.id,col,id:col==='settings'?'settings':id,data:JSON.parse(JSON.stringify(data)),updated_at:new Date().toISOString()});if(r.error)throw r.error})}
@@ -202,7 +204,7 @@ const CFG=window.L27_CONFIG||{};let SB=null,SBUSER=null;
 async function sbLoad(silent){if(!silent){S.ready=false;S.loadErr=false;render()}
  try{await Promise.all(Object.values(queues));const rows=[];for(let from=0;;from+=1000){const r=await SB.from('l27_docs').select('col,id,data').range(from,from+999);if(r.error)throw r.error;rows.push(...r.data);if(r.data.length<1000)break}
   const fresh={settings:null};COLS.forEach(c=>fresh[c]={});rows.forEach(r=>{if(r.col==='settings')fresh.settings=r.data;else if(fresh[r.col])fresh[r.col][r.id]=r.data});
-  S.settings=fresh.settings;COLS.forEach(c=>S[c]=fresh[c]);S.ready=true;S.loadErr=false;lsave();render()}
+  S.settings=fresh.settings;COLS.forEach(c=>S[c]=fresh[c]);S.ready=true;S.loadErr=false;lsave();render(silent)}
  catch(e){console.error(e);if(!silent){S.loadErr=true;render()}}}
 async function sbStart(session){SBUSER=session.user;S.mode='sb';S.email=session.user.email;await sbLoad(false)}
 async function boot(){
@@ -264,7 +266,9 @@ const ICONS={today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3
 const TABS=[['today','Today'],['plan','Plan'],['body','Body'],['money','Money'],['you','You']];
 function navHTML(){return TABS.map(([k,n])=>`<button data-tab="${k}" ${TAB===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${n}</button>`).join('')}
 let pending=false;
-function render(){const a=document.activeElement;if(a&&$('#view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}pending=false;
+const dirty=()=>[...$('#view').querySelectorAll('input,textarea,select')].some(i=>i.type==='checkbox'?i.checked!==i.defaultChecked:i.tagName==='SELECT'?[...i.options].some(o=>o.selected!==o.defaultSelected):i.value!==i.defaultValue);
+function render(auto){if(auto&&($('#obgo')&&!S.settings||dirty())){pending=true;return}const a=document.activeElement;if(a&&$('#view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}pending=false;
+ if(S.syncErr)setTimeout(showSyncErr,0);
  $('#tabs').innerHTML=navHTML();
  const t=totals(),tot=Object.values(t).reduce((x,y)=>x+y,0),L=levelOf(tot);
  $('#lvl').innerHTML=S.settings?`<span>LVL ${L.l}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span>`:'';
@@ -278,7 +282,7 @@ function render(){const a=document.activeElement;if(a&&$('#view').contains(a)&&/
  $('#fab').hidden=false;$('#tabs').hidden=false;
  h+=({today:todayHTML,plan:planHTML,body:bodyHTML,money:moneyHTML,you:youHTML})[TAB]();
  $('#view').innerHTML=h;bind();}
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},50));
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render(true)},50));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;if(TAB==='money'&&needPin()){askPin()}render();scrollTo(0,0);snap()});
 function snap(){window.claude?.hot?.snapshot?.(()=>({TAB,SUB}))}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
@@ -311,7 +315,7 @@ function onboardHTML(){return `${S.mode==='sb'&&localHas()?'<div class="banner">
 <button class="pri" id="obgo" style="width:100%;margin:6px 0 30px">Start my 2027</button>`}
 function localHas(){try{const o=JSON.parse(localStorage.getItem(LKEY)||'{}');return !!o.settings}catch(e){return false}}
 async function moveLocal(){const o=JSON.parse(localStorage.getItem(LKEY)||'{}');for(const c of COLS)for(const [id,v] of Object.entries(o[c]||{}))put(c,id,v);await put('settings','settings',o.settings);toast('Your data is now in your account.')}
-function bindOnboard(){const mv=$('#obmove');if(mv)mv.onclick=moveLocal;$('#obgo').onclick=async()=>{const pin=$('#pin1').value.trim();if(pin&&!/^\d{4}$/.test(pin)){toast('The PIN needs 4 digits.');return}
+function bindOnboard(){const mv=$('#obmove');if(mv)mv.onclick=moveLocal;const obStart=async()=>{const pin=$('#pin1').value.trim();if(pin&&!/^\d{4}$/.test(pin)){$('#obgo').textContent='Start my 2027';toast('The PIN needs 4 digits.');return}
  const rows=[...document.querySelectorAll('#obdebts .split')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(r=>r[0]&&+r[1]).map(r=>({id:uid(),name:r[0],amount:+r[1],end:r[2]||''}));
  const v0=$('#view');const st={created:today(),habits:{a:$('#ha').value.trim()||'Habit 1',b:$('#hb').value.trim()||'Habit 2'},pin:pin?await hash(pin):'',debts:rows,name:$('#obname').value.trim()||'Player',city:$('#obcity').value,longDays:boxVals(v0,'long'),longLabel:$('#oblabel').value.trim()||'Long day',workName:$('#obwork').value.trim()||'Work',trainDays:boxVals(v0,'train')};
  if(pin){unlocked=true;try{sessionStorage.setItem('l27u','1')}catch(e){}}
@@ -320,7 +324,8 @@ function bindOnboard(){const mv=$('#obmove');if(mv)mv.onclick=moveLocal;$('#obgo
  if(v>0)put('months',monthKey(today()),{start:v,setAt:today()});
  goals.forEach(([n,t],i)=>{if(n)put('goals',uid(),{name:n,target:+t||0,saved:0,order:i})});
  put('settings','settings',st);
- toast('Your olive tree is planted.');}}
+ toast('Your olive tree is planted.');};
+ $('#obgo').onclick=()=>{$('#obgo').textContent='Starting...';obStart().catch(e=>{console.error(e);const g=$('#obgo');if(g)g.textContent='Start my 2027';toast('Setup didn\'t finish: '+(e&&e.message||e))})}}
 
 /* ---------- TODAY ---------- */
 function todayHTML(){const T=today(),d=day(T),mil=isMil(T),light=d.light??mil;const tasks=todayTasks();const open=tasks;const main=open[0],extras=open.slice(1,3);const m=minsNow();
@@ -557,7 +562,7 @@ async function backup(){const go=async()=>{const data=JSON.stringify({version:1,
 /* ---------- start ---------- */
 const hot=window.claude?.hot;if(hot?.ready)hot.ready(d=>{if(d?.TAB)TAB=d.TAB;if(d?.SUB)SUB=d.SUB;render()});
 render();boot();
-setInterval(()=>{if(!$('#sheets').innerHTML)render()},60000);
+setInterval(()=>{if(!$('#sheets').innerHTML)render(true)},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.mode==='sb'&&!$('#sheets').innerHTML&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))sbLoad(true)});
 }
 </script>
