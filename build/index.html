@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-def-theme="dark" data-tar="تيكلي · ابني نظامك" data-ten="Tickly · Build your system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تيكلي · ابني نظامك</title>
+<meta name="description" content="Pick your type of place, tick every part of the booking system you want, and see the average Cairo price and the Tickly price change as you tick. Then send your offer to Tickly.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tickly · Build your booking system">
+<meta property="og:description" content="Tick what you need and see your price as you go. About 60% or more below the average Cairo price, paid once.">
+<meta property="og:image" content="https://ticklyegypt.com/assets/og.png">
+<meta property="og:url" content="https://ticklyegypt.com/build/">
+<link rel="canonical" href="https://ticklyegypt.com/build/">
+<meta name="theme-color" content="#16181d">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<script src="../assets/site.js?v=20261215d"></script>
+<link rel="stylesheet" href="../assets/home.css?v=20261231a">
+<style>
+body{padding-bottom:92px}
+@media(min-width:981px){body{padding-bottom:0}}
+.bu-hero{padding-block:clamp(30px,5vw,60px) 6px}
+.bu-hero h1{font-size:clamp(34px,5.4vw,58px);margin-top:12px}
+.bu-hero .lead{color:var(--mute);font-size:18px;margin-top:12px;max-width:40em}
+.bu{padding-block:18px clamp(60px,8vw,100px)}
+.bu-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start}
+@media(max-width:980px){.bu-grid{grid-template-columns:minmax(0,1fr)}}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px);margin-bottom:16px}
+.blk>h2{font-size:21px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.blk>h2 i{font:800 15px Sora,sans-serif;font-style:normal;color:#fff;background:var(--o);width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;flex:none}
+.pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.pres{grid-template-columns:minmax(0,1fr)}}
+.pre{text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;min-height:72px}
+.pre b{display:block;font-size:16px}
+.pre span{color:var(--mute);font-size:14.5px}
+.pre[aria-pressed=true]{border-color:var(--o);background:rgba(255,91,36,.12)}
+.grp h3{font-size:17px;margin:22px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp:first-child h3{margin-top:0}
+.grp h3 small{color:var(--mute);font-weight:600;font-size:14px;font-family:inherit}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px;border-radius:14px;cursor:pointer;border:1.5px solid transparent}
+.it:hover{background:var(--card2)}
+.it.on{background:rgba(255,91,36,.1);border-color:rgba(255,91,36,.45)}
+.it input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--o);cursor:pointer}
+.it .n{font-weight:700;line-height:1.4}
+.it .d{color:var(--mute);font-size:14.5px;line-height:1.5;margin-top:2px}
+.it .inc{display:inline-block;font-size:12.5px;font-weight:700;color:var(--o);margin-top:4px}
+.it .p{text-align:end;white-space:nowrap;font-family:Sora,sans-serif;font-size:15px}
+.it .p s{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.it .p b{color:var(--o)}
+.it .p em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;font-family:Cairo,Inter,sans-serif}
+.side{position:sticky;top:78px}
+@media(max-width:980px){.side{position:static}}
+.tot{background:var(--o);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px}
+.tot .lab{font-size:15px;font-weight:700}
+.tot .big{font:800 clamp(38px,6vw,48px)/1.05 Sora,sans-serif;letter-spacing:-.03em;margin-top:4px}
+.tot .mk{margin-top:10px;font-size:15px}
+.tot .mk s{font-family:Sora,sans-serif;opacity:.9}
+.tot .off{display:inline-block;margin-top:12px;background:#15171c;color:#f3f1ee;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.fact span{display:block;color:var(--mute);font-size:13.5px}
+.fact b{font-size:17px}
+.sum h2{font-size:20px;margin-bottom:6px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum li .v{color:var(--mute);white-space:nowrap;font-family:Sora,sans-serif;font-size:14px}
+.sum .g{color:var(--o);font-weight:700;font-size:14px;margin-top:14px}
+.sum .empty{color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+.note.ok{color:var(--good)}
+.fl{margin-top:14px}
+.fl label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.in{width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px}
+.in:focus{outline:none;border-color:var(--o)}
+.in.bad{border-color:var(--bad)}
+.send{width:100%;margin-top:18px}
+.done{text-align:center}
+.done .ok{width:64px;height:64px;border-radius:20px;background:var(--o);display:grid;place-items:center;margin:0 auto 14px}
+.done h2{font-size:24px}
+.done p{color:var(--mute);margin-top:8px}
+.done .ref{display:inline-block;margin-top:14px;font:800 20px Sora,sans-serif;letter-spacing:.06em;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--deep);border-top:1px solid var(--line);padding:10px max(16px,5vw) calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px}
+.bar .l{font-size:13px;color:var(--mute)}
+.bar .v{font:800 22px Sora,sans-serif;color:var(--o)}
+.bar .v s{font:400 13px Sora,sans-serif;color:var(--mute);margin-inline-start:8px}
+.bar .btn{min-height:46px;padding:8px 18px;box-shadow:none}
+@media(max-width:980px){.bar{display:flex}}
+.more{margin-top:16px;font-size:15px;color:var(--mute)}
+footer.band{padding-block:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.it,.pre{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+<a class="logo" href="../" aria-label="Tickly"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a>
+<nav class="nav">
+<a class="hide-s" href="../#prices"><span class="ar">الأسعار</span><span class="en">Prices</span></a>
+<a class="hide-s" href="../work/"><span class="ar">شغلنا</span><span class="en">Our work</span></a>
+<button class="lng" id="lng" type="button" aria-label="Change language"><span class="ar">English</span><span class="en">عربي</span></button>
+</nav>
+</div></header>
+
+<main>
+<section class="band bu-hero"><div class="wrap">
+<span class="kick"><span class="ar">ابني نظامك</span><span class="en">Build your system</span></span>
+<h1><span class="ar">علّم على اللي محتاجه، وشوف سعرك وإنت بتختار</span><span class="en">Tick what you need and see your price as you go</span></h1>
+<p class="lead"><span class="ar">كل نقطة مكتوب جنبها بتعمل إيه بالظبط، وسعرها في السوق، وسعرها مع Tickly. بتدفع مرة واحدة، ومفيش شهري.</span><span class="en">Each point says exactly what it does, its usual market price, and its Tickly price. You pay once, with nothing monthly.</span></p>
+</div></section>
+
+<section class="band bu"><div class="wrap bu-grid">
+<div>
+<div class="blk">
+<h2><i>1</i><span class="ar">مكانك إيه؟</span><span class="en">What kind of place?</span></h2>
+<div class="chips" id="types"></div>
+</div>
+<div class="blk">
+<h2><i>2</i><span class="ar">ابدأ بباقة أو من الصفر</span><span class="en">Start from a package or from scratch</span></h2>
+<div class="pres" id="pres"></div>
+</div>
+<div class="blk">
+<h2><i>3</i><span class="ar">علّم على اللي محتاجه</span><span class="en">Tick what you need</span></h2>
+<div id="groups"></div>
+<p class="more"><span class="ar">محتاج حاجة مش موجودة هنا؟</span><span class="en">Need something that isn't here?</span> <a href="../custom/"><span class="ar">اشرحلنا بكلامك</span><span class="en">Tell us in your own words</span></a></p>
+</div>
+</div>
+
+<aside class="side" id="offer">
+<div class="tot" aria-live="polite">
+<div class="lab"><span class="ar">عملاء Tickly بيدفعوا</span><span class="en">Tickly clients pay</span></div>
+<div class="big" id="tv"></div>
+<div class="mk"><span class="ar">متوسط السعر في السوق في القاهرة</span><span class="en">Average Cairo market price</span> <s id="mv"></s></div>
+<div class="off" id="off"></div>
+</div>
+<div class="facts">
+<div class="fact"><span><span class="ar">مدة التنفيذ</span><span class="en">Time to build</span></span><b id="dv"></b></div>
+<div class="fact"><span><span class="ar">رعاية شهرية</span><span class="en">Monthly care</span></span><b id="cv"></b></div>
+</div>
+<div class="blk sum" id="wrapf">
+<h2><span class="ar">عرضك</span><span class="en">Your offer</span></h2>
+<div id="list"></div>
+<div class="note ok" id="save"></div>
+<div class="note" id="edits"></div>
+<form id="bf" novalidate autocomplete="on">
+<div class="fl"><label for="b-place"><span class="ar">اسم المكان</span><span class="en">Name of your place</span></label><input class="in" id="b-place" maxlength="120" autocomplete="organization"><div class="err" id="e-place"></div></div>
+<div class="fl"><label for="b-name"><span class="ar">اسمك</span><span class="en">Your name</span></label><input class="in" id="b-name" maxlength="120" autocomplete="name"><div class="err" id="e-name"></div></div>
+<div class="fl"><label for="b-phone"><span class="ar">رقم الواتساب</span><span class="en">WhatsApp number</span></label><input class="in" id="b-phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"><div class="err" id="e-phone"></div></div>
+<div class="hp" aria-hidden="true"><label>Website <input id="hpw" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn p send" type="submit" id="b-send"><span class="ar">ابعت العرض لـ Tickly</span><span class="en">Send my offer to Tickly</span></button>
+<div class="err" id="e-send"></div>
+<p class="note"><span class="ar">مفيش دفع دلوقتي. هنكلمك على واتساب ونأكد معاك كل نقطة قبل ما نبدأ.</span><span class="en">Nothing to pay now. We'll contact you on WhatsApp and confirm every point before we start.</span></p>
+</form>
+</div>
+</aside>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span class="ar">الأسعار بالجنيه المصري، مرة واحدة. متوسط السوق من بحث أسعار القاهرة في ديسمبر 2026. بعد التعديلات المجانية: التعديل بـ 150 جنيه، أو 10 تعديلات بـ 900 جنيه.</span><span class="en">Prices are in Egyptian pounds, paid once. Market averages come from Cairo price research in December 2026. After the free edits, each edit is 150 EGP, or 900 EGP for 10.</span></div></footer>
+
+<div class="bar">
+<div><div class="l"><span class="ar">عملاء Tickly بيدفعوا</span><span class="en">Tickly clients pay</span></div><div class="v" id="bv"></div></div>
+<a class="btn p" href="#offer"><span class="ar">شوف عرضك</span><span class="en">See my offer</span></a>
+</div>
+
+<script src="../assets/tickly-config.js?v=20261215"></script>
+<script src="build.js?v=20261231a"></script>
+</body>
+</html>

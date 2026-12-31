@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <script src="assets/site.js?v=20261215d"></script>
-<link rel="stylesheet" href="assets/home.css?v=20261216a">
+<link rel="stylesheet" href="assets/home.css?v=20261231a">
 </head>
 <body>
 <header class="top band"><div class="wrap">
@@ -173,7 +173,7 @@
 <div class="plans rv">
 <div class="plan">
 <h3><span class="ar">صفحة الحجز</span><span class="en">Booking Page</span></h3>
-<div class="amt"><b>3,900</b><span><span class="ar">جنيه، مرة واحدة</span><span class="en">EGP, paid once</span></span></div>
+<div class="amt"><b>3,900</b><s class="mkt" aria-label="average Cairo price">13,650</s><span><span class="ar">جنيه، مرة واحدة</span><span class="en">EGP, paid once</span></span></div>
 <ul>
 <li><span class="ar">صفحة حجز باسم مكانك، عربي وإنجليزي</span><span class="en">A booking page in your name, Arabic and English</span></li>
 <li><span class="ar">لحد 4 ملاعب أو غرف أو خدمات</span><span class="en">Up to 4 courts, rooms or services</span></li>
@@ -181,12 +181,12 @@
 <li><span class="ar">تفاصيل كل حجز بتوصلك</span><span class="en">Every booking's details sent to you</span></li>
 <li class="ed"><span class="ar">5 تعديلات ببلاش في أول 60 يوم</span><span class="en">5 free edits in the first 60 days</span></li>
 </ul>
-<a class="btn g" href="#start" data-open><span class="ar">ابدأ صفحتي</span><span class="en">Start my page</span></a>
+<a class="btn g" href="build/?p=page"><span class="ar">ابدأ صفحتي</span><span class="en">Start my page</span></a>
 </div>
 <div class="plan top">
 <span class="tag"><span class="ar">ننصحك بيها</span><span class="en">Our pick</span></span>
 <h3><span class="ar">صفحة الحجز + لوحة التحكم</span><span class="en">Booking + Dashboard</span></h3>
-<div class="amt"><b>7,900</b><span><span class="ar">جنيه، مرة واحدة</span><span class="en">EGP, paid once</span></span></div>
+<div class="amt"><b>7,900</b><s class="mkt" aria-label="average Cairo price">23,450</s><span><span class="ar">جنيه، مرة واحدة</span><span class="en">EGP, paid once</span></span></div>
 <ul>
 <li><span class="ar">كل اللي في صفحة الحجز</span><span class="en">Everything in Booking Page</span></li>
 <li><span class="ar">لحد 10 ملاعب أو غرف أو خدمات</span><span class="en">Up to 10 courts, rooms or services</span></li>
@@ -195,21 +195,22 @@
 <li><span class="ar">تقرير الدخل اليومي والشهري</span><span class="en">Daily and monthly income report</span></li>
 <li class="ed"><span class="ar">10 تعديلات ببلاش في أول 90 يوم</span><span class="en">10 free edits in the first 90 days</span></li>
 </ul>
-<a class="btn p" href="#start" data-open><span class="ar">ابدأ صفحتي</span><span class="en">Start my page</span></a>
+<a class="btn p" href="build/?p=dash"><span class="ar">ابدأ صفحتي</span><span class="en">Start my page</span></a>
 </div>
 <div class="plan">
-<h3><span class="ar">نظام مخصوص</span><span class="en">Custom</span></h3>
-<div class="amt"><small><span class="ar">من</span><span class="en">from</span></small><b>14,900</b><span><span class="ar">جنيه، مرة واحدة، بعد ما نتفق</span><span class="en">EGP, paid once, after a quote</span></span></div>
+<h3><span class="ar">ابني نظامك</span><span class="en">Build your own system</span></h3>
+<div class="amt"><b class="you"><span class="ar">سعرك حسب اختيارك</span><span class="en">Your price, as you tick</span></b><span><span class="ar">علّم على كل نقطة محتاجها وشوف السعر وإنت بتختار</span><span class="en">Tick every point you need and watch the price as you go</span></span></div>
 <ul>
-<li><span class="ar">كل اللي في الباقة اللي قبلها</span><span class="en">Everything in Booking + Dashboard</span></li>
+<li><span class="ar">43 نقطة تختار منها، كل واحدة مكتوب جنبها بتعمل إيه</span><span class="en">43 points to choose from, each one explained</span></li>
 <li><span class="ar">أكتر من 10 ملاعب أو غرف، أو كذا فرع</span><span class="en">More than 10 courts or rooms, or several branches</span></li>
 <li><span class="ar">اشتراكات وباقات وتجديد</span><span class="en">Memberships, packages and renewals</span></li>
 <li><span class="ar">معمول على طريقة شغل مكانك</span><span class="en">Built around how your place works</span></li>
 <li class="ed"><span class="ar">15 تعديل ببلاش في أول 120 يوم</span><span class="en">15 free edits in the first 120 days</span></li>
 </ul>
-<a class="btn g" href="custom/"><span class="ar">اشرحلنا اللي محتاجه</span><span class="en">Tell us what you need</span></a>
+<a class="btn g" href="build/?p=own"><span class="ar">ابني نظامك</span><span class="en">Build your own system</span></a>
 </div>
 </div>
+<p class="vsmkt rv"><span class="ar">أقل من متوسط سعر السوق في القاهرة بحوالي 60% أو أكتر. الرقم المشطوب هو المتوسط لنفس النقط.</span><span class="en">About 60% or more below the average Cairo price. The crossed-out number is the average for the same points.</span> <a href="build/"><span class="ar">شوف كل نقطة بسعرها</span><span class="en">See every point and its price</span></a></p>
 <div class="edits rv">
 <div><b><span class="ar">بعد التعديلات المجانية</span><span class="en">After the free edits</span></b><p><span class="ar">التعديل الواحد بـ 150 جنيه، أو باقة 10 تعديلات بـ 900 جنيه تستخدمها في 6 شهور. التعديل يعني تغيير واحد، زي سعر أو مواعيد أو ملعب جديد.</span><span class="en">Each edit is 150 EGP, or a pack of 10 edits is 900 EGP to use within 6 months. One edit is one change, like a price, your hours or a new court.</span></p></div>
 <div><b><span class="ar">ببلاش دايماً</span><span class="en">Always free</span></b><p><span class="ar">لو حاجة مش شغالة زي ما اتفقنا، بنصلحها ببلاش. والتغييرات اللي بتعملها بنفسك من اللوحة مش بتتحسب تعديل.</span><span class="en">If something doesn't work as agreed, we fix it for free. Changes you make yourself on the dashboard never count as edits.</span></p></div>

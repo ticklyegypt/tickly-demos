@@ -172,7 +172,7 @@ function card(r) {
   const i = FLOW.indexOf(r.status);
   const kind = KIND[r.atype] || (r.atype ? r.atype : 'Padel club (old form)');
   return `<div class="kc" data-id="${esc(r.id)}">
-  <button type="button" class="open" data-open="${esc(r.id)}"><span class="nm">${txt(r.club_name)}${r.is_sample ? '<span class="badge sample">Sample</span>' : ''}${r.aquick === 'true' ? '<span class="badge quick">Call me</span>' : ''}${r.atype === 'custom' ? '<span class="badge quick">Custom</span>' : ''}</span>
+  <button type="button" class="open" data-open="${esc(r.id)}"><span class="nm">${txt(r.club_name)}${r.is_sample ? '<span class="badge sample">Sample</span>' : ''}${r.aquick === 'true' ? '<span class="badge quick">Call me</span>' : ''}${r.atype === 'custom' ? '<span class="badge quick">Custom</span>' : ''}${String(r.aref || '').startsWith('BS-') ? '<span class="badge quick">Built online</span>' : ''}</span>
   <span class="sub">${esc(kind)}${has(r.contact_name) ? ' · ' + esc(r.contact_name) : ''}</span>
   <span class="sub">${esc(when(r.submitted_at))}${has(r.aref) ? ' · ' + esc(r.aref) : ''}</span></button>
   <div class="prog"><span><i style="width:${pct}%"></i></span>${n.done.length}/${CHECK.length}</div>
@@ -299,6 +299,9 @@ const CU = {
   langs: {both:'Arabic and English', ar:'Arabic only', en:'English only'},
   role: {owner:'Owner', manager:'Manager', staff:'Staff', other:'Other'}
 };
+function renderBuild(r) {
+  return `<h3>Their build-your-system offer</h3><div class="box" dir="auto">${esc(r.summary || '')}</div>`;
+}
 function renderCustom(r) {
   const a = r.answers || {}, arr = v => Array.isArray(v) ? v : [];
   const pick = (m, k) => has(k) ? esc(m[k] || k) : txt('');
@@ -353,7 +356,7 @@ async function openOne(id) {
     <ul class="check">${CHECK.map(([k, l]) => `<li><label><input type="checkbox" data-ck="${k}"${notesState.done.includes(k) ? ' checked' : ''}><span>${l}</span></label></li>`).join('')}</ul>
     <div class="own"><h3>Your notes</h3><label for="nt" class="mute" style="font-weight:400">Only you see these.</label><textarea id="nt" maxlength="4500">${esc(notesState.notes)}</textarea>
     <button type="button" class="pri" id="save">Save notes</button><span class="saved" id="svd" role="status"></span></div>
-    ${a.v === 3 && a.type === 'custom' ? renderCustom(r) : a.v === 2 ? renderV2(r) : renderV1(r)}
+    ${a.form === 'build' ? renderBuild(r) : a.v === 3 && a.type === 'custom' ? renderCustom(r) : a.v === 2 ? renderV2(r) : renderV1(r)}
     <details><summary>See the form as they sent it (text)</summary><div class="box" dir="auto" style="margin-top:10px">${esc(r.summary || '')}</div></details>`;
     drawDetailStatus();
     $('dx').onclick = closeOne;
