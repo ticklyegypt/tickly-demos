@@ -329,6 +329,35 @@ footer.ft a{color:inherit;display:inline-flex;align-items:center;gap:6px}
  #printArea .pf{margin-top:28px;font-size:10pt;color:#555;border-top:1px solid #ccc;padding-top:8px}
  @page{margin:16mm}
 }
+/* ===== motion touches (Shadeorb style) ===== */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>canvas.topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--pri);-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.35),#000 62%);mask-image:linear-gradient(to right,rgba(0,0,0,.35),#000 62%)}
+[dir=rtl] .hero>canvas.topo{-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.35),#000 62%);mask-image:linear-gradient(to left,rgba(0,0,0,.35),#000 62%)}
+@media(prefers-reduced-motion:no-preference){.hero>canvas.topo{animation:topoIn .9s ease-out both}@keyframes topoIn{from{opacity:0}to{opacity:1}}}
+.specs .spec{will-change:transform}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.specs .spec{transition:background .15s,border-color .15s,color .15s,transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}.specs .spec.mag{box-shadow:0 18px 34px -22px color-mix(in srgb,var(--c) 70%,transparent)}}
+.docc .seep{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;font-weight:700;color:var(--pri)}
+.docc .seep svg{width:16px;height:16px}
+/* calm focus view */
+body.fv-on>*:not(#fv){opacity:.25;filter:saturate(.7)}
+@media(prefers-reduced-motion:no-preference){body.fv-on>*:not(#fv),body.fv-off>*:not(#fv){transition:opacity .45s ease,filter .45s ease}}
+dialog#fv{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(56px,env(safe-area-inset-top)) 16px 28px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink);overflow:auto}
+dialog#fv[open]{display:grid;place-items:center}
+dialog#fv::backdrop{background:transparent}
+#fv .fvx{position:fixed;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);display:grid;place-items:center;box-shadow:var(--sh)}
+#fv .fvx:hover{background:var(--card)}
+#fv .fvbox{display:grid;justify-items:center;gap:18px;width:min(420px,100%)}
+#fv .fvc{width:100%;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 22px 22px;box-shadow:0 30px 70px -30px light-dark(rgba(15,118,110,.55),rgba(0,0,0,.8));text-align:center}
+#fv .fvc .av{width:92px;height:92px;font-size:30px;margin:0 auto 14px}
+#fv .fvc h2{font-size:23px}
+#fv .fvc .sub{color:var(--mute);font-size:14.5px}
+#fv .fvc .bio{margin-top:12px;font-size:15px}
+#fv .fvc dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);text-align:start;font-size:14.5px}
+#fv .fvc dt{color:var(--mute)}#fv .fvc dd{margin:0;font-weight:700}
+#fv .fvgo{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--pri);color:var(--on-pri);font-weight:700;font-size:16.5px;box-shadow:0 16px 30px -14px color-mix(in srgb,var(--pri) 80%,transparent)}
+#fv .fvgo:hover{filter:brightness(1.07)}
+@media(prefers-reduced-motion:no-preference){#fv[open] .fvc{animation:fvIn .5s cubic-bezier(.2,.8,.2,1) both}#fv[open] .fvgo{animation:fvUp .5s .08s cubic-bezier(.2,.8,.2,1) both}#fv[open] .fvx{animation:fvFade .35s .1s both}
+@keyframes fvIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:none}}@keyframes fvUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes fvFade{from{opacity:0}to{opacity:1}}}
 </style>
 <style>
 #tk-bar{position:relative;z-index:50;background:#16181d;color:#f3f1ee;font:600 14px/1.3 Inter,Cairo,system-ui,sans-serif;border-bottom:1px solid #2e3139}
@@ -718,7 +747,7 @@ function vBook(){
  h+=`<section class="card step"><h2><i>1</i>${t('s1')}</h2><div class="specs" role="group" aria-label="${t('s1')}">${specs}</div></section>`;
  if(B.sp){
   const ds=DOCS.filter(x=>x.sp===B.sp);
-  h+=`<section class="card step" id="st2"><h2><i>2</i>${t('s2')}</h2><div class="row" style="gap:10px">${ds.map(x=>{const nf=nextFree(x.id);return `<button type="button" class="docc" data-a="doc" data-v="${x.id}" data-k="doc-${x.id}" aria-pressed="${B.did===x.id}">${av(dIni(x),x.sp,'lg')}<span class="meta"><b>${esc(dn(x))}</b><span class="sub">${t('sp_'+x.sp)} · ${t('yrs')(x.yrs)}</span><br><span class="sub">${nf?t('nextFree')(rel(nf.day)+(lang==='ar'?'، ':', ')+fmtTp(nf.t)):t('noFree')}</span></span><span class="fee">${t('fee')}<br><b>${egp(x.fee)}</b></span></button>`}).join('')}</div></section>`;
+  h+=`<section class="card step" id="st2"><h2><i>2</i>${t('s2')}</h2><div class="row" style="gap:10px">${ds.map(x=>{const nf=nextFree(x.id);return `<button type="button" class="docc" data-a="docfv" data-v="${x.id}" data-k="doc-${x.id}" aria-pressed="${B.did===x.id}" aria-haspopup="dialog">${av(dIni(x),x.sp,'lg')}<span class="meta"><b>${esc(dn(x))}</b><span class="sub">${t('sp_'+x.sp)} · ${t('yrs')(x.yrs)}</span><br><span class="sub">${nf?t('nextFree')(rel(nf.day)+(lang==='ar'?'، ':', ')+fmtTp(nf.t)):t('noFree')}</span><br><span class="seep">${fxt('seep')}${ic('next','flip')}</span></span><span class="fee">${t('fee')}<br><b>${egp(x.fee)}</b></span></button>`}).join('')}</div></section>`;
  }
  if(d){
   const days=[...Array(14)].map((_,i)=>addDays(TK,i));
@@ -1014,7 +1043,7 @@ view.addEventListener('keydown',e=>{const el=e.target;if(el.getAttribute('role')
 function render(){
  const ae=document.activeElement,k=ae&&view.contains(ae)&&ae.dataset?ae.dataset.k:null;let ss=null,se=null;try{if(k&&ae.selectionStart!=null){ss=ae.selectionStart;se=ae.selectionEnd}}catch(e){}
  const fn={book:vBook,reception:vRec,patients:vPat,doctor:vDoc,reports:vRep}[cur];
- view.innerHTML=fn();
+ view.innerHTML=fn();fxAfter();
  if(k){const el=view.querySelector(`[data-k="${CSS.escape(k)}"]`);if(el){el.focus({preventScroll:true});if(ss!=null&&el.setSelectionRange)try{el.setSelectionRange(ss,se)}catch(e){}}}
  if(cur==='reception'){const w=document.getElementById('calwrap');if(w&&!R.scrolled){R.scrolled=true;const tg=R.hl?document.getElementById('c-'+R.hl):document.getElementById('calNow');if(tg)w.scrollTop=Math.max(0,tg.offsetTop-110);if(R.hl){const q=document.getElementById('q-'+R.hl);if(q&&q.scrollIntoView)setTimeout(()=>q.scrollIntoView({block:'center'}),60)}}}
 }
@@ -1027,6 +1056,65 @@ function route(first){
 }
 window.addEventListener('hashchange',()=>route(false));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',shell);
+/* ===== motion touches (Shadeorb style): contour lines, hover magnify, calm focus view ===== */
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+const FXT={
+ ar:{seep:'تفاصيل الدكتور',pick:'اختار ميعاد',close:'إغلاق',hrs:'مواعيد الكشف',days:'من السبت للخميس',next:'أول ميعاد فاضي',fee:'سعر الكشف',
+  bio:{d1:'حشو، علاج عصب، تنظيف وتبييض. هادي جدًا مع اللي بيقلق من دكتور الأسنان.',d2:'حب الشباب، الإكزيما، تساقط الشعر، وكشف جلدية لكل الأعمار.',d3:'كشف دوري، تطعيمات، ومتابعة نمو من أول الولادة لحد سن المراهقة.',d4:'البرد والأمراض اليومية، التحاليل، ومتابعة الضغط والسكر.'}},
+ en:{seep:'Doctor profile',pick:'Pick a time',close:'Close',hrs:'Clinic hours',days:'Sat to Thu',next:'First free time',fee:'Visit fee',
+  bio:{d1:'Fillings, root canals, cleaning and whitening. Very gentle with patients who feel nervous at the dentist.',d2:'Acne, eczema, hair loss and skin checks for all ages.',d3:'Regular checkups, vaccines and growth follow-up from newborns to teens.',d4:'Colds and everyday illness, lab tests, and blood pressure and sugar follow-up.'}}
+};
+const fxt=k=>FXT[lang][k];
+/* faint topographic contour lines behind the hero */
+function topoField(w,h,rtl){const pk=[[.86,.32,.30,1],[.66,.82,.24,.8],[1.02,.92,.20,.65],[.48,.18,.16,.45],[.76,.58,.11,.35]];
+ return(x,y)=>{const xl=(rtl?w-x:x)/w,yl=y/h,ar=w/h;let v=0;for(const[px,py,s,a]of pk){const dx=(xl-px)*ar*.55,dy=yl-py;v+=a*Math.exp(-(dx*dx+dy*dy)/(2*s*s))}return v+.05*Math.sin(xl*9+yl*4)}}
+function drawTopo(cv){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+ const c=cv.getContext('2d');if(!c)return;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ const f=topoField(w,h,document.documentElement.dir==='rtl'),st=6,nx=Math.ceil(w/st)+1,ny=Math.ceil(h/st)+1,g=new Float32Array(nx*ny);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)g[j*nx+i]=f(i*st,j*st);
+ c.strokeStyle=getComputedStyle(cv).color;c.lineWidth=1;c.lineCap='round';
+ const lv=[];for(let k=1;k<=14;k++)lv.push(k*.085);
+ lv.forEach((L0,li)=>{c.globalAlpha=(isDark()?.16:.2)*(li%4===3?1.5:1);c.beginPath();
+  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=g[j*nx+i],b=g[j*nx+i+1],d=g[(j+1)*nx+i],e=g[(j+1)*nx+i+1];
+   const cs=(a>L0?8:0)|(b>L0?4:0)|(e>L0?2:0)|(d>L0?1:0);if(cs===0||cs===15)continue;
+   const x=i*st,y=j*st,it=(p,q)=>(L0-p)/(q-p||1e-6);
+   const T=[x+st*it(a,b),y],R=[x+st,y+st*it(b,e)],Bt=[x+st*it(d,e),y+st],Lf=[x,y+st*it(a,d)];
+   const seg=(p,q)=>{c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])};
+   switch(cs){case 1:case 14:seg(Lf,Bt);break;case 2:case 13:seg(Bt,R);break;case 3:case 12:seg(Lf,R);break;case 4:case 11:seg(T,R);break;
+    case 5:seg(Lf,T);seg(Bt,R);break;case 6:case 9:seg(T,Bt);break;case 7:case 8:seg(Lf,T);break;case 10:seg(Lf,Bt);seg(T,R);break}}
+  c.stroke()});c.globalAlpha=1}
+function fxTopo(){const hero=view.querySelector('.hero');if(!hero)return;let cv=hero.querySelector('canvas.topo');if(!cv){cv=document.createElement('canvas');cv.className='topo';cv.setAttribute('aria-hidden','true');hero.prepend(cv)}drawTopo(cv)}
+let fxRz;window.addEventListener('resize',()=>{clearTimeout(fxRz);fxRz=setTimeout(()=>{const cv=view.querySelector('.hero canvas.topo');if(cv)drawTopo(cv)},120)});
+new MutationObserver(()=>{const cv=view.querySelector('.hero canvas.topo');if(cv)drawTopo(cv)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{const cv=view.querySelector('.hero canvas.topo');if(cv)drawTopo(cv)});
+/* hover magnification on the specialty cards, neighbours ease aside (fine pointer only) */
+let magRaf=0,magE=null;
+function magReset(box){box.querySelectorAll('.spec').forEach(s=>{s.style.transform='';s.classList.remove('mag')})}
+function magApply(){magRaf=0;const e=magE;if(!e)return;const box=e.target.closest&&e.target.closest('.specs');if(!box)return;
+ const cards=[...box.querySelectorAll('.spec')],hv=e.target.closest('.spec');let rowTop=null;
+ if(hv)rowTop=hv.offsetTop;else{const near=cards.reduce((b,s)=>{const r=s.getBoundingClientRect(),dy=Math.abs(e.clientY-(r.top+r.height/2));return !b||dy<b.dy?{s,dy}:b},null);rowTop=near?near.s.offsetTop:null}
+ cards.forEach(s=>{if(s.offsetTop!==rowTop){s.style.transform='';s.classList.remove('mag');return}const r=s.getBoundingClientRect(),u=(r.left+r.width/2-e.clientX)/r.width,k=Math.exp(-u*u*1.6);
+  s.style.transform=`translateX(${(20*u*Math.exp(-u*u)).toFixed(2)}px) scale(${(1+.05*k).toFixed(4)})`;s.classList.toggle('mag',s===hv)})}
+view.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!FINE()||RM())return;if(!e.target.closest('.specs'))return;magE=e;if(!magRaf)magRaf=requestAnimationFrame(magApply)});
+view.addEventListener('pointerout',e=>{const box=e.target.closest&&e.target.closest('.specs');if(box&&!box.contains(e.relatedTarget)){magE=null;magReset(box)}});
+/* calm focus view for a doctor */
+const fv=document.createElement('dialog');fv.id='fv';fv.setAttribute('aria-labelledby','fvT');document.body.appendChild(fv);
+let fvRet=null,fvTm=0;
+function fvOpen(did){const x=doc(did);if(!x)return;fvRet='doc-'+did;const nf=nextFree(did);
+ fv.innerHTML=`<button type="button" class="fvx" data-fx="close" aria-label="${esc(fxt('close'))}">${ic('x')}</button><div class="fvbox"><div class="fvc">${av(dIni(x),x.sp)}<h2 id="fvT">${esc(dn(x))}</h2><p class="sub">${t('sp_'+x.sp)} · ${t('yrs')(x.yrs)}</p><p class="bio">${esc(fxt('bio')[did]||'')}</p>
+ <dl><dt>${fxt('next')}</dt><dd>${nf?esc(rel(nf.day)+(lang==='ar'?'، ':', ')+fmtTp(nf.t)):t('noFree')}</dd><dt>${fxt('hrs')}</dt><dd>${fxt('days')} · ${fmtT(x.from)} – ${fmtT(x.to)}</dd><dt>${fxt('fee')}</dt><dd>${egp(x.fee)}</dd></dl></div>
+ <button type="button" class="fvgo" data-fx="go" data-v="${did}" autofocus>${ic('clock')}<span>${fxt('pick')}</span></button></div>`;
+ clearTimeout(fvTm);document.body.classList.remove('fv-off');document.body.classList.add('fv-on');
+ try{fv.showModal()}catch(e){fv.setAttribute('open','')}const g=fv.querySelector('.fvgo');if(g)g.focus()}
+function fvClose(){if(fv.open)fv.close()}
+fv.addEventListener('close',()=>{document.body.classList.remove('fv-on');document.body.classList.add('fv-off');fvTm=setTimeout(()=>document.body.classList.remove('fv-off'),500);
+ if(fvRet){const b=view.querySelector(`[data-k="${CSS.escape(fvRet)}"]`);if(b)b.focus({preventScroll:true})}});
+fv.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b){if(!e.target.closest('.fvc'))fvClose();return}
+ if(b.dataset.fx==='close')fvClose();
+ else if(b.dataset.fx==='go'){const v=b.dataset.v;fvRet=null;fvClose();if(B.did!==v)ACT.doc(v);scrollTo2('st3');setTimeout(()=>{const s=view.querySelector('#st3 .days [aria-pressed=true]')||view.querySelector('#st3 .days button:not(:disabled)');if(s)s.focus({preventScroll:true})},RM()?0:420)}});
+ACT.docfv=v=>fvOpen(v);
+function fxAfter(){if(cur==='book')fxTopo();if(cur!=='book'&&fv.open)fvClose()}
 route(true);
 }
 </script>
