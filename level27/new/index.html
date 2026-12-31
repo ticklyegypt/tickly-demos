@@ -157,6 +157,25 @@ body{padding-bottom:104px}
 .offline{background:#fff7ed;border-color:#fdba74}
 .breath{background:radial-gradient(circle,rgba(37,99,235,.55),rgba(14,165,233,.2) 55%,transparent 72%)}
 @media(max-width:520px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.mini .v{font-size:26px}.pr{gap:4px}.pr button{padding:2px;font-size:11px}.pr button b{font-size:13px}.orb{width:92px;height:92px}.orb b span{font-size:24px}.hero{padding:18px}.hero .day{font-size:25px}}
+
+/* Computer layout: side menu and a two-column dashboard */
+@media(min-width:1000px){
+ body{padding-bottom:32px}
+ header.top .wrap{max-width:none;padding:0 28px}
+ nav.tabs{top:72px;bottom:auto;inset-inline:auto;left:20px;width:220px;max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:24px}
+ nav.tabs button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 16px;font-size:15px}
+ nav.tabs button svg{width:22px;height:22px}
+ #view{max-width:1240px;margin:0 0 0 260px;padding:0 28px 0 20px;columns:2;column-gap:20px}
+ #view>*{break-inside:avoid}
+ #view>.hero,#view>.mini,#view>.banner,#view>.offline,#view>.lockbox,#view>.row,#view>.seg,#view>p,#view>h2,#view>.pcard{column-span:all}
+ #view>.card{margin:0 0 20px;display:inline-block;width:100%}
+ .hero{margin:20px 0}.hero .day{font-size:40px}.orb{width:128px;height:128px}.orb b span{font-size:34px}
+ .mini{margin:0 0 20px;gap:20px}.mini .v{font-size:36px}
+ .fab{bottom:28px;inset-inline-end:28px}
+ .toast{bottom:40px}
+ .sheet .in{max-width:720px}
+}
+@media(min-width:1500px){#view{columns:3}}
 </style>
 </head>
 <body>
