@@ -409,6 +409,7 @@ function youHTML(){const t=totals(),tot=Object.values(t).reduce((a,b)=>a+b,0),L=
  h+=`<div class="card"><h3>Monthly receipt</h3><p class="small mute">On the 1st, your last month as a receipt.</p><div class="row"><button id="rcpt">Show last month</button><button class="ghost" id="rcpt2">This month so far</button></div></div>
  <div class="card"><h3>Plan with Claude</h3><p class="small mute">Copies your last 7 days as a ready message. Paste it into Claude to plan next week. Your money and habits stay out of it.</p><button id="claude">Copy my week for Claude</button></div>
  <div class="card"><h3>Settings</h3><div class="row"><button class="sm" id="sethab">Habit names</button><button class="sm" id="setpin">PIN</button><button class="sm" id="setdebt">Payments</button><button class="sm" id="setphase">My week</button><button class="sm ghost" id="backup">Save a backup</button>${S.mode==='sb'?'<button class="sm ghost" id="signout">Sign out</button>':''}</div>${S.mode==='sb'?`<p class="note">Signed in as ${esc(S.email||'')}.</p>`:''}<p class="note">When your schedule changes, update My week. Your tree, stats and history stay.</p></div>`;
+ h+=remHTML();
  return h}
 const CSTEPS=['Read about one job field for 20 minutes','Write down 3 jobs that pay well and fit your skills','Look at 5 job posts in one field and note what they ask for','Message one person who works in a field you\'re curious about','Update your LinkedIn headline and summary','Apply to one job','Learn one Excel or data skill for 30 minutes','Ask what your next role will pay'];
 
@@ -456,10 +457,35 @@ function bind(){const v=$('#view');const on=(sel,fn)=>v.querySelectorAll(sel).fo
  on('#setpin',()=>{const go=()=>formSheet('Set a new PIN',[['p','4 digits, or empty for no PIN','','numeric']],async f=>{if(f.p&&!/^\d{4}$/.test(f.p)){toast('The PIN needs 4 digits.');return}put('settings','settings',{...S.settings,pin:f.p?await hash(f.p):''});toast(f.p?'PIN set':'PIN removed')});needPin()?askPin(go):go()});
  on('#setdebt',()=>{const go=debtSheet;needPin()?askPin(go):go()});
  on('#setphase',weekSheet);
+ bindRem(v);
  on('#backup',backup);on('#signout',()=>confirmSheet('Sign out of Level 27 on this device?','Your days stay in your account. You can sign in again any time.',signOut));
 }
 $('#fab').onclick=()=>formSheet('Quick capture',[['x','What\'s on your mind?','','text']],f=>{if(f.x){newTask(f.x,{date:null});putDay(today(),d=>xpAdd(d,'mind',1));toast('In your Inbox')}},'Drop it in the Inbox');
 function habSet(k,val){const go=()=>putDay(today(),d=>{d.habits=d.habits||{};const old=d.habits[k];if(old===val){delete d.habits[k];if(val==='yes')xpAdd(d,'mind',-10)}else{if(val==='yes')xpAdd(d,'mind',10);if(old==='yes')xpAdd(d,'mind',-10);d.habits[k]=val}});needPin()?askPin(go):go()}
+
+/* ---------- reminders (web push) ---------- */
+const REMS=[['check','6 PM check','Every day at 6 PM, unless you already did it'],['review','Friday check-in','Fridays at 4 PM'],['prayers','Prayer times','At each prayer time for your city'],['month','New month money','On the 1st at 10 AM, until you enter how much you have'],['ice','Ice box wait over','At 10 AM on the day a wait ends']];
+const remOn=k=>(S.settings?.reminders||{})[k]!==false;
+const FN=()=>(CFG.url||'')+'/functions/v1/l27-push';
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
+if(pushOK())navigator.serviceWorker.register('sw.js').catch(()=>{});
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const devName=()=>{const u=navigator.userAgent;return(/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'Device')+(/Edg\//.test(u)?' Edge':/Chrome\//.test(u)?' Chrome':/Firefox\//.test(u)?' Firefox':'')};
+function remHTML(){if(S.mode!=='sb')return '';return `<div class="card"><h3>Reminders</h3><p class="small mute" id="remstate">Checking this device...</p><div class="row" id="rembtns"></div><h3 style="margin-top:14px">What to remind you about</h3>${REMS.map(([k,n,d])=>`<label class="task" style="cursor:pointer"><input type="checkbox" data-rem="${k}" ${remOn(k)?'checked':''} style="width:22px;height:22px"><span class="grow"><b>${esc(n)}</b><span class="tiny mute" style="display:block">${esc(d)}</span></span></label>`).join('')}<p class="note">Reminders come from your account, so each phone or computer you turn them on for gets them, even with Level 27 closed.</p></div>`}
+async function remState(){if(!pushOK())return 'no';if(Notification.permission==='denied')return 'denied';try{const r=await navigator.serviceWorker.ready;return(await r.pushManager.getSubscription())?'on':'off'}catch(e){return 'off'}}
+async function remPaint(){const st=$('#remstate'),bt=$('#rembtns');if(!st||!bt)return;const s=await remState();
+ const txt={no:'This browser can\'t get reminders. On Android use Chrome, and on a computer use Edge or Chrome.',denied:'Notifications are blocked for Level 27 in this browser. Allow them in the site settings (the icon left of the address), then come back here.',off:'Reminders are off on this device.',on:'Reminders are on for this device.'}[s];st.textContent=txt;
+ bt.innerHTML=s==='off'?'<button class="pri" id="remon">Turn on for this device</button>':s==='on'?'<button class="sm" id="remtest">Send a test</button><button class="sm ghost" id="remoff">Turn off for this device</button>':'';
+ const b=(id,f)=>{const e=bt.querySelector(id);if(e)e.onclick=async()=>{e.disabled=true;try{await f()}catch(x){toast('That didn\'t work: '+(x.message||x))}e.disabled=false;remPaint()}};
+ b('#remon',remTurnOn);b('#remtest',()=>remTest(true));b('#remoff',remTurnOff)}
+async function remTurnOn(){const p=await Notification.requestPermission();if(p!=='granted'){toast('Notifications weren\'t allowed, so reminders stay off.');return}
+ const r=await navigator.serviceWorker.ready;const kr=await fetch(FN()+'?vapid=1');if(!kr.ok)throw new Error('the reminder service isn\'t set up yet ('+kr.status+')');const{publicKey}=await kr.json();
+ let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(publicKey)});const j=s.toJSON();
+ const res=await SB.from('l27_push_subs').upsert({user_id:SBUSER.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,device:devName(),updated_at:new Date().toISOString()});if(res.error)throw res.error;
+ await remTest(false)}
+async function remTest(say){const{data}=await SB.auth.getSession();const r=await fetch(FN(),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(data.session?.access_token||'')},body:JSON.stringify({action:'test'})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('status '+r.status));toast(j.sent?'Reminders are on. A test is on its way.':'No device got the test. Try turning reminders off and on.')}
+async function remTurnOff(){const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();if(s){await SB.from('l27_push_subs').delete().eq('user_id',SBUSER.id).eq('endpoint',s.endpoint);await s.unsubscribe()}toast('Reminders are off on this device.')}
+function bindRem(v){v.querySelectorAll('[data-rem]').forEach(c=>c.onchange=()=>{const rm={...(S.settings.reminders||{}),[c.dataset.rem]:c.checked};put('settings','settings',{...S.settings,reminders:rm})});remPaint()}
 
 /* ---------- sheets ---------- */
 function formSheet(title,fields,cb,btn='Save'){openSheet(`<h2>${esc(title)}</h2><form id="fs">${fields.map(([k,l,v,im])=>`<label for="f_${k}">${esc(l)}</label><input id="f_${k}" ${im?`inputmode="${im}"`:''} value="${esc(v||'')}" autocomplete="off">`).join('')}<div class="row" style="margin-top:14px"><button type="button" class="ghost" data-close>Cancel</button><button class="pri grow">${esc(btn)}</button></div></form>`,el=>{el.querySelector('#fs').onsubmit=e=>{e.preventDefault();const o={};fields.forEach(([k])=>o[k]=el.querySelector('#f_'+k).value.trim());closeSheet();cb(o)}})}
