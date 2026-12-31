@@ -167,7 +167,7 @@ const OPEN = ['dmed', 'replied', 'demo', 'meeting'];
 const WON = ['signed', 'live'];
 const PREVIEW = {padel: '../demo/padel/', gym: '../demo/gym/', study: '../demo/study/', clinic: '../for/clinics/', salon: '../for/salons/', academy: '../for/academies/', other: '../'};
 const FOR = {padel: 'padel', gym: 'gyms', study: 'study-spaces', clinic: 'clinics', salon: 'salons', academy: 'academies'};
-const SITE = 'https://ticklyegypt.github.io/tickly-demos/';
+const SITE = 'https://ticklyegypt.com/';
 
 const numFmt = () => new Intl.NumberFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {maximumFractionDigits: 0});
 const money = n => numFmt().format(Math.round(n || 0));

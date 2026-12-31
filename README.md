@@ -1,6 +1,6 @@
 # Tickly demos
 
-Booking pages and owner dashboards for any place that takes bookings in Cairo. Live site: https://ticklyegypt.github.io/tickly-demos/
+Booking pages and owner dashboards for any place that takes bookings in Cairo. Live site: https://ticklyegypt.com/
 
 - Home page: pick a kind of place, type its name and see its booking page on a phone; before/after story; live demos inside the page
 - The setup form lives inside the home page (open it with `#start`, or `?t=padel#start` for a kind of place). It saves to the Supabase `setup_forms` table.

@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /tickly-demos/admin/
 Disallow: /admin/
-Disallow: /tickly-demos/level27/
 Disallow: /level27/
+
+Sitemap: https://ticklyegypt.com/sitemap.xml
