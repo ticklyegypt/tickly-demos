@@ -14,14 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#eef1f8,#06080f);--bg2:light-dark(#ffffff,#0d1220);--bg3:light-dark(#e3e8f3,#161d30);
 --ink:light-dark(#0f1424,#eaf0fc);--mute:light-dark(#525d78,#94a1bf);--line:light-dark(#d3daea,#232c45);
 --olive:light-dark(#d4581a,#ff8a3d);--blue:light-dark(#2f6fe0,#5aa9ff);
 --glass:light-dark(rgba(255,255,255,.74),rgba(255,255,255,.045));--gline:light-dark(rgba(25,35,70,.10),rgba(255,255,255,.085));
 --body:light-dark(#178a55,#5fe0a0);--money:light-dark(#a86a00,#ffc15e);--faith:light-dark(#2f6fe0,#5aa9ff);--mind:light-dark(#7a4fe0,#b49cff);--career:light-dark(#d4581a,#ff8a3d);
 --ok:light-dark(#178a55,#5fe0a0);--warn:light-dark(#b45309,#ffb35c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3,.disp{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
@@ -317,7 +317,7 @@ function render(auto){if(auto&&($('#obgo')&&!S.settings||dirty())){pending=true;
  const t=totals(),tot=Object.values(t).reduce((x,y)=>x+y,0),L=levelOf(tot);
  $('#lvl').innerHTML=S.settings?`<span>LVL ${L.l}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span>`:'';
  let h='';
- if(S.mode==='local')h+='<div class="offline">Saved on this device only for now. Sync between your phone and PC is being set up.</div>';
+ if(S.mode==='local'&&!DEMO)h+='<div class="offline">Saved on this device only for now. Sync between your phone and PC is being set up.</div>';
  if(S.slow&&!S.ready)h+='<div class="offline">Your saved data can\'t be reached yet. It will appear once the connection is back.</div>';
  if(S.mode==='sb'&&S.loadErr){$('#view').innerHTML=h+'<div class="lockbox"><h2>Can\'t reach your data</h2><p class="mute">Check your internet, then try again. Nothing was changed.</p><button class="pri" id="retry">Try again</button></div>';$('#retry').onclick=()=>sbLoad(false);$('#fab').hidden=true;$('#tabs').hidden=true;return}
  if(!S.ready){$('#view').innerHTML=h+'<p class="mute" style="padding:30px 0">Loading your 2027...</p>';return}
