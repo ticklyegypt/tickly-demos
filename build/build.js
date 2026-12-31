@@ -237,3 +237,14 @@ function showDone(ref) {
 
 load(); applyLang();
 })();
+
+// phone bar slides away while the offer form is on screen or being typed in, so it never covers a field
+(function () {
+  const bar = document.querySelector('.bar'), form = document.getElementById('wrapf') || document.getElementById('offer');
+  if (!bar || !form) return;
+  let seen = false, typing = false;
+  const sync = () => bar.classList.toggle('away', seen || typing);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); sync(); }, {rootMargin: '0px 0px -30% 0px'}).observe(form);
+  document.addEventListener('focusin', e => { typing = !!(e.target.closest && e.target.closest('input,textarea,select')); sync(); });
+  document.addEventListener('focusout', () => { typing = false; setTimeout(sync, 60); });
+})();
