@@ -235,6 +235,80 @@ function showDone(ref) {
   if (window.TKMicro) setTimeout(() => TKMicro.burst(document.querySelector('#wrapf .ok')), 350);
 }
 
+// ----- small motions: ticked points gather into a stacked count, swipe a point on a phone, hold to clear -----
+const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastN = null, undoSel = null;
+function counts() {
+  const n = calc().sel.length;
+  ['stk1', 'stk2'].forEach(id => { const b = $(id); if (!b) return; b.textContent = n ? String(n) : '';
+    if (lastN !== null && n > lastN && !RM()) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
+  lastN = n;
+  const w = $('clrw'); if (w) { w.hidden = !n && !undoSel; $('clr').hidden = !n; $('undo').hidden = !undoSel; }
+}
+const _draw = draw; draw = function () { _draw(); counts(); };
+function gather(id) {
+  if (RM()) return;
+  const row = document.querySelector('#c-' + CSS.escape(id)); const lab = row && row.closest('.it'); if (!lab) return;
+  const bar = document.querySelector('.bar'), b2 = $('stk2'), b1 = $('stk1');
+  const useBar = bar && getComputedStyle(bar).display !== 'none' && !bar.classList.contains('away');
+  const to = (useBar ? b2 : b1); if (!to) return;
+  const r = lab.querySelector('.n').getBoundingClientRect(), t = to.getBoundingClientRect();
+  if (!t.width || t.bottom < 0 || t.top > innerHeight) return;
+  const fly = document.createElement('div'); fly.className = 'tk-fly'; fly.textContent = lab.querySelector('.n').textContent;
+  fly.style.left = r.left + 'px'; fly.style.top = r.top + 'px'; document.body.appendChild(fly);
+  const dx = t.left + t.width / 2 - (r.left + fly.offsetWidth / 2), dy = t.top + t.height / 2 - (r.top + fly.offsetHeight / 2);
+  fly.animate([{transform: 'translate(0,0) scale(1)', opacity: 1}, {transform: `translate(${dx * .6}px,${dy * .6 - 30}px) scale(.7)`, opacity: .9}, {transform: `translate(${dx}px,${dy}px) scale(.15)`, opacity: 0}], {duration: 620, easing: 'cubic-bezier(.4,0,.2,1)'}).onfinish = () => fly.remove();
+}
+document.addEventListener('change', e => { const i = e.target.dataset && e.target.dataset.i; if (i && e.target.checked) gather(i); });
+// hold to clear every tick, with a way to bring them back
+if (window.TKMicro && $('clr')) {
+  TKMicro.hold($('clr'), () => { if (!S.sel.length) return; undoSel = [...S.sel]; S.sel = []; draw(); save(); setTimeout(() => { undoSel = null; counts(); }, 15000); });
+  $('undo').addEventListener('click', () => { if (undoSel) { S.sel = undoSel; undoSel = null; draw(); save(); } });
+}
+// swipe a point sideways on a phone: towards the end ticks it, back towards the start unticks it
+(function () {
+  const box = $('groups'); if (!box) return;
+  let lab = null, rev = null, sx = 0, sy = 0, dx = 0, lock = null;
+  const dir = () => root.dir === 'rtl' ? -1 : 1, LINE = 90;
+  const clean = () => { if (rev) rev.remove(); rev = null; if (lab) { lab.classList.remove('sw'); lab.style.transform = ''; } };
+  box.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return; const l = e.target.closest('.it'); if (!l) return;
+    lab = l; lock = null; dx = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  box.addEventListener('touchmove', e => {
+    if (!lab) return;
+    const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+    if (lock === null && Math.hypot(mx, my) > 8) lock = Math.abs(mx) > Math.abs(my) * 1.4 ? 'x' : 'y';
+    if (lock !== 'x') return;
+    e.preventDefault();
+    const inp = lab.querySelector('input'), add = mx * dir() > 0, can = add ? !inp.checked : inp.checked;
+    if (!rev) {
+      rev = document.createElement('div');
+      const g = lab.parentElement; rev.style.cssText = `left:${lab.offsetLeft}px;top:${lab.offsetTop}px;width:${lab.offsetWidth}px;height:${lab.offsetHeight}px`;
+      g.insertBefore(rev, lab); lab.classList.add('sw');
+    }
+    rev.className = 'sw-r ' + (add ? 'add' : 'rem');
+    rev.textContent = can ? (add ? (ar() ? '+ ضيفها' : '+ Add') : (ar() ? 'شيلها −' : 'Remove −')) : '';
+    dx = can ? mx : mx * .15;
+    const p = Math.min(1, Math.abs(dx) / LINE);
+    lab.style.transform = `translateX(${dx.toFixed(1)}px)`; rev.style.opacity = can ? p : 0;
+    rev.classList.toggle('armed', can && Math.abs(dx) >= LINE);
+  }, {passive: false});
+  const end = e => {
+    if (!lab) return;
+    if (lock === 'x') {
+      e.preventDefault();
+      const inp = lab.querySelector('input'), add = dx * dir() > 0, go = Math.abs(dx) >= LINE && (add ? !inp.checked : inp.checked);
+      const l = lab, r = rev; rev = null;
+      l.style.transition = 'transform .32s cubic-bezier(.2,1.3,.4,1)'; l.style.transform = '';
+      if (r) { r.style.transition = 'opacity .25s'; r.style.opacity = 0; setTimeout(() => r.remove(), 260); }
+      setTimeout(() => { l.classList.remove('sw'); l.style.transition = ''; if (go) { inp.checked = add; if (navigator.vibrate) navigator.vibrate(10); inp.dispatchEvent(new Event('change', {bubbles: true})); } }, go ? 180 : 330);
+    } else clean();
+    lab = null;
+  };
+  box.addEventListener('touchend', end, {passive: false}); box.addEventListener('touchcancel', () => { clean(); lab = null; });
+})();
+
 load(); applyLang();
 })();
 

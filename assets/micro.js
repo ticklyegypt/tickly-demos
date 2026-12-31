@@ -2,6 +2,8 @@
    - a short burst of dots when something is sent (TKMicro.burst)
    - live feedback on WhatsApp number fields as people type
    - the demo phone shows a placeholder until its page has loaded
+   - sideways lists stretch a little at their ends on touch and spring back (TKMicro.elastic)
+   - press and hold buttons for steps that undo work (TKMicro.hold)
    Everything here stays still when the visitor asks for reduced motion. */
 (function () {
 'use strict';
@@ -47,6 +49,44 @@ function hint(inp) {
 document.addEventListener('input', function (e) { var t = e.target; if (t && PHONES.indexOf(t.id) >= 0) hint(t); }, true);
 
 /* 3. The demo phone: a placeholder that fades into the real demo page in the same frame. */
+// ----- rubber-band pull at the ends of a sideways list (touch only) -----
+function elastic(el) {
+  if (!el || el._tkEl) return; el._tkEl = 1;
+  var sx = 0, sy = 0, lock = null, edge = null, on = false;
+  var dir = function () { return getComputedStyle(el).direction === 'rtl' ? -1 : 1; };
+  el.addEventListener('touchstart', function (e) { if (reduce() || e.touches.length > 1) return; on = true; lock = null; edge = null; sx = e.touches[0].clientX; sy = e.touches[0].clientY; el.style.transition = 'none'; }, {passive: true});
+  el.addEventListener('touchmove', function (e) {
+    if (!on) return;
+    var x = e.touches[0].clientX, dx = x - sx, dy = e.touches[0].clientY - sy;
+    if (lock === null && Math.hypot(dx, dy) > 8) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (lock !== 'x') return;
+    var max = el.scrollWidth - el.clientWidth, sl = Math.abs(el.scrollLeft);
+    var past = (sl <= 1 && dx * dir() > 0) || (sl >= max - 1 && dx * dir() < 0) || max <= 1;
+    if (!past) { edge = null; el.style.transform = ''; return; }
+    if (edge === null) edge = x;
+    var o = x - edge, m = Math.min(Math.abs(o), 260);
+    el.style.transform = 'translateX(' + (Math.sign(o) * m * 0.3).toFixed(1) + 'px)';
+  }, {passive: true});
+  var end = function () { if (!on) return; on = false; el.style.transition = 'transform .5s cubic-bezier(.2,1.5,.4,1)'; el.style.transform = ''; };
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+}
+function elasticAll() { Array.prototype.forEach.call(document.querySelectorAll('.types-bar,.tkp-res,[data-elastic]'), elastic); }
+
+// ----- press and hold (about 1.2 s); letting go early cancels. Keyboard presses and reduced motion confirm at once. -----
+function hold(btn, onDone, ms) {
+  if (!btn || btn._tkHold) return; btn._tkHold = 1; ms = ms || 1200;
+  var tm = null;
+  btn.classList.add('tk-hold'); btn.style.setProperty('--tk-hold', ms + 'ms');
+  var stop = function () { clearTimeout(tm); tm = null; btn.classList.remove('holding'); };
+  btn.addEventListener('pointerdown', function (e) {
+    if (reduce() || e.button > 0) return; e.preventDefault(); btn.classList.add('holding');
+    tm = setTimeout(function () { stop(); if (navigator.vibrate) navigator.vibrate(15); onDone(); }, ms);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { btn.addEventListener(t, stop); });
+  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  btn.addEventListener('click', function (e) { if (reduce() || e.detail === 0) onDone(); });
+}
+
 function watchFrames() {
   var box = document.getElementById('dscr'); if (!box) return;
   new MutationObserver(function () {
@@ -67,9 +107,15 @@ var css = '.tk-live{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
   '#dscr.tk-loading::before{content:"";position:absolute;inset:12px;border-radius:22px;z-index:1;background:linear-gradient(var(--card2),var(--card2)) 16px 20px/45% 18px no-repeat,linear-gradient(var(--card2),var(--card2)) 16px 54px/70% 12px no-repeat,repeating-linear-gradient(var(--card2) 0 46px,transparent 46px 58px) 16px 92px/calc(100% - 32px) 290px no-repeat,var(--card)}' +
   '#dscr.tk-loading::after{content:"";position:absolute;inset:12px;border-radius:22px;z-index:2;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%) -100% 0/200% 100%;animation:tk-sh 1.2s linear infinite}' +
   '@keyframes tk-sh{to{background-position:100% 0}}' +
+  '.types-bar,.tkp-res,[data-elastic]{overscroll-behavior-x:contain}' +
+  '.tk-hold{position:relative;overflow:hidden;isolation:isolate;touch-action:none;-webkit-user-select:none;user-select:none}' +
+  '.tk-hold::before{content:"";position:absolute;inset:0;background:rgba(255,91,36,.25);transform:scaleX(0);transform-origin:left;z-index:-1;transition:transform .2s ease-out}' +
+  '[dir=rtl] .tk-hold::before{transform-origin:right}' +
+  '.tk-hold.holding::before{transform:scaleX(1);transition:transform var(--tk-hold,1.2s) linear}.tk-hold.holding{transform:scale(.97)}' +
   '@media(prefers-reduced-motion:reduce){.tk-live,.tk-live i,#dscr iframe{transition:none}#dscr.tk-loading::after{animation:none}}';
 var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-window.TKMicro = {burst: burst};
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchFrames); else watchFrames();
+window.TKMicro = {burst: burst, elastic: elastic, hold: hold};
+function init() { watchFrames(); elasticAll(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

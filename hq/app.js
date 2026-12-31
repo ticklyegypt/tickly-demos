@@ -1416,6 +1416,20 @@ function doSignOut() { stopSession(); if (DB) DB.signOut(); if (DEMO) return; to
 function hashView() { const v = decodeURIComponent(location.hash.slice(1)); return !v ? 'home' : (VIEWS[v] && v !== 'notfound') ? v : 'notfound'; }
 window.addEventListener('hashchange', () => { const v = hashView(); if (S.ready && v !== S.view) { layers.slice().forEach(l => l.close()); closeDrawer(true); S.view = v; render(); window.scrollTo(0, 0); const m = $('.main'); if (m) m.scrollTop = 0; } });
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+// one-time cleanup: the TikTok account was deleted on 31 Dec 2026, so planned posts no longer mention it
+async function cleanTikTok() {
+  const fix = t => t.replace(/Instagram \+ Facebook \+ TikTok/g, 'Instagram + Facebook').replace(/Facebook and TikTok: the video with music/g, 'Facebook: the video with music')
+    .replace(/\((TikTok, Facebook|Facebook, TikTok)\)/g, '(Facebook)').replace(/ \+ TikTok\b/g, '').replace(/,? (and|or) TikTok\b/g, '').replace(/TikTok, /g, '');
+  let ok = true, n = 0;
+  for (const p of (D().posts || [])) {
+    const patch = {};
+    ['where_to', 'howto'].forEach(k => { if (p[k] && /tiktok/i.test(p[k])) { const v = fix(p[k]); if (v !== p[k]) patch[k] = v; } });
+    if (!Object.keys(patch).length) continue;
+    try { await DB.update('posts', p.id, patch); Object.assign(p, patch); n++; } catch (e) { ok = false; console.error(e); }
+  }
+  if (ok) store.set('noTikTok1', true);
+  if (n && S.view === 'content') render();
+}
 async function boot() {
   applyPrefs();
   S.extraFolders = store.get('folders', []);
@@ -1436,6 +1450,7 @@ async function boot() {
     return;
   }
   S.ready = true;
+  if (!DEMO && !store.get('noTikTok1', false)) cleanTikTok();
   S.view = hashView();
   shell(); render();
   if (!RM()) { app.classList.add('fadein'); setTimeout(() => app.classList.remove('fadein'), 500); }

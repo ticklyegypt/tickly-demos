@@ -89,6 +89,19 @@ body{padding-bottom:92px}
 .bar .v{font:800 22px Sora,sans-serif;color:var(--o)}
 .bar .v s{font:400 13px Sora,sans-serif;color:var(--mute);margin-inline-start:8px}
 .bar .btn{min-height:46px;padding:8px 18px;box-shadow:none}
+.stk{position:relative;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:9px;background:var(--o);color:#fff;font:800 13px/1 Sora,sans-serif;vertical-align:middle;margin-inline-start:6px;box-shadow:3px 3px 0 -1px var(--card),3px 3px 0 0 rgba(255,91,36,.55),6px 6px 0 -1px var(--card),6px 6px 0 0 rgba(255,91,36,.3)}
+.stk:empty{display:none}
+.bar .btn .stk{background:#fff;color:var(--o);margin:0;box-shadow:3px 3px 0 -1px var(--o),3px 3px 0 0 rgba(255,255,255,.6),6px 6px 0 -1px var(--o),6px 6px 0 0 rgba(255,255,255,.35)}
+.stk.bump{animation:tk-bump .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tk-bump{40%{transform:scale(1.25)}}
+.tk-fly{position:fixed;z-index:80;pointer-events:none;padding:8px 12px;border-radius:12px;background:var(--o);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.clr{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.clr .btn{font-size:13.5px;min-height:38px;padding:6px 14px}
+.grp{position:relative}.it{position:relative;z-index:1;background-clip:padding-box}
+.it.sw{transition:none!important;background:var(--card)}.it.sw.on{background:linear-gradient(rgba(255,91,36,.1),rgba(255,91,36,.1)) var(--card)}
+.sw-r{position:absolute;z-index:0;display:flex;align-items:center;padding:0 18px;border-radius:14px;font-weight:800;font-size:14px;pointer-events:none;opacity:0}
+.sw-r.add{background:rgba(255,91,36,.16);color:var(--o);justify-content:flex-start}.sw-r.rem{background:rgba(229,72,77,.14);color:#e5484d;justify-content:flex-end}
+.sw-r.armed.add{background:var(--o);color:#fff}.sw-r.armed.rem{background:#e5484d;color:#fff}
+@media(prefers-reduced-motion:reduce){.stk.bump{animation:none}}
 .bar{transition:transform .3s cubic-bezier(.2,.8,.2,1)}.bar.away{transform:translateY(110%)}
 @media(max-width:980px){.bar{display:flex}}
 .more{margin-top:16px;font-size:15px;color:var(--mute)}
@@ -142,8 +155,9 @@ footer.band{padding-block:28px;color:var(--mute);font-size:14px;border-top:1px s
 <div class="fact"><span><span class="ar">رعاية شهرية</span><span class="en">Monthly care</span></span><b id="cv"></b></div>
 </div>
 <div class="blk sum" id="wrapf">
-<h2><span class="ar">عرضك</span><span class="en">Your offer</span></h2>
+<h2><span class="ar">عرضك</span><span class="en">Your offer</span> <b class="stk" id="stk1" aria-hidden="true"></b></h2>
 <div id="list"></div>
+<div class="clr" id="clrw" hidden><button type="button" class="btn g sm" id="clr"><span class="ar">دوس مطوّل عشان تشيل كل الاختيارات</span><span class="en">Press and hold to clear every tick</span></button><button type="button" class="btn g sm" id="undo" hidden><span class="ar">رجّع اختياراتك</span><span class="en">Bring my ticks back</span></button></div>
 <div class="note ok" id="save"></div>
 <div class="note" id="edits"></div>
 <form id="bf" novalidate autocomplete="on">
@@ -164,11 +178,11 @@ footer.band{padding-block:28px;color:var(--mute);font-size:14px;border-top:1px s
 
 <div class="bar">
 <div><div class="l"><span class="ar">عملاء Tickly بيدفعوا</span><span class="en">Tickly clients pay</span></div><div class="v" id="bv"></div></div>
-<a class="btn p" href="#offer"><span class="ar">شوف عرضك</span><span class="en">See my offer</span></a>
+<a class="btn p" href="#offer"><b class="stk" id="stk2" aria-hidden="true"></b><span class="ar">شوف عرضك</span><span class="en">See my offer</span></a>
 </div>
 
 <script src="../assets/tickly-config.js?v=20261215"></script>
-<script src="../assets/micro.js?v=20261231a"></script>
-<script src="build.js?v=20261231c"></script>
+<script src="../assets/micro.js?v=20261231b"></script>
+<script src="build.js?v=20261231d"></script>
 </body>
 </html>

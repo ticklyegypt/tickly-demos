@@ -9,4 +9,4 @@ Booking pages and owner dashboards for any place that takes bookings in Cairo. L
 - Pages for padel courts, gyms, study and coworking spaces, clinics, salons and barbers, academies
 - Private inbox: `admin/` (owner sign-in only)
 
-Contact: Instagram, Facebook and TikTok @ticklyegypt · hello@ticklyegypt.com
+Contact: Instagram and Facebook @ticklyegypt · hello@ticklyegypt.com
