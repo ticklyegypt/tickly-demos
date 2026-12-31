@@ -76,7 +76,7 @@ let T = L[lang];
 const prefs = Object.assign({sound: true, notif: false, samples: false, light: false}, store.get('prefs', {}));
 const S = {
   view: 'home', data: null, live: false, ready: false,
-  f: {kind: 'all', q: '', lost: false},
+  f: {kind: 'all', q: '', lost: false}, pick: new Set(), pickMode: false, colN: {},
   ib: {tab: 'forms', sel: null},
   cal: {mode: 'month', y: 0, m: 0},
   vf: {folder: '', mode: 'all'},
@@ -318,14 +318,22 @@ function renderLogin(msg) {
   setTimeout(() => email.focus(), 50);
 }
 function langBtn(cls) { return h('button.btn.' + (cls || 'sm'), {type: 'button', title: T.lang, onclick: () => setLang(lang === 'ar' ? 'en' : 'ar')}, ic('globe'), lang === 'ar' ? 'EN' : 'ع'); }
-function themeBtn(cls) { return h('button.btn.icon.' + (cls || 'sm'), {type: 'button', title: prefs.light ? T.themeDark : T.theme, 'aria-label': prefs.light ? T.themeDark : T.theme, onclick: () => setTheme(!prefs.light)}, ic(prefs.light ? 'moon' : 'sun')); }
+function themeBtn(cls) { return h('button.btn.icon.' + (cls || 'sm'), {type: 'button', title: prefs.light ? T.themeDark : T.theme, 'aria-label': prefs.light ? T.themeDark : T.theme, onclick: e => setTheme(!prefs.light, e)}, ic(prefs.light ? 'moon' : 'sun')); }
 function applyPrefs() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.classList.toggle('light', !!prefs.light);
   const mc = $('meta[name=theme-color]'); if (mc) mc.content = prefs.light ? '#f4f1ec' : '#121318';
 }
 function setLang(l) { lang = l; T = L[l]; store.set('lang', l); applyPrefs(); if (S.ready) { shell(); render(); refreshDrawer(); } else renderLogin(); }
-function setTheme(light) { prefs.light = light; store.set('prefs', prefs); applyPrefs(); if (S.ready) { shell(); render(); } else renderLogin(); }
+function setTheme(light, e) {
+  const go = () => { prefs.light = light; store.set('prefs', prefs); applyPrefs(); if (S.ready) { shell(); render(); } else renderLogin(); };
+  const b = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null;
+  if (!b || !document.startViewTransition || RM()) return go();
+  const x = b.left + b.width / 2, y = b.top + b.height / 2, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const t = document.startViewTransition(go);
+  t.ready.then(() => document.documentElement.animate({clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)']}, {duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)'})).catch(() => {});
+}
+function RM() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
 // ---------- shell ----------
 const NAV = [['home', 'home'], ['inbox', 'inbox'], ['sales', 'board'], ['reach', 'users'], ['content', 'cal'], ['files', 'folder']];
@@ -540,10 +548,36 @@ VIEWS.sales = v => {
     h('div.seg.kinds', {role: 'group'}, ['all'].concat(kinds).map(k => h('button', {type: 'button', 'aria-pressed': String(S.f.kind === k), onclick: () => { S.f.kind = k; render(); }}, k === 'all' ? T.allKinds : T.kinds[k]))),
     h('button.btn.sm', {type: 'button', 'aria-pressed': String(S.f.lost), onclick: () => { S.f.lost = !S.f.lost; render(); }}, S.f.lost ? ic('check') : null, T.showLost),
     h('div.sp'), h('small.mute.hide-s', T.dragHint),
+    h('button.btn.sm#pickbtn', {type: 'button', 'aria-pressed': String(S.pickMode), title: T.pickTip, onclick: () => { S.pickMode = !S.pickMode; if (!S.pickMode) S.pick.clear(); pickUi(); }}, ic('check'), h('span', S.pick.size ? T.pickN(S.pick.size) : T.pick)),
     h('button.btn.pri.sm', {type: 'button', onclick: () => newDeal()}, ic('plus'), T.newDeal)));
-  v.append(h('div.board#board'));
+  const bd = h('div.board#board'); v.append(bd); elastic(bd);
   drawBoard();
 };
+function pickUi() {
+  $$('.kc').forEach(k => k.classList.toggle('picked', S.pick.has(k.dataset.id)));
+  const b = $('#pickbtn'); if (b) { b.setAttribute('aria-pressed', String(S.pickMode || S.pick.size > 0)); b.lastChild.textContent = S.pick.size ? T.pickN(S.pick.size) : T.pick; }
+}
+function togglePick(d) { const id = String(d.id); S.pick.has(id) ? S.pick.delete(id) : S.pick.add(id); pickUi(); }
+// rubber-band pull at the ends of the board on touch, springs back on release
+function elastic(el) {
+  let sx = 0, sy = 0, lock = null, edge = null, on = false;
+  const dir = () => document.documentElement.dir === 'rtl' ? -1 : 1;
+  el.addEventListener('touchstart', e => { if (RM() || e.touches.length > 1 || $('.kc.ghost')) return; on = true; lock = null; edge = null; sx = e.touches[0].clientX; sy = e.touches[0].clientY; el.style.transition = 'none'; }, {passive: true});
+  el.addEventListener('touchmove', e => {
+    if (!on) return; if ($('.kc.ghost')) { el.style.transform = ''; on = false; return; }
+    const x = e.touches[0].clientX, dx = x - sx, dy = e.touches[0].clientY - sy;
+    if (lock === null && Math.hypot(dx, dy) > 8) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (lock !== 'x') return;
+    const max = el.scrollWidth - el.clientWidth, sl = Math.abs(el.scrollLeft);
+    const pastStart = sl <= 1 && dx * dir() > 0, pastEnd = sl >= max - 1 && dx * dir() < 0;
+    if (!pastStart && !pastEnd) { edge = null; el.style.transform = ''; return; }
+    if (edge === null) edge = x;
+    const o = x - edge, m = Math.min(Math.abs(o), 260);
+    el.style.transform = 'translateX(' + (Math.sign(o) * m * 0.3).toFixed(1) + 'px)';
+  }, {passive: true});
+  const end = () => { if (!on) return; on = false; el.style.transition = 'transform .5s cubic-bezier(.2,1.5,.4,1)'; el.style.transform = ''; };
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+}
 function boardDeals() {
   const q = S.f.q.trim().toLowerCase();
   return deals().filter(d => (S.f.kind === 'all' || d.kind === S.f.kind) && (!q || (d.name + ' ' + (d.area || '') + ' ' + (d.notes || '')).toLowerCase().includes(q)));
@@ -558,7 +592,8 @@ function drawBoard() {
     const lim = S.more[s] || 30;
     ds.slice(0, lim).forEach(d => cards.append(dealCard(d)));
     if (ds.length > lim) cards.append(h('button.btn.sm.ghost.more', {type: 'button', onclick: () => { S.more[s] = lim + 60; drawBoard(); }}, T.moreN(ds.length - lim)));
-    if (!ds.length) cards.append(h('div.empty', {style: {padding: '14px 6px'}}, T.emptyBoard));
+    if (!ds.length) cards.append(h('div.empty' + (S.colN[s] > 0 ? '.rise' : ''), {style: {padding: '14px 6px'}}, T.emptyBoard));
+    S.colN[s] = ds.length;
     b.append(h('section.col', {'data-stage': s}, h('h2', h('i', {style: {background: SC[s]}}), T.stages[s], h('small', ds.length), tot ? h('em', egp(tot) + T.perMonth) : null), cards));
   });
 }
@@ -570,7 +605,7 @@ function reachIcons(d) {
 }
 function dealCard(d) {
   const isDue = d.next_at && d.next_at <= today() && OPEN.includes(d.stage);
-  const c = h('article.kc', {tabindex: '0', 'data-id': d.id, onkeydown: e => { if (e.key === 'Enter') openDeal(d); }},
+  const c = h('article.kc' + (S.pick.has(String(d.id)) ? '.picked' : ''), {tabindex: '0', 'data-id': d.id, onkeydown: e => { if (e.key === 'Enter') openDeal(d); else if (e.key === ' ' && (S.pickMode || S.pick.size)) { e.preventDefault(); togglePick(d); } }},
     h('div.n', kindIcon(d.kind), h('span', d.name)),
     h('div.m', d.area && h('span.chip', d.area.split(',')[0].slice(0, 24)),
       isDue ? h('span.chip.warn', ic('clock'), d.next_at < today() ? T.overdue : T.due) : d.next_at && OPEN.includes(d.stage) ? h('span.chip', relDay(d.next_at)) : null,
@@ -583,14 +618,17 @@ function dealCard(d) {
 }
 let dragJust = false;
 function dragify(card, d) {
-  card.addEventListener('click', () => { if (!dragJust) openDeal(d); });
+  card.addEventListener('click', e => { if (dragJust) return; if (e.shiftKey || e.ctrlKey || e.metaKey || S.pickMode) { e.preventDefault(); togglePick(d); return; } if (S.pick.size) { S.pick.clear(); pickUi(); } openDeal(d); });
   card.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     const sx = e.clientX, sy = e.clientY, pid = e.pointerId, touch = e.pointerType === 'touch';
-    let ghost = null, timer = null, over = null, ox = 0, oy = 0;
+    let ghost = null, timer = null, over = null, ox = 0, oy = 0, group = null;
     const begin = (x, y) => {
       const r = card.getBoundingClientRect(); ox = x - r.left; oy = y - r.top;
-      ghost = card.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = r.width + 'px'; document.body.append(ghost);
+      group = S.pick.has(String(d.id)) && S.pick.size > 1 ? deals().filter(x => S.pick.has(String(x.id))) : null;
+      ghost = card.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = r.width + 'px';
+      if (group) { ghost.classList.add('stack'); ghost.append(h('b.cnt', String(group.length))); group.forEach(x => { const k = $('.kc[data-id="' + CSS.escape(String(x.id)) + '"]'); if (k && k !== card) k.classList.add('gather'); }); }
+      document.body.append(ghost);
       card.classList.add('drag'); place(x, y); if (navigator.vibrate && touch) navigator.vibrate(12);
     };
     const place = (x, y) => {
@@ -610,7 +648,7 @@ function dragify(card, d) {
       clearTimeout(timer);
       window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end); document.removeEventListener('touchmove', block);
       if (!ghost) return;
-      const col = over; ghost.remove(); card.classList.remove('drag'); over && over.classList.remove('over');
+      const col = over; ghost.remove(); card.classList.remove('drag'); over && over.classList.remove('over'); $$('.kc.gather').forEach(k => k.classList.remove('gather'));
       dragJust = true; setTimeout(() => { dragJust = false; }, 80);
       if (!col || !ev || ev.type === 'pointercancel') return;
       const stage = col.dataset.stage;
@@ -621,6 +659,13 @@ function dragify(card, d) {
       let pos;
       if (nd) pos = prev ? (prev.position + nd.position) / 2 : nd.position - 1;
       else { const last = others.length ? dealById(others[others.length - 1].dataset.id) : null; pos = last ? last.position + 1 : 0; }
+      if (group) {
+        const move = group.filter(x => x.stage !== stage);
+        for (let i = 0; i < move.length; i++) await setStage(move[i], stage, {position: pos + i * 0.001, quiet: true});
+        S.pick.clear(); S.pickMode = false;
+        if (move.length) toast(T.movedN(move.length, T.stages[stage])); render();
+        return;
+      }
       if (stage !== d.stage) await setStage(d, stage, {position: pos});
       else if (await save('deals', d, {position: pos})) drawBoard();
     };
@@ -673,7 +718,17 @@ function sheet(title, body, opts = {}) {
   return {close, box, body};
 }
 function confirmSheet(msg, yes, onYes) {
-  const s = sheet(T.del, h('div', h('p', {style: {marginTop: 0}}, msg), h('div', {style: {display: 'flex', gap: '8px', justifyContent: 'flex-end'}}, h('button.btn', {type: 'button', onclick: () => s.close()}, T.cancel), h('button.btn.pri', {type: 'button', style: {background: 'var(--bad)', borderColor: 'var(--bad)'}, onclick: () => { s.close(); onYes(); }}, ic('trash'), yes))));
+  // press and hold the red button ~1.2s; letting go early cancels. Keyboard and screen reader presses confirm at once.
+  const hold = !RM();
+  let tm = null, done = false;
+  const fire = () => { if (done) return; done = true; s.close(); onYes(); };
+  const fill = h('i.hfill');
+  const stop = () => { clearTimeout(tm); tm = null; btn.classList.remove('holding'); };
+  const btn = h('button.btn.pri.hold', {type: 'button', style: {background: 'var(--bad)', borderColor: 'var(--bad)'}, 'aria-describedby': hold ? 'hhint' : null,
+    onpointerdown: e => { if (!hold || e.button > 0) return; e.preventDefault(); btn.classList.add('holding'); if (navigator.vibrate && e.pointerType === 'touch') navigator.vibrate(8); tm = setTimeout(() => { if (navigator.vibrate && e.pointerType === 'touch') navigator.vibrate(20); fire(); }, 1200); },
+    onpointerup: stop, onpointerleave: stop, onpointercancel: stop, oncontextmenu: e => e.preventDefault(),
+    onclick: e => { if (!hold || e.detail === 0) fire(); }}, fill, ic('trash'), h('span', yes));
+  const s = sheet(T.del, h('div', h('p', {style: {marginTop: 0}}, msg), h('div', {style: {display: 'flex', gap: '8px', justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap'}}, hold ? h('small.mute#hhint', {style: {marginInlineEnd: 'auto'}}, T.holdHint) : null, h('button.btn', {type: 'button', onclick: () => s.close()}, T.cancel), btn)));
 }
 
 // ---------- client drawer ----------
@@ -880,10 +935,14 @@ VIEWS.inbox = v => {
   list.forEach(x => {
     const isNew = x.status === 'new' && !S.seen.has(x.id), when = x.submitted_at || x.created_at;
     const kind = S.ib.tab === 'forms' ? formKind(x) : 'other';
-    ul.append(h('button.ii', {type: 'button', 'aria-current': String(x.id === S.ib.sel), onclick: () => { S.ib.sel = x.id; markSeen(x.id); render(); }},
+    const row = h('button.ii', {type: 'button', 'aria-current': String(x.id === S.ib.sel), onclick: () => { if (row.dataset.swiped) return; S.ib.sel = x.id; markSeen(x.id); render(); }},
       avatar(x.club_name || '?', kind, 38),
       h('div.t', h('b', h('span', x.club_name || '—'), x.is_sample ? h('span.chip', T.sample) : null), h('small', (x.contact_name || '') + (x.contact_name ? ' · ' : '') + rel(when)), h('small', S.ib.tab === 'forms' ? T.fstatus[x.status] || x.status : T.leadSt[x.status] || x.status)),
-      isNew ? h('span.unread', {'aria-label': T.unseen}) : null));
+      isNew ? h('span.unread', {'aria-label': T.unseen}) : null);
+    const tbl = S.ib.tab === 'forms' ? 'setup_forms' : 'leads';
+    const [okS, noS] = S.ib.tab === 'forms' ? ['in_progress', 'archived'] : ['contacted', 'lost'];
+    const lab = st => S.ib.tab === 'forms' ? T.fstatus[st] : T.leadSt[st];
+    ul.append(swipeRow(row, {label: lab(okS), off: x.status === okS, run: () => save(tbl, x, {status: okS})}, {label: lab(noS), off: x.status === noS, run: () => save(tbl, x, {status: noS})}));
   });
   const wrap = h('div.inbox' + (sel ? '.open' : ''),
     h('div.ilist-wrap', h('div.card', {style: {padding: '12px'}}, h('div', {style: {marginBottom: '10px'}}, tabs), list.length ? ul : h('div.empty', ic('inbox'), T.inboxEmpty))),
@@ -891,6 +950,38 @@ VIEWS.inbox = v => {
   if (sel) markSeen(sel.id);
   v.append(h('div.bar', h('h2', {style: {margin: 0, fontSize: '18px'}}, T.inboxTitle), h('div.sp'), link('../admin/', T.openAdmin, 'sm', 'ext')), wrap);
 };
+// touch only: drag a row sideways to reveal a quick status change; past the line it runs on release
+function swipeRow(row, ok, no) {
+  const sOk = h('span.sw-a.ok', ic('check'), h('span', ok.label)), sNo = h('span.sw-a.no', ic('x'), h('span', no.label));
+  const wrap = h('div.swr', sOk, sNo, row);
+  let sx = 0, sy = 0, dx = 0, lock = null, on = false;
+  const dir = () => document.documentElement.dir === 'rtl' ? -1 : 1, LINE = 96;
+  row.addEventListener('touchstart', e => { if (e.touches.length > 1) return; on = true; lock = null; dx = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; row.style.transition = 'none'; }, {passive: true});
+  row.addEventListener('touchmove', e => {
+    if (!on) return;
+    const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+    if (lock === null && Math.hypot(mx, my) > 8) lock = Math.abs(mx) > Math.abs(my) * 1.3 ? 'x' : 'y';
+    if (lock !== 'x') return;
+    e.preventDefault();
+    const pos = mx * dir() > 0, act = pos ? ok : no;
+    dx = act.off ? mx * 0.15 : mx;
+    const a = Math.abs(dx), p = Math.min(1, a / LINE);
+    row.style.transform = 'translateX(' + dx.toFixed(1) + 'px)';
+    wrap.classList.toggle('show-ok', pos && !ok.off); wrap.classList.toggle('show-no', !pos && !no.off);
+    [sOk, sNo].forEach(el => { el.style.opacity = p; el.style.transform = 'scale(' + (0.7 + 0.3 * p) + ')'; });
+    wrap.classList.toggle('armed', a >= LINE && !act.off);
+  }, {passive: false});
+  const end = async () => {
+    if (!on) return; on = false;
+    const pos = dx * dir() > 0, act = pos ? ok : no, go = lock === 'x' && Math.abs(dx) >= LINE && !act.off;
+    if (lock === 'x') { row.dataset.swiped = '1'; setTimeout(() => { delete row.dataset.swiped; }, 120); }
+    row.style.transition = 'transform .35s cubic-bezier(.2,1.3,.4,1)'; row.style.transform = '';
+    wrap.classList.remove('armed', 'show-ok', 'show-no'); [sOk, sNo].forEach(el => { el.style.opacity = 0; });
+    if (go) { if (navigator.vibrate) navigator.vibrate(12); if (await act.run()) { toast(T.saved + ' · ' + act.label); render(); } }
+  };
+  row.addEventListener('touchend', end); row.addEventListener('touchcancel', end);
+  return wrap;
+}
 function inboxDetail(x) {
   const isForm = S.ib.tab === 'forms';
   const phone = x.whatsapp || x.phone;
@@ -1215,7 +1306,7 @@ let gKey = 0;
 document.addEventListener('keydown', e => {
   if (!S.ready) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const p = $('.pal'); if (p) layers[layers.length - 1].close(); else openPalette(); return; }
-  if (e.key === 'Escape') { const l = layers[layers.length - 1]; if (l) { e.preventDefault(); l.close(); } return; }
+  if (e.key === 'Escape') { const l = layers[layers.length - 1]; if (l) { e.preventDefault(); l.close(); } else if (S.pick.size || S.pickMode) { S.pick.clear(); S.pickMode = false; pickUi(); } return; }
   const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
   if (typing || e.ctrlKey || e.metaKey || e.altKey || layers.length) return;
   const k = e.key;
@@ -1332,7 +1423,9 @@ async function boot() {
   if (!DB || !DB.hasConfig()) return renderLogin(T.noDb);
   if (!DB.session()) return renderLogin();
   const app = clear($('#app'));
-  app.append(h('div.boot', {style: {minHeight: '100vh', display: 'grid', placeItems: 'center'}}, h('div', {style: {textAlign: 'center'}}, h('div.logo', {style: {justifyContent: 'center', fontSize: '28px'}}, 'tickly', h('b', 'HQ')), h('p.mute', T.loading))));
+  app.append(h('div.boot.bsk', {'aria-busy': 'true'}, h('div.bsk-top', h('div.logo', 'tickly', h('b', 'HQ')), h('p.mute', {role: 'status'}, T.loading)),
+    h('div.bsk-row', [0, 1, 2, 3].map(() => h('i.skel.bsk-k'))),
+    h('div.bsk-board', [3, 2, 3, 1].map(n => h('div.bsk-col', h('i.skel.bsk-h'), Array.from({length: n}, () => h('i.skel.bsk-c')))))));
   try {
     if (!DEMO && !(await DB.isOwner())) { DB.signOut(); return renderLogin(T.notOwner); }
     S.data = await DB.loadAll();
@@ -1345,6 +1438,7 @@ async function boot() {
   S.ready = true;
   S.view = hashView();
   shell(); render();
+  if (!RM()) { app.classList.add('fadein'); setTimeout(() => app.classList.remove('fadein'), 500); }
   rt = DB.realtime(onLive, on => { S.live = !!on; chrome(); });
   idleT = Date.now();
   if (!DEMO) idleTimer = setInterval(() => { if (Date.now() - idleT > 30 * 60000) signedOut(); }, 30000);

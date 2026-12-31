@@ -232,6 +232,7 @@ function showDone(ref) {
   <p style="font-size:15px"><span class="ar">ده رقم عرضك لو حبيت تسأل عليه.</span><span class="en">This is your offer number, in case you ask about it.</span></p>
   <a class="btn g" href="../" style="margin-top:14px"><span class="ar">ارجع للرئيسية</span><span class="en">Back to the home page</span></a></div>`;
   $('wrapf').scrollIntoView({behavior: 'smooth', block: 'start'});
+  if (window.TKMicro) setTimeout(() => TKMicro.burst(document.querySelector('#wrapf .ok')), 350);
 }
 
 load(); applyLang();

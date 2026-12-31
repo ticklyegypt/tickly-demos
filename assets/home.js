@@ -331,6 +331,7 @@ const SUBS = [
 function renderStep(focus) {
   const st = S.step, w = W();
   $('#st-bar').style.width = done ? '100%' : ((st + 1) / STEPS * 100) + '%';
+  const nodes = $('#st-nodes'); if (nodes) nodes.innerHTML = Array.from({length: STEPS}, (_, i) => `<b class="${done || i <= st ? 'on' : ''}${!done && i === st ? ' now' : ''}" style="inset-inline-start:${((i + 1) / STEPS * 100).toFixed(2)}%"></b>`).join('');
   $('#st-nav').hidden = !!done;
   if (done) { body.innerHTML = thanksHtml(); main.scrollTop = 0; drawPhones(); return; }
   let h = `<div class="st-step"><span class="st-count">${ar() ? `خطوة ${st + 1} من ${STEPS}` : `Step ${st + 1} of ${STEPS}`}</span><h2>${TITLES[st][ar() ? 0 : 1]}</h2><p class="sub">${SUBS[st][ar() ? 0 : 1]}</p>`;
@@ -527,6 +528,7 @@ async function send(quick) {
     const keep = {type: S.type}; S = Object.assign(fresh(), keep); store.del(KEY);
     nm.value = '';
     renderStep();
+    if (window.TKMicro) setTimeout(() => TKMicro.burst(document.querySelector('.thanks .ref')), 60);
   } catch (err) {
     sending = false; renderStep();
     const m = ar() ? 'مقدرناش نبعت دلوقتي. اتأكد من النت وجرّب تاني. اللي كتبته متسجّل.' : "We couldn't send it just now. Check your connection and try again. What you typed is saved.";

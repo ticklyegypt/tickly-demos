@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <script src="../assets/site.js?v=20261215d"></script>
-<link rel="stylesheet" href="../assets/home.css?v=20261231a">
+<link rel="stylesheet" href="../assets/home.css?v=20261231b">
 <style>
 body{padding-bottom:92px}
 @media(min-width:981px){body{padding-bottom:0}}
@@ -69,6 +69,8 @@ body{padding-bottom:92px}
 .sum li .v{color:var(--mute);white-space:nowrap;font-family:Sora,sans-serif;font-size:14px}
 .sum .g{color:var(--o);font-weight:700;font-size:14px;margin-top:14px}
 .sum .empty{color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.sum .empty{animation:tk-rise .35s cubic-bezier(.2,.9,.3,1.2) both}}
+@keyframes tk-rise{from{opacity:0;transform:translateY(14px)}}
 .note{color:var(--mute);font-size:14px;margin-top:10px}
 .note.ok{color:var(--good)}
 .fl{margin-top:14px}
@@ -165,6 +167,7 @@ footer.band{padding-block:28px;color:var(--mute);font-size:14px;border-top:1px s
 </div>
 
 <script src="../assets/tickly-config.js?v=20261215"></script>
-<script src="build.js?v=20261231a"></script>
+<script src="../assets/micro.js?v=20261231a"></script>
+<script src="build.js?v=20261231b"></script>
 </body>
 </html>

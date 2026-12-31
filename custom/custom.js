@@ -136,6 +136,7 @@ function showDone(ref) {
   <p style="font-size:15px"><span class="ar">ده رقم طلبك لو حبيت تسأل عليه.</span><span class="en">This is your request number, in case you ask about it.</span></p>
   <a class="btn g" href="../"><span class="ar">ارجع للرئيسية</span><span class="en">Back to the home page</span></a></div>`;
   scrollTo({top: 0, behavior: 'smooth'});
+  if (window.TKMicro) setTimeout(() => TKMicro.burst(document.querySelector('#wrapf .ok')), 350);
 }
 
 load(); cnt(); applyLang();

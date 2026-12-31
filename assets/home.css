@@ -272,7 +272,13 @@ body.studio-open{overflow:hidden}
 .st-top .logo b{font-size:20px}
 .st-x{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1}
 .st-prog{height:4px;background:var(--line)}
-.st-prog i{display:block;height:100%;background:var(--o);width:0;transition:width .4s}
+.st-prog i{display:block;height:100%;background:var(--o);width:0;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.st-prog{position:relative}
+.st-nodes{position:absolute;inset:0;pointer-events:none}
+.st-nodes b{position:absolute;top:50%;width:12px;height:12px;margin-inline-start:-12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transform:translateY(-50%) scale(.85);transition:background .2s .3s,border-color .2s .3s,transform .25s .3s}
+.st-nodes b.on{background:var(--o);border-color:var(--o);transform:translateY(-50%) scale(1)}
+.st-nodes b.now{box-shadow:0 0 0 4px rgba(255,91,36,.25)}
+@media(prefers-reduced-motion:reduce){.st-prog i,.st-nodes b{transition:none}}
 [dir=rtl] .st-prog i{margin-inline-start:0}
 .st-main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 .st-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;padding:28px max(4vw,16px) 120px}
