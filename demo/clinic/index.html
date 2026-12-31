@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tickly clinic demo</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Try a working clinic system: patient booking, reception queue, patient files, the doctor's screen and owner reports. Sample clinic and data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tickly clinic demo">
+<meta property="og:description" content="Try a working clinic system: patient booking, reception queue, patient files, the doctor's screen and owner reports. Sample clinic and data.">
+<meta property="og:image" content="https://ticklyegypt.com/assets/og.png">
+<meta property="og:url" content="https://ticklyegypt.com/demo/clinic/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@800&display=swap" rel="stylesheet">
+<script>(function(){var K='nabddemo_lang',r=document.documentElement;try{var q=new URLSearchParams(location.search),l=q.get('lang');if(l==='ar'||l==='en')localStorage.setItem(K,l);else if(!localStorage.getItem(K)){var s=localStorage.getItem('tickly_site_lang');if(s==='ar'||s==='en')localStorage.setItem(K,s)}var th=localStorage.getItem('nabddemo_theme');if(th==='light'||th==='dark')r.setAttribute('data-theme',th);if(q.get('embed')==='1'&&window.self!==window.top)r.classList.add('tk-embed');var L=localStorage.getItem(K)==='en'?'en':'ar';r.lang=L;r.dir=L==='ar'?'rtl':'ltr'}catch(e){}})()</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f9f8,#0a1615);--card:light-dark(#ffffff,#0f201e);--mint:light-dark(#e6f5f2,#13302c);--mint2:light-dark(#f0faf8,#112825);
+--ink:light-dark(#0e2a27,#e2f2ef);--mute:light-dark(#4f6d69,#93b4ae);--line:light-dark(#d9eae6,#1e3935);
+--pri:light-dark(#0f766e,#2dd4bf);--on-pri:light-dark(#ffffff,#03201c);--acc:#14b8a6;
+--amber:light-dark(#a35207,#fbbf24);--red:light-dark(#b91c1c,#fb8a8a);--green:light-dark(#15803d,#5ee49a);--blue:light-dark(#1d4ed8,#93c5fd);--slate:light-dark(#52606d,#a9b8c4);
+--c-dental:light-dark(#0f766e,#2dd4bf);--c-skin:light-dark(#be185d,#f9a8d4);--c-kids:light-dark(#a35207,#fcd34d);--c-general:light-dark(#4338ca,#a5b4fc);
+--sh:0 1px 2px light-dark(rgba(15,118,110,.07),transparent),0 14px 32px -20px light-dark(rgba(15,118,110,.28),transparent);
+--r:20px;--side:252px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[lang=ar] body,[lang=ar] button,[lang=ar] input,[lang=ar] select,[lang=ar] textarea{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(25px,3.6vw,34px);font-weight:800}
+h2{font-size:19px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0;line-height:1.35}
+p{margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{unicode-bidi:isolate;direction:ltr;display:inline-block}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip{transform:scaleX(-1)}
+/* top */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);max-width:1600px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:1;min-width:0}
+.brand svg{flex:none}
+.brand b{display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:6px;align-items:center}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink)}
+.ib:hover{background:var(--mint)}
+.ib.rb{width:auto;padding:0 11px;display:flex;align-items:center;gap:8px}.ib.rb .rl{display:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+@media(min-width:980px){.ib.rb .rl{display:inline}}
+.lng{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:15px}
+.lng:hover{background:var(--mint)}
+.lng .s{display:none}
+@media(max-width:420px){.lng .l{display:none}.lng .s{display:inline}.brand small{display:none}}
+/* shell */
+.shell{display:block;max-width:1600px;margin:0 auto}
+.side{display:none}
+main{padding:20px max(4vw,14px) 110px}
+@media(min-width:980px){
+ .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+ .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;align-self:start;height:100vh;height:100dvh;padding:22px 14px;border-inline-end:1px solid var(--line);overflow:auto}
+ main{padding:28px 34px 56px}
+ .bnav{display:none!important}
+}
+.side h4{margin:16px 12px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+[lang=ar] .side h4{letter-spacing:0;font-size:13px}
+.side h4:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;color:var(--ink);text-decoration:none;min-height:52px}
+.side a span b{display:block;font-weight:600;font-size:15px}
+.side a span small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.side a:hover{background:var(--mint2)}
+.side a[aria-current=page]{background:var(--mint);color:var(--pri)}
+.side a[aria-current=page] small{color:var(--pri);opacity:.85}
+.side .foot{margin-top:auto;padding:14px 12px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.bnav a[aria-current=page]{color:var(--pri);background:var(--mint)}
+/* page */
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:20px}
+.ph p{color:var(--mute);margin-top:6px;max-width:64ch}
+.ph h1:focus{outline:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.card+.card{margin-top:16px}
+.ch2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sub{color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--pri);color:var(--on-pri);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover:not(:disabled){filter:brightness(1.07)}
+.btn.soft{background:var(--mint);color:var(--pri)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--mint2)}
+.btn.warn{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
+.btn.wide{width:100%}
+.btn.lg{min-height:52px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;gap:16px}
+@media(min-width:1100px){.grid2{grid-template-columns:minmax(0,1fr) 340px}.grid2.r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;white-space:nowrap;--t:var(--slate);color:var(--t);background:color-mix(in srgb,var(--t) 13%,transparent)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.plain::before{display:none}
+.st-booked{--t:var(--slate)}.st-waiting{--t:var(--amber)}.st-with{--t:var(--blue)}.st-done{--t:var(--green)}.st-noshow{--t:var(--red)}.st-cancel{--t:var(--slate)}
+.av{--c:var(--pri);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:14px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.av.lg{width:64px;height:64px;font-size:22px}
+.av.sm{width:30px;height:30px;font-size:12px}
+.dchip{--c:var(--pri);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--c)}
+.dchip::before{content:"";width:8px;height:8px;border-radius:3px;background:currentColor}
+.okbox,.warnbox,.infobox{border-radius:14px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.okbox{background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--green)}
+.warnbox{background:color-mix(in srgb,var(--red) 11%,transparent);color:var(--red)}
+.infobox{background:var(--mint);color:var(--ink)}
+.empty{padding:26px 10px;text-align:center;color:var(--mute)}
+/* book */
+.hero{background:linear-gradient(135deg,var(--mint),var(--mint2));border:1px solid var(--line);border-radius:26px;padding:22px;margin-bottom:18px;display:grid;gap:14px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:28px 30px}}
+.hero p{color:var(--mute);margin-top:6px}
+.facts{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.facts span{display:flex;gap:8px;align-items:center}
+.facts svg{color:var(--pri)}
+.bookgrid{display:grid;gap:16px}
+@media(min-width:1040px){.bookgrid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}.bookgrid aside{position:sticky;top:20px}}
+.step h2{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step h2 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;font-size:14px;flex:none}
+.step.off{opacity:.6}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.specs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.spec{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:start;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);min-height:116px}
+.spec .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.spec b{font-size:16px}.spec small{color:var(--mute);font-size:13px;line-height:1.35}
+.spec[aria-pressed=true],.docc[aria-pressed=true]{border-color:var(--pri);background:var(--mint2);box-shadow:inset 0 0 0 1px var(--pri)}
+.docc{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card)}
+.docc .meta{flex:1}
+.docc b{display:block;font-size:16px}
+.docc .fee{text-align:end;font-size:13px;color:var(--mute)}
+.docc .fee b{font-size:18px;color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;margin-bottom:6px}
+.days button{flex:none;scroll-snap-align:start;width:66px;min-height:72px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px}
+.days button small{font-size:12px;color:var(--mute);line-height:1.3}
+.days button b{font-size:19px;line-height:1.2}
+.days button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.days button[aria-pressed=true] small{color:inherit;opacity:.85}
+.tgrp{margin-top:12px}
+.tgrp h3{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.times button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.times button:hover:not(:disabled){border-color:var(--pri)}
+.times button[aria-pressed=true]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.times button:disabled{background:light-dark(#eef2f1,#15211f);color:var(--mute);border-style:dashed;opacity:.75;text-decoration:line-through}
+.fld{display:block;margin-bottom:14px}
+.fld>span{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.fld input,.fld select,.fld textarea,.search input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 14px}
+.fld textarea{min-height:110px;resize:vertical;line-height:1.5}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.search input:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.fld input[aria-invalid=true]{border-color:var(--red)}
+.fld .err{color:var(--red);font-size:13.5px;margin-top:6px}
+.fld .hint{color:var(--mute);font-size:13px;margin-top:5px}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:600;font-size:14.5px;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.seg input:checked+span{border-color:var(--pri);background:var(--mint);color:var(--pri)}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.sum dl{margin:0;display:grid;gap:10px}
+.sum dl div{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:9px}
+.sum dt{color:var(--mute)}.sum dd{margin:0;font-weight:600;text-align:end}
+.sum .tot dd{font-size:18px;color:var(--pri)}
+.success{text-align:center;padding:30px 20px}
+.success .ok{width:68px;height:68px;border-radius:50%;margin:0 auto 14px;background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green);display:grid;place-items:center}
+.success .ok svg{width:34px;height:34px;stroke-width:2.4}
+.code{display:inline-block;margin-top:12px;padding:8px 18px;border-radius:12px;background:var(--mint);color:var(--pri);font:800 24px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.06em}
+.wa{background:light-dark(#efeae2,#0b1412);border-radius:18px;padding:16px;margin-top:6px}
+.bubble{background:light-dark(#d9fdd3,#144d37);color:light-dark(#111b21,#e9edef);border-radius:14px;border-start-start-radius:4px;padding:12px 14px;white-space:pre-wrap;font-size:14.5px;line-height:1.6;max-width:430px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bubble small{display:block;text-align:end;font-size:11.5px;opacity:.6;margin-top:4px}
+.wahead{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-weight:600;font-size:14px}
+.wahead .av{background:#0f766e;color:#fff;width:34px;height:34px}
+/* reception */
+.daynav{display:flex;align-items:center;gap:6px}
+.daynav .lbl{min-width:150px;text-align:center;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.kpi b{font-size:clamp(20px,5.4vw,24px);font-weight:800;line-height:1.25;display:block}
+.kpi.k-waiting b{color:var(--amber)}.kpi.k-with b{color:var(--blue)}.kpi.k-done b{color:var(--green)}.kpi.k-noshow b{color:var(--red)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qrow{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);border-inline-start:4px solid var(--t)}
+.qrow .qt b{display:block;font-size:16px}
+.qrow .qt small{display:block;font-size:12px;color:var(--mute)}
+.qrow .qa{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.qrow .qa .btn{min-height:44px;padding:8px 14px;font-size:14px}
+.qrow .paid{font-size:13px;color:var(--green);font-weight:600;align-self:center}
+.link{background:none;border:0;padding:0;font-weight:700;font-size:16px;text-align:start;color:var(--ink);min-height:32px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--pri)}
+@media(min-width:700px){.qrow{grid-template-columns:84px minmax(0,1fr) auto auto}.qrow .qa{grid-column:auto}}
+.hl{animation:hl 2.4s ease-out 1}
+@keyframes hl{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.pays{display:grid;gap:10px}
+.pay{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--mint2)}
+.pay .sw{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none}
+.pay .sw.cash{background:#15803d}.pay .sw.instapay{background:#6d28d9}.pay .sw.card{background:#1d4ed8}
+.pay span{flex:1}.pay span small{display:block;color:var(--mute);font-size:12.5px}
+.pay b{font-size:17px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.total b{font-size:26px;font-weight:800;color:var(--pri)}
+.plist{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+.plist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.calwrap{position:relative;overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.cal{display:grid;grid-template-columns:72px repeat(4,minmax(124px,1fr));min-width:580px}
+.cal .chd{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:10px 8px;display:flex;gap:8px;align-items:center;font-size:13px}
+.cal .chd b{display:block;font-size:13.5px;line-height:1.25}.cal .chd small{color:var(--mute);font-size:12px}
+.cal .ct{font-size:12.5px;color:var(--mute);padding:6px 8px;border-top:1px solid var(--line);text-align:center}
+.cal .ct.now{color:var(--pri);font-weight:800}
+.cal .cc{border-top:1px solid var(--line);border-inline-start:1px solid var(--line);padding:3px;min-height:52px}
+.cal .cc.off{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--line) 70%,transparent) 6px 7px)}
+.ap{--t:var(--slate);width:100%;min-height:46px;border:0;border-radius:10px;border-inline-start:4px solid var(--t);background:color-mix(in srgb,var(--t) 12%,var(--card));text-align:start;padding:4px 8px;display:block;font-size:13px;line-height:1.3;color:var(--ink)}
+.ap b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap small{color:var(--t);font-weight:600;font-size:11.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* patients */
+.pgrid{display:grid;gap:16px}
+@media(min-width:1100px){.pgrid{grid-template-columns:360px minmax(0,1fr);align-items:start}.plistc{position:sticky;top:20px}}
+.search{position:relative;margin-bottom:12px}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input{padding-inline-start:44px}
+.plst{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:70vh;overflow:auto}
+.pbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:transparent;min-height:60px}
+.pbtn:hover{background:var(--mint2)}
+.pbtn[aria-current=true]{background:var(--mint);border-color:var(--line)}
+.pbtn .m{flex:1}.pbtn b{display:block;font-size:15px}.pbtn small{display:block;color:var(--mute);font-size:13px}
+.fhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fhead .m{flex:1;min-width:200px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;color:var(--mute);font-size:14px}
+.next{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--mint);border-radius:16px;padding:14px 16px;margin-top:16px}
+.next .m{flex:1}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 14px;overflow-x:auto}
+.tabs button{border:0;background:none;min-height:46px;padding:8px 14px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--pri);border-bottom-color:var(--pri)}
+.visits{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.visit{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.visit .vh2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.visit p{margin-top:6px;font-size:15px}
+.visit .lbl{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-top:10px}
+.rxt{background:var(--mint2);border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:4px;white-space:pre-wrap}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.thumb{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);padding:0;text-align:start}
+.thumb svg{display:block;width:100%;height:auto}
+.thumb span{display:block;padding:7px 10px;font-size:12.5px}
+.thumb span small{display:block;color:var(--mute)}
+/* doctor */
+.dpick{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.dpick button{flex:none;display:flex;gap:10px;align-items:center;padding:8px 14px 8px 10px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);min-height:56px;text-align:start}
+[dir=rtl] .dpick button{padding:8px 10px 8px 14px}
+.dpick button b{display:block;font-size:14.5px}.dpick button small{display:block;color:var(--mute);font-size:12.5px}
+.dpick button[aria-pressed=true]{border-color:var(--pri);background:var(--mint);box-shadow:inset 0 0 0 1px var(--pri)}
+.dgrid{display:grid;gap:16px}
+@media(min-width:1100px){.dgrid{grid-template-columns:330px minmax(0,1fr);align-items:start}}
+.dlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dl{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-height:56px;border-inline-start:4px solid var(--t)}
+.dl .m{flex:1}.dl b{display:block;font-size:15px}.dl small{color:var(--mute);font-size:13px}
+.dl[aria-current=true]{background:var(--mint);box-shadow:inset 0 0 0 1px var(--pri)}
+.tpls{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.tpls button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--pri) 55%,transparent);background:var(--mint2);color:var(--pri);font-size:13.5px;font-weight:600}
+.tpls button::before{content:"+ "}
+.tpls .tl{width:100%;font-size:12.5px;color:var(--mute)}
+.lastv{background:var(--mint2);border-radius:14px;padding:12px 14px;margin:14px 0 16px;font-size:14.5px}
+/* reports */
+.rgrid{display:grid;gap:16px}
+@media(min-width:900px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid .span{grid-column:1/-1}}
+.bar svg{width:100%;height:auto;display:block}
+.hb{display:grid;gap:12px}
+.hb .r{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.hb .tr{height:12px;border-radius:999px;background:var(--mint);overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:999px;background:var(--c,var(--pri))}
+.heat{overflow-x:auto}
+.heat table{border-collapse:separate;border-spacing:4px;width:100%;min-width:430px}
+.heat th{font-size:12px;color:var(--mute);font-weight:600;padding:0 2px;white-space:nowrap}
+.heat th[scope=row]{text-align:start}
+.heat td{height:34px;border-radius:8px;text-align:center;font-size:12px;font-weight:600}
+.scale{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.scale i{width:20px;height:12px;border-radius:4px;display:inline-block}
+.donut{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut svg{width:150px;height:150px;flex:none}
+.lg2{display:grid;gap:8px;font-size:14.5px}
+.lg2 span{display:flex;gap:8px;align-items:center}
+.lg2 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.big{font-size:40px;font-weight:800;line-height:1.1}
+/* dialog */
+dialog{border:0;padding:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(3,32,28,.5)}
+.dlg{padding:22px}
+.dlg .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.dlg dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px}
+.dlg dt{color:var(--mute)}.dlg dd{margin:0;font-weight:600}
+.dlg .bigsvg svg{width:100%;height:auto;border-radius:14px;display:block}
+/* toast */
+#toast{position:fixed;inset-inline:0;bottom:92px;display:flex;justify-content:center;pointer-events:none;z-index:60;padding:0 16px}
+#toast div{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:14.5px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);max-width:520px}
+@media(min-width:980px){#toast{bottom:28px}}
+footer.ft{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+footer.ft a{color:inherit;display:inline-flex;align-items:center;gap:6px}
+#printArea{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){.spec,.docc,.days button,.times button,.chips button,.dl,.pbtn{transition:background .15s,border-color .15s,color .15s}}
+@media print{
+ body{background:#fff;color:#000}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block;font-size:13pt;color:#000;padding:0}
+ #printArea .pt{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f766e;padding-bottom:12px;margin-bottom:18px}
+ #printArea .pt b{font-size:18pt;color:#0f766e}
+ #printArea h2{font-size:16pt;margin:0 0 12px}
+ #printArea table{width:100%;border-collapse:collapse;margin-bottom:16px}
+ #printArea td{padding:6px 8px;border:1px solid #cfdcd9;vertical-align:top}
+ #printArea td:first-child{width:30%;color:#3c5552;font-weight:600}
+ #printArea .box{border:1px solid #cfdcd9;border-radius:8px;padding:10px 12px;margin-bottom:14px;white-space:pre-wrap}
+ #printArea .lb{font-weight:700;margin:12px 0 6px}
+ #printArea .pf{margin-top:28px;font-size:10pt;color:#555;border-top:1px solid #ccc;padding-top:8px}
+ @page{margin:16mm}
+}
+</style>
+<style>
+#tk-bar{position:relative;z-index:50;background:#16181d;color:#f3f1ee;font:600 14px/1.3 Inter,Cairo,system-ui,sans-serif;border-bottom:1px solid #2e3139}
+#tk-bar .in{max-width:1160px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+#tk-bar a{color:inherit;text-decoration:none}
+#tk-bar .home{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+#tk-bar .home b{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em}
+#tk-bar .pill{background:#2a2d35;color:#c6ea2c;border-radius:999px;padding:3px 10px;font-size:12px}
+#tk-bar .sp{flex:1}
+#tk-bar .cta{background:#ff5b24;color:#fff;border-radius:999px;padding:8px 16px;min-height:36px;display:inline-flex;align-items:center}
+#tk-bar .cta:hover{background:#e0461a}
+.tk-embed #tk-bar{display:none}
+html[lang=ar] #tk-bar .en,html:not([lang=ar]) #tk-bar .ar{display:none}
+@media(max-width:480px){#tk-bar .pill{display:none}}
+</style>
+</head>
+<body>
+<div id="tk-bar"><div class="in"><a class="home" href="../../"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>tickly</b></a><span class="pill"><span class="ar">مشروع تجريبي · بيانات تجريبية</span><span class="en">Demo project · sample data</span></span><span class="sp"></span><a class="cta ar" href="https://wa.me/201555277994?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%8A%D9%83%D9%84%D9%8A." target="_blank" rel="noopener">عايز ده لمكاني</a><a class="cta en" href="https://wa.me/201555277994?text=Hi%2C%20I%20tried%20the%20clinic%20demo%20and%20I%27d%20like%20to%20know%20more%20about%20Tickly." target="_blank" rel="noopener">Get this for my place</a></div></div>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#book" aria-label="Nabd Medical Center">
+    <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f766e"/><path d="M6.5 21h6.2l3-7.2 5.2 13.4 3.1-6.2h9.5" fill="none" stroke="#99f6e4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 21h6.2l3-7.2 5.2 13.4 3.1-6.2h9.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><b data-i="brand">مركز نبض الطبي</b><small data-i="brandSub">القاهرة الجديدة · عيادة تجريبية</small></span>
+  </a>
+  <div class="tools">
+    <button class="lng" id="lng" type="button"><span class="l">English</span><span class="s">EN</span></button>
+    <button class="ib" id="thm" type="button"></button>
+    <button class="ib rb" id="rst" type="button"></button>
+  </div>
+</div></header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Main"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<nav class="bnav" id="bnav" aria-label="Main"></nav>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+<noscript><p style="padding:20px">This demo needs JavaScript.</p></noscript>
+
+<script>
+{
+const KEY='nabd_demo_v1',LKEY='nabddemo_lang',TKEY='nabddemo_theme';
+const ADDR={ar:'مبنى 12، شارع النخيل، التجمع الخامس، القاهرة الجديدة',en:'Building 12, El Nakheel St, Fifth Settlement, New Cairo'};
+const DOCS=[
+ {id:'d1',sp:'dental',ar:'د. كريم منصور',en:'Dr. Karim Mansour',ia:'ك',ie:'KM',yrs:12,fee:400,from:720,to:1200},
+ {id:'d2',sp:'skin',ar:'د. سلمى عادل',en:'Dr. Salma Adel',ia:'س',ie:'SA',yrs:9,fee:500,from:840,to:1260},
+ {id:'d3',sp:'kids',ar:'د. هاني فوزي',en:'Dr. Hany Fawzy',ia:'ه',ie:'HF',yrs:15,fee:450,from:600,to:1020},
+ {id:'d4',sp:'general',ar:'د. منى راشد',en:'Dr. Mona Rashed',ia:'م',ie:'MR',yrs:7,fee:300,from:600,to:1260}
+];
+const SPECS=['dental','skin','kids','general'];
+const SCAN={dental:'xray',skin:'skin',kids:'growth',general:'lab'};
+const TPL={dental:{n:['d1','d2','d3'],r:['dr1','dr2']},skin:{n:['s1','s2','s3'],r:['sr1','sr2']},kids:{n:['c1','c2','c3'],r:['cr1','cr2']},general:{n:['g1','g2','g3'],r:['gr1','gr2']}};
+const TX={
+ d1:{ar:'تسوس في ضرس 36، اتعمل حشو كومبوزيت.',en:'Decay in tooth 36, composite filling done.',la:'حشو',le:'Filling'},
+ d2:{ar:'تنظيف جير وتلميع. اللثة كويسة.',en:'Scaling and polishing. Gums look healthy.',la:'تنظيف',le:'Cleaning'},
+ d3:{ar:'ألم في ضرس العقل تحت شمال. محتاج أشعة وخلع الأسبوع الجاي.',en:'Pain in the lower left wisdom tooth. Needs an X-ray and extraction next week.',la:'ضرس العقل',le:'Wisdom tooth'},
+ dr1:{ar:'إيبوبروفين 400 مجم كل 8 ساعات بعد الأكل لمدة 3 أيام.',en:'Ibuprofen 400 mg every 8 hours after food for 3 days.',la:'مسكّن',le:'Pain relief'},
+ dr2:{ar:'مضمضة كلورهيكسيدين مرتين في اليوم لمدة أسبوع.',en:'Chlorhexidine mouthwash twice a day for a week.',la:'مضمضة',le:'Mouthwash'},
+ s1:{ar:'حب شباب متوسط في الوش. بدأنا علاج موضعي.',en:'Moderate acne on the face. Started topical treatment.',la:'حب الشباب',le:'Acne'},
+ s2:{ar:'إكزيما خفيفة في الإيدين. يبعد عن الصابون القوي.',en:'Mild eczema on the hands. Avoid harsh soaps.',la:'إكزيما',le:'Eczema'},
+ s3:{ar:'جلسة ليزر 3 من 6، والنتيجة كويسة.',en:'Laser session 3 of 6, good response so far.',la:'جلسة ليزر',le:'Laser session'},
+ sr1:{ar:'جل أدابالين 0.1% بالليل لمدة 8 أسابيع.',en:'Adapalene 0.1% gel at night for 8 weeks.',la:'جل موضعي',le:'Topical gel'},
+ sr2:{ar:'كريم مرطب مرتين في اليوم، وواقي شمس SPF 50 كل يوم الصبح.',en:'Moisturiser twice a day and SPF 50 sunscreen every morning.',la:'مرطب وواقي شمس',le:'Moisturiser and SPF'},
+ c1:{ar:'متابعة نمو: الوزن والطول في المعدل الطبيعي.',en:'Growth check: weight and height are on track.',la:'متابعة نمو',le:'Growth check'},
+ c2:{ar:'التهاب حلق فيروسي خفيف، ومفيش حرارة عالية.',en:'Mild viral sore throat, no high fever.',la:'التهاب حلق',le:'Sore throat'},
+ c3:{ar:'تطعيم الـ 18 شهر اتعمل. المتابعة الجاية بعد 6 شهور.',en:'18-month vaccine given. Next check in 6 months.',la:'تطعيم',le:'Vaccine'},
+ cr1:{ar:'باراسيتامول شراب حسب الوزن كل 6 ساعات عند اللزوم.',en:'Paracetamol syrup by weight every 6 hours if needed.',la:'خافض حرارة',le:'Fever syrup'},
+ cr2:{ar:'نقط محلول ملح للأنف 3 مرات في اليوم.',en:'Saline nose drops 3 times a day.',la:'نقط أنف',le:'Nose drops'},
+ g1:{ar:'كشف دوري. الضغط 120/80. طلبنا صورة دم كاملة.',en:'Routine check-up. BP 120/80. Full blood count requested.',la:'كشف دوري',le:'Check-up'},
+ g2:{ar:'دور برد، ومفيش علامات التهاب بكتيري.',en:'Common cold, no signs of a bacterial infection.',la:'دور برد',le:'Cold'},
+ g3:{ar:'متابعة سكر: التراكمي 6.4. نكمّل على نفس الجرعة.',en:'Diabetes follow-up: HbA1c 6.4. Continue the same dose.',la:'متابعة سكر',le:'Diabetes follow-up'},
+ gr1:{ar:'فيتامين د 50,000 وحدة مرة في الأسبوع لمدة 8 أسابيع.',en:'Vitamin D 50,000 IU once a week for 8 weeks.',la:'فيتامين د',le:'Vitamin D'},
+ gr2:{ar:'راحة وسوايل كتير، وباراسيتامول 500 مجم عند اللزوم.',en:'Rest, plenty of fluids, paracetamol 500 mg if needed.',la:'راحة وسوايل',le:'Rest and fluids'},
+ nf:{ar:'المريض كويس، ومفيش شكوى جديدة.',en:'Patient is well, no new complaints.',la:'مفيش جديد',le:'All well'},
+ rn:{ar:'مفيش أدوية جديدة.',en:'No new medicines.',la:'من غير أدوية',le:'No new medicines'}
+};
+const L={
+en:{brand:'Nabd Medical Center',brandSub:'New Cairo · sample clinic',title:'Nabd Medical Center · Tickly clinic demo',
+ nBook:'Book',nRec:'Reception',nPat:'Patients',nDoc:'Doctor',nRep:'Reports',
+ hBook:'Patient booking page',hRec:'Queue, calendar, payments',hPat:'Patient files',hDoc:'Visit notes and prescriptions',hRep:"Owner's numbers",
+ gPatient:'For patients',gClinic:'Clinic system',other:'English',otherS:'EN',otherLabel:'التحويل للعربية',
+ thDark:'Switch to dark mode',thLight:'Switch to light mode',reset:'Reset demo',resetDone:'Demo is back to the start',
+ sample:'Sample data · nothing is sent anywhere',powered:'Built by',footNote:'Made-up clinic, doctors and patients. Anything you change stays in this browser only.',
+ am:'AM',pm:'PM',egp:'EGP',today:'Today',tomorrow:'Tomorrow',closed:'Closed',full:'Full',
+ sp_dental:'Dental',sp_skin:'Skin',sp_kids:'Children',sp_general:'General',
+ spd_dental:'Fillings, cleaning, braces',spd_skin:'Acne, allergies, laser',spd_kids:'Growth checks and vaccines',spd_general:'Check-ups and lab tests',
+ bookTitle:'Book your visit in a minute',bookLead:'Choose a specialty, a doctor and a time that suits you. You get a confirmation on WhatsApp.',
+ hours:'Sat to Thu · 10 AM to 9 PM',s1:'Specialty',s2:'Doctor',s3:'Day and time',s4:'Your details',
+ yrs:n=>`${n} years' experience`,fee:'Visit fee',nextFree:s=>`Next free: ${s}`,noFree:'No free times in the next 2 weeks',
+ morning:'Morning',afternoon:'Afternoon',evening:'Evening',taken:'taken',noTimes:'No free times this day. Try another day.',
+ fName:'Full name',fPhone:'Mobile number',phoneHint:'Egyptian number, 11 digits starting with 01',
+ errName:'Please write your name',errPhone:'Use 11 digits starting with 010, 011, 012 or 015',
+ kindQ:'Have you visited us before?',kNew:'First visit',kRet:"I've been before",
+ found:n=>`We found a file with this number (${n}). This visit will be added to it.`,notFound:"We couldn't find a file with this number, so we'll open a new one.",
+ sumT:'Your booking',sumSpec:'Specialty',sumDoc:'Doctor',sumWhen:'Time',sumFee:'Visit fee',pickFirst:'Not chosen yet',
+ confirm:'Confirm booking',needAll:'Finish the steps above to confirm.',payAt:'You pay at the clinic: cash, InstaPay or card.',
+ okT:"You're booked",okP:'We saved your visit. Please arrive 10 minutes early.',code:'Booking code',
+ waT:'WhatsApp confirmation',waN:'This is the message the clinic sends the patient. In this demo it is not sent.',
+ copy:'Copy message',copied:'Copied',copyFail:'Select the text and copy it',seeRec:'See it in Reception',again:'Book another visit',
+ wa:o=>`Hi ${o.first},\nyour visit at Nabd Medical Center is confirmed.\n\nCode: ${o.code}\nDoctor: ${o.doc} (${o.sp})\nTime: ${o.when}\nVisit fee: ${o.fee}\nAddress: ${o.addr}\n\nPlease arrive 10 minutes early. To change the time, just reply to this message.`,
+ recT:'Reception',recP:"Today's queue, the day calendar and payments in one place.",prevD:'Previous day',nextD:'Next day',backToday:'Today',
+ st_booked:'Not arrived',st_waiting:'Waiting',st_with:'With doctor',st_done:'Done',st_noshow:'No-show',st_cancel:'Cancelled',
+ kTotal:'Appointments',all:'All',queue:'Queue',
+ aCheckin:'Check in',aSend:'Send in',aOut:'Check out',aPay:'Take payment',aNo:'No-show',aUndo:'Undo',aDetails:'Details',
+ arrived:t=>`arrived ${t}`,paidL:(a,m)=>`Paid ${a} · ${m}`,kindNew:'New',kindRet:'Returning',
+ src_online:'Online booking',src_phone:'By phone',src_walkin:'Walk-in',src_clinic:'Booked at the clinic',
+ walkin:'Add walk-in',wiT:'Add a walk-in patient',wiNote:'They go straight into the queue as waiting.',wiName:'Patient name',wiPhone:'Mobile number (optional)',wiDoc:'Doctor',wiTime:'Time',wiAdd:'Add to queue',wiNone:'No free time left today for this doctor.',
+ wiAdded:n=>`${n} added to the queue`,
+ calT:'Day calendar',calNote:'Tap an appointment to open it.',offH:'Off',
+ payT:'Payments',payToday:"Today's payments",cash:'Cash',instapay:'InstaPay',card:'Card',total:'Total',nPay:n=>`${n} payment${n===1?'':'s'}`,toPay:n=>`${n} waiting to pay`,
+ recPay:'Record payment',amount:'Amount (EGP)',method:'Payment method',savePay:'Save payment',paidToast:(n,a)=>`${a} received from ${n}`,
+ dT:'Appointment',dPatient:'Patient',dPhone:'Mobile',dDoc:'Doctor',dWhen:'Time',dCode:'Code',dKind:'Patient',dSrc:'Booked',dStatus:'Status',dPay:'Payment',notPaid:'Not paid yet',
+ setSt:'Change status',openFile:'Open patient file',cancelA:'Cancel appointment',cancelled:'Appointment cancelled',close:'Close',
+ emptyQ:'No appointments this day.',emptyF:'Nobody here right now.',closedDay:'The clinic is closed on Fridays.',
+ patT:'Patient files',patP:'Every visit, note, prescription and scan, one search away.',search:'Search by name or phone',nRes:n=>`${n} patients`,noRes:'No patients match this search.',
+ fileNo:'File',age:n=>`${n} yrs`,male:'Male',female:'Female',since:d=>`Patient since ${d}`,lastV:d=>`Last visit ${d}`,noVisitYet:'No visits yet',
+ nextA:'Next appointment',noNext:'No upcoming appointment',bookFor:'Book a visit',print:'Print visit summary',
+ tVisits:'Visits',tRx:'Prescriptions',tScans:'Scans and photos',noVisits:'No past visits yet.',noRx:'No prescriptions yet.',noScans:'No files attached yet.',
+ vNote:'Visit note',vRx:'Prescription',vScans:'Attached',printThis:'Print',backList:'Back to the list',pickPat:'Choose a patient to open their file.',
+ sc_xray:'Panoramic X-ray',sc_skin:'Skin photo',sc_growth:'Growth chart',sc_lab:'Blood test',sampleImg:'Sample picture, not a real scan.',
+ prT:'Visit summary',prPatient:'Patient',prFile:'File no.',prDate:'Visit date',prDoc:'Doctor',prNote:'Visit note',prRx:'Prescription',prNext:'Next appointment',prFoot:'Sample document from the Nabd Medical Center demo by Tickly. Not a real medical record.',
+ docT:"Doctor's screen",docP:'See the day, call the next patient, write the note and prescription, and finish the visit.',
+ myDay:"Today's list",nowIn:'In the room now',nextPt:'Next patient',selPt:'Selected patient',nobody:'No appointments for this doctor today.',
+ notArrived:'Not checked in yet. Reception checks patients in when they arrive.',callIn:'Call in',called:n=>`${n} is in the room`,
+ lastVisit:'Last visit',firstTime:'First visit to the clinic.',noteL:'Visit note',rxL:'Prescription',tplL:'Ready templates, tap to add',
+ fu:'Follow-up',fu0:'None',fu7:'In 1 week',fu14:'In 2 weeks',fu30:'In 1 month',markDone:'Mark visit done',
+ doneToast:n=>`Visit done for ${n}. Payment waits at reception.`,fuToast:d=>`Follow-up booked for ${d}`,visitDone:'This visit is done.',noShowBox:'The patient did not come.',
+ repT:'Owner reports',repP:'The last 3 weeks, worked out live from the demo data.',
+ kVisits:'Visits done',kIncome:'Income',kNoshow:'No-show rate',kNew:'New patients',ofAll:n=>`${n}% of visits`,
+ chWeek:'Bookings per week',chWeekN:'Weeks start on Saturday. Lighter bars are booked so far.',thisW:'This week',
+ chNo:'No-shows by doctor',chInc:'Income by doctor',visitsN:n=>`${n} visits`,chHeat:'Busiest hours',chHeatN:'Appointments by day and hour, last 3 weeks.',fewer:'Fewer',more:'More',
+ chNR:'New and returning patients',newP:'New',retP:'Returning'},
+ar:{brand:'مركز نبض الطبي',brandSub:'القاهرة الجديدة · عيادة تجريبية',title:'مركز نبض الطبي · ديمو العيادة من تيكلي',
+ nBook:'احجز',nRec:'الاستقبال',nPat:'المرضى',nDoc:'الدكتور',nRep:'التقارير',
+ hBook:'صفحة الحجز للمريض',hRec:'الطابور والمواعيد والفلوس',hPat:'ملفات المرضى',hDoc:'الكشف والروشتة',hRep:'أرقام صاحب العيادة',
+ gPatient:'للمريض',gClinic:'نظام العيادة',other:'English',otherS:'EN',otherLabel:'Switch to English',
+ thDark:'التحويل للوضع الداكن',thLight:'التحويل للوضع الفاتح',reset:'ابدأ الديمو من الأول',resetDone:'الديمو رجع لأوله',
+ sample:'بيانات تجريبية · مفيش حاجة بتتبعت لأي جهة',powered:'معمول بواسطة',footNote:'العيادة والدكاترة والمرضى كلهم تجريبيين. أي تغيير بتعمله بيفضل على المتصفح ده بس.',
+ am:'ص',pm:'م',egp:'جنيه',today:'النهارده',tomorrow:'بكرة',closed:'مقفول',full:'كامل',
+ sp_dental:'أسنان',sp_skin:'جلدية',sp_kids:'أطفال',sp_general:'باطنة وعام',
+ spd_dental:'حشو، تنظيف، تقويم',spd_skin:'حب الشباب، حساسية، ليزر',spd_kids:'متابعة النمو والتطعيمات',spd_general:'كشف عام وتحاليل',
+ bookTitle:'احجز كشفك في دقيقة',bookLead:'اختار التخصص والدكتور والميعاد اللي يناسبك، وهيوصلك تأكيد على واتساب.',
+ hours:'من السبت للخميس · من 10 ص لـ 9 م',s1:'التخصص',s2:'الدكتور',s3:'اليوم والميعاد',s4:'بياناتك',
+ yrs:n=>`خبرة ${n} سنة`,fee:'الكشف',nextFree:s=>`أقرب ميعاد: ${s}`,noFree:'مفيش مواعيد فاضية في الأسبوعين الجايين',
+ morning:'الصبح',afternoon:'بعد الضهر',evening:'بالليل',taken:'محجوز',noTimes:'مفيش مواعيد فاضية في اليوم ده. جرّب يوم تاني.',
+ fName:'الاسم بالكامل',fPhone:'رقم الموبايل',phoneHint:'رقم مصري من 11 رقم بيبدأ بـ 01',
+ errName:'اكتب اسمك',errPhone:'الرقم لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015',
+ kindQ:'زرتنا قبل كده؟',kNew:'أول زيارة',kRet:'زرتكم قبل كده',
+ found:n=>`لقينا ملف بالرقم ده (${n})، وهنضيف الزيارة عليه.`,notFound:'ملقيناش ملف بالرقم ده، فهنفتحلك ملف جديد.',
+ sumT:'ملخص الحجز',sumSpec:'التخصص',sumDoc:'الدكتور',sumWhen:'الميعاد',sumFee:'الكشف',pickFirst:'لسه مختارتش',
+ confirm:'أكّد الحجز',needAll:'كمّل الخطوات اللي فوق عشان تأكد.',payAt:'الدفع في العيادة: كاش أو إنستاباي أو كارت.',
+ okT:'حجزك اتأكد',okP:'سجلنا زيارتك. يا ريت توصل قبل الميعاد بـ 10 دقايق.',code:'كود الحجز',
+ waT:'رسالة التأكيد على واتساب',waN:'دي الرسالة اللي العيادة بتبعتها للمريض. في الديمو مش بتتبعت.',
+ copy:'انسخ الرسالة',copied:'اتنسخت',copyFail:'حدد النص وانسخه',seeRec:'شوفه في الاستقبال',again:'احجز ميعاد تاني',
+ wa:o=>`أهلاً ${o.first}،\nحجزك في مركز نبض الطبي اتأكد.\n\nالكود: ${o.code}\nالدكتور: ${o.doc} (${o.sp})\nالميعاد: ${o.when}\nالكشف: ${o.fee}\nالعنوان: ${o.addr}\n\nيا ريت توصل قبل الميعاد بـ 10 دقايق. لو محتاج تغيّر الميعاد، رد على الرسالة دي.`,
+ recT:'الاستقبال',recP:'طابور النهارده وجدول اليوم والفلوس في مكان واحد.',prevD:'اليوم اللي قبله',nextD:'اليوم اللي بعده',backToday:'النهارده',
+ st_booked:'لسه موصلش',st_waiting:'مستني',st_with:'مع الدكتور',st_done:'خلص',st_noshow:'محضرش',st_cancel:'اتلغى',
+ kTotal:'مواعيد اليوم',all:'الكل',queue:'الطابور',
+ aCheckin:'سجّل وصوله',aSend:'دخّله للدكتور',aOut:'خروج ودفع',aPay:'استلم الفلوس',aNo:'محضرش',aUndo:'رجوع',aDetails:'تفاصيل',
+ arrived:t=>`وصل ${t}`,paidL:(a,m)=>`اتدفع ${a} · ${m}`,kindNew:'جديد',kindRet:'متابعة',
+ src_online:'حجز أونلاين',src_phone:'بالتليفون',src_walkin:'من غير ميعاد',src_clinic:'اتحجز من العيادة',
+ walkin:'مريض من غير ميعاد',wiT:'إضافة مريض من غير ميعاد',wiNote:'هيدخل الطابور على طول كمستني.',wiName:'اسم المريض',wiPhone:'رقم الموبايل (اختياري)',wiDoc:'الدكتور',wiTime:'الميعاد',wiAdd:'أضفه للطابور',wiNone:'مفيش ميعاد فاضي النهارده للدكتور ده.',
+ wiAdded:n=>`${n} اتضاف للطابور`,
+ calT:'جدول اليوم',calNote:'اضغط على أي ميعاد عشان تفتحه.',offH:'مش موجود',
+ payT:'الفلوس',payToday:'فلوس النهارده',cash:'كاش',instapay:'إنستاباي',card:'كارت',total:'الإجمالي',nPay:n=>`${n} عملية`,toPay:n=>`${n} مستني يدفع`,
+ recPay:'تسجيل الدفع',amount:'المبلغ (جنيه)',method:'طريقة الدفع',savePay:'سجّل الدفع',paidToast:(n,a)=>`اتستلم ${a} من ${n}`,
+ dT:'تفاصيل الميعاد',dPatient:'المريض',dPhone:'الموبايل',dDoc:'الدكتور',dWhen:'الميعاد',dCode:'الكود',dKind:'نوع الزيارة',dSrc:'الحجز',dStatus:'الحالة',dPay:'الدفع',notPaid:'لسه متدفعش',
+ setSt:'غيّر الحالة',openFile:'افتح ملف المريض',cancelA:'إلغاء الميعاد',cancelled:'الميعاد اتلغى',close:'قفل',
+ emptyQ:'مفيش مواعيد في اليوم ده.',emptyF:'مفيش حد هنا دلوقتي.',closedDay:'العيادة مقفولة يوم الجمعة.',
+ patT:'ملفات المرضى',patP:'كل زيارة وملاحظة وروشتة وأشعة، على بعد بحث واحد.',search:'دوّر بالاسم أو الرقم',nRes:n=>`${n} مريض`,noRes:'مفيش مرضى بالبحث ده.',
+ fileNo:'ملف',age:n=>`${n} سنة`,male:'ذكر',female:'أنثى',since:d=>`مريض من ${d}`,lastV:d=>`آخر زيارة ${d}`,noVisitYet:'لسه مفيش زيارات',
+ nextA:'الميعاد الجاي',noNext:'مفيش ميعاد جاي',bookFor:'احجز له ميعاد',print:'اطبع ملخص الزيارة',
+ tVisits:'الزيارات',tRx:'الروشتات',tScans:'الأشعة والصور',noVisits:'لسه مفيش زيارات.',noRx:'لسه مفيش روشتات.',noScans:'لسه مفيش ملفات مرفوعة.',
+ vNote:'ملاحظات الكشف',vRx:'الروشتة',vScans:'مرفقات',printThis:'اطبع',backList:'رجوع للقائمة',pickPat:'اختار مريض عشان تفتح ملفه.',
+ sc_xray:'أشعة بانوراما',sc_skin:'صورة للجلد',sc_growth:'منحنى النمو',sc_lab:'تحليل دم',sampleImg:'صورة تجريبية، مش أشعة حقيقية.',
+ prT:'ملخص زيارة',prPatient:'المريض',prFile:'رقم الملف',prDate:'تاريخ الزيارة',prDoc:'الدكتور',prNote:'ملاحظات الكشف',prRx:'الروشتة',prNext:'الميعاد الجاي',prFoot:'مستند تجريبي من ديمو مركز نبض الطبي من تيكلي. مش ملف طبي حقيقي.',
+ docT:'شاشة الدكتور',docP:'شوف اليوم، نادي على المريض الجاي، اكتب الكشف والروشتة، وخلّص الزيارة.',
+ myDay:'مواعيد النهارده',nowIn:'جوه دلوقتي',nextPt:'المريض الجاي',selPt:'المريض المختار',nobody:'مفيش مواعيد للدكتور ده النهارده.',
+ notArrived:'لسه موصلش. الاستقبال بيسجل وصول المريض أول ما ييجي.',callIn:'نادي عليه',called:n=>`${n} دخل الكشف`,
+ lastVisit:'آخر زيارة',firstTime:'أول زيارة للعيادة.',noteL:'ملاحظات الكشف',rxL:'الروشتة',tplL:'قوالب جاهزة، اضغط عشان تضيف',
+ fu:'ميعاد متابعة',fu0:'من غير',fu7:'بعد أسبوع',fu14:'بعد أسبوعين',fu30:'بعد شهر',markDone:'خلّص الكشف',
+ doneToast:n=>`كشف ${n} خلص، والدفع مستني في الاستقبال.`,fuToast:d=>`اتحجز ميعاد متابعة ${d}`,visitDone:'الزيارة دي خلصت.',noShowBox:'المريض محضرش.',
+ repT:'تقارير صاحب العيادة',repP:'آخر 3 أسابيع، محسوبة على طول من بيانات الديمو.',
+ kVisits:'كشوفات خلصت',kIncome:'الدخل',kNoshow:'نسبة الغياب',kNew:'مرضى جداد',ofAll:n=>`${n}% من الزيارات`,
+ chWeek:'الحجوزات في الأسبوع',chWeekN:'الأسبوع بيبدأ السبت. العواميد الفاتحة محجوزة لحد دلوقتي.',thisW:'الأسبوع ده',
+ chNo:'الغياب لكل دكتور',chInc:'الدخل لكل دكتور',visitsN:n=>`${n} زيارة`,chHeat:'أكتر الساعات زحمة',chHeatN:'المواعيد حسب اليوم والساعة، آخر 3 أسابيع.',fewer:'أقل',more:'أكتر',
+ chNR:'مرضى جداد ومتابعة',newP:'جداد',retP:'متابعة'}
+};
+/* icons */
+const IC={
+ book:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
+ rec:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+ pat:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>',
+ doc:'<path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2.5a5 5 0 0 0 10 0V13"/><circle cx="19" cy="11" r="2"/>',
+ rep:'<path d="M3 21h18M6 17v-6M11 17V6M16 17v-4M20 17V9"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+ reset:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+ print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ pin:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ prev:'<path d="M15 6l-6 6 6 6"/>',next:'<path d="M9 6l6 6-6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ card:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/>',
+ cash:'<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/>',
+ dental:'<path d="M7.5 3.5C5 3.5 3.5 5.4 3.5 7.8c0 2.9 1.6 4.4 2 6.9.5 3 1 6.3 2.5 6.3 2 0 1.6-4.8 4-4.8s2 4.8 4 4.8c1.5 0 2-3.3 2.5-6.3.4-2.5 2-4 2-6.9 0-2.4-1.5-4.3-4-4.3-1.9 0-2.6 1-4.5 1s-2.6-1-4.5-1z"/>',
+ skin:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.6 14.6A2.5 2.5 0 0 0 12 17"/>',
+ kids:'<circle cx="12" cy="13" r="8"/><path d="M9 15.5a3.6 3.6 0 0 0 6 0M9.2 11.5h.01M14.8 11.5h.01M12 5c0-1.3.9-2 2-2"/>',
+ general:'<path d="M3 12h4l2.5-5 4 10 2.5-5H21"/>',
+ wa:'<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>'
+};
+const ic=(n,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+/* helpers */
+let lang;try{lang=localStorage.getItem(LKEY)}catch(e){}
+if(lang!=='ar'&&lang!=='en')lang='ar';
+const t=k=>L[lang][k];
+const tx=k=>TX[k]?TX[k][lang]:'';
+const loc=()=>lang==='ar'?'ar-EG-u-nu-latn':'en-GB';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();today.setHours(0,0,0,0);
+const TK=key(today);
+const D=k=>new Date(k+'T00:00');
+const addDays=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)};
+const diff=k=>Math.round((D(k)-today)/864e5);
+const dow=k=>D(k).getDay();
+const isOpen=k=>dow(k)!==5;
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const fmtT=m=>{const h=Math.floor(m/60)%24,mm=m%60;return `<span class="num">${(h%12||12)}:${pad(mm)}</span> ${h<12?t('am'):t('pm')}`};
+const fmtTp=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+':'+pad(mm)+' '+(h<12?t('am'):t('pm'))};
+const dl=(k,o)=>D(k).toLocaleDateString(loc(),o);
+const dLong=k=>dl(k,{weekday:'long',day:'numeric',month:'long'});
+const dMed=k=>dl(k,{weekday:'short',day:'numeric',month:'short'});
+const dShort=k=>dl(k,{day:'numeric',month:'short'});
+const dYear=k=>dl(k,{day:'numeric',month:'short',year:'numeric'});
+const rel=k=>k===TK?t('today'):k===addDays(TK,1)?t('tomorrow'):dMed(k);
+const egp=n=>`<span class="num">${Number(n).toLocaleString('en-US')}</span> ${t('egp')}`;
+const egpP=n=>Number(n).toLocaleString('en-US')+' '+t('egp');
+const doc=id=>DOCS.find(d=>d.id===id);
+const dn=d=>d[lang];
+const dIni=d=>lang==='ar'?d.ia:d.ie;
+const pat=id=>S.pts.find(p=>p.id===id);
+const pn=p=>p?(lang==='ar'?p.ar:p.en):'';
+const pFirst=p=>pn(p).split(' ')[0];
+const pIni=p=>{const w=pn(p).trim().split(/\s+/);return lang==='ar'||!w[1]?(w[0]||'?').charAt(0):(w[0].charAt(0)+w[1].charAt(0)).toUpperCase()};
+const spOf=a=>doc(a.did).sp;
+const normPh=s=>String(s||'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[^0-9]/g,'');
+const phOK=s=>/^01[0125][0-9]{8}$/.test(s);
+const fmtPh=s=>s?`<span class="num">${s.slice(0,4)} ${s.slice(4,7)} ${s.slice(7)}</span>`:'—';
+const slotsOf=d=>{const a=[];for(let m=d.from;m<d.to;m+=30)a.push(m);return a};
+const live=a=>a.st!=='cancel';
+const taken=(did,day,m)=>S.ap.some(a=>a.did===did&&a.day===day&&a.t===m&&live(a));
+const canBook=(did,day,m)=>diff(day)>=0&&isOpen(day)&&!taken(did,day,m)&&!(day===TK&&m<=nowMin());
+const freeSlots=(did,day)=>slotsOf(doc(did)).filter(m=>canBook(did,day,m));
+const clinicNow=()=>Math.min(Math.max(nowMin(),600),1230);
+const noteOf=a=>a.note!=null?a.note:a.nk?tx(a.nk):'';
+const rxOf=a=>a.rx!=null?a.rx:a.rk?tx(a.rk):'';
+const visitsOf=pid=>S.ap.filter(a=>a.pid===pid&&live(a));
+const pastVisits=pid=>visitsOf(pid).filter(a=>a.st==='done'||a.st==='noshow').sort((x,y)=>y.day.localeCompare(x.day)||y.t-x.t);
+const nextAppt=pid=>visitsOf(pid).filter(a=>(a.st==='booked'||a.st==='waiting'||a.st==='with')&&(diff(a.day)>0||(a.day===TK))).sort((x,y)=>x.day.localeCompare(y.day)||x.t-y.t)[0];
+const firstDay=pid=>{const v=visitsOf(pid).sort((x,y)=>x.day.localeCompare(y.day));return v[0]?v[0].day:null};
+
+/* seed */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let q=Math.imul(s^s>>>15,1|s);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296}}
+function seed(){
+ const r=rng(48213),ri=n=>Math.floor(r()*n),pick=a=>a[ri(a.length)];
+ const MF=[['أحمد','Ahmed'],['محمد','Mohamed'],['عمر','Omar'],['زياد','Ziad'],['مصطفى','Mostafa'],['خالد','Khaled'],['طارق','Tarek'],['عمرو','Amr'],['حسن','Hassan'],['محمود','Mahmoud'],['علي','Ali'],['إبراهيم','Ibrahim'],['شريف','Sherif'],['أدهم','Adham'],['حمزة','Hamza'],['سيف','Seif'],['ياسين','Yassin'],['إسلام','Islam'],['وائل','Wael'],['مالك','Malek'],['آدم','Adam'],['تامر','Tamer'],['رامي','Rami'],['نبيل','Nabil']];
+ const FF=[['نور','Nour'],['مريم','Mariam'],['فريدة','Farida'],['هنا','Hana'],['ليلى','Laila'],['ياسمين','Yasmin'],['آية','Aya'],['دينا','Dina'],['رنا','Rana'],['ملك','Malak'],['ندى','Nada'],['حبيبة','Habiba'],['شهد','Shahd'],['ريم','Reem'],['منة','Menna'],['هبة','Heba'],['علا','Ola'],['نهى','Noha'],['سارة','Sara'],['جنى','Jana'],['لمى','Lama'],['رحمة','Rahma'],['مي','Mai'],['إيمان','Eman']];
+ const LN=[['السيد','El Sayed'],['حسن','Hassan'],['عبد الرحمن','Abdelrahman'],['فتحي','Fathy'],['سمير','Samir'],['جمال','Gamal'],['أشرف','Ashraf'],['توفيق','Tawfik'],['زكي','Zaki'],['كامل','Kamel'],['حلمي','Helmy'],['شوقي','Shawky'],['رمضان','Ramadan'],['لطفي','Lotfy'],['سعد','Saad'],['بدوي','Badawy'],['فاروق','Farouk'],['عزت','Ezzat'],['الشربيني','El Sherbiny'],['النجار','El Naggar']];
+ const pts=[],used=new Set(),phones=new Set();
+ for(let i=0;i<44;i++){
+  const g=i%2?'f':'m',F=(g==='m'?MF:FF)[(i>>1)%24];let Ln;do{Ln=pick(LN)}while(used.has(F[1]+Ln[1]));used.add(F[1]+Ln[1]);
+  const kid=i%4===1||i%7===3;const age=kid?1+ri(12):17+ri(52);
+  let ph;do{ph=['010','011','012','015'][ri(4)]+'0000'+String(1000+ri(9000))}while(phones.has(ph));phones.add(ph);
+  pts.push({id:'P'+(1001+i),ar:F[0]+' '+Ln[0],en:F[1]+' '+Ln[1],g,age,ph});
+ }
+ const pool={dental:pts,skin:pts.filter(p=>p.age>=13),kids:pts.filter(p=>p.age<13),general:pts.filter(p=>p.age>=16)};
+ const ap=[],codes=new Set();
+ const code=()=>{let c;do{c='NB-'+(1000+ri(9000))}while(codes.has(c));codes.add(c);return c};
+ const sn=Math.min(Math.max(nowMin(),660),1035);
+ let n=1;
+ const busy={};
+ const pay=d=>{let a=d.fee;if(d.sp==='dental'&&r()<.45)a+=pick([250,400,600]);if(d.sp==='skin'&&r()<.3)a+=pick([300,800]);const x=r();return{m:x<.5?'cash':x<.8?'instapay':'card',a}};
+ const fill=(a,d)=>{a.nk=pick(TPL[d.sp].n);if(r()<.75)a.rk=pick(TPL[d.sp].r);if(r()<.32)a.sc=SCAN[d.sp]};
+ const P={d1:.1,d2:.1,d3:.12,d4:.075};
+ for(let off=-20;off<=13;off++){
+  const day=addDays(TK,off);if(!isOpen(day))continue;const w=dow(day);
+  for(const d of DOCS){
+   for(let m=d.from;m<d.to;m+=30){
+    let p=P[d.id];if(m>=1020&&m<1200)p+=.08;if(m>=720&&m<810)p+=.03;if(w===6||w===4)p+=.04;if(off===0)p+=.09;if(off>0)p*=Math.max(.2,1-off/15);
+    if(r()>p)continue;
+    let pp=null;for(let k=0;k<8;k++){const c=pick(pool[d.sp]);if(!busy[day+c.id]){pp=c;break}}if(!pp)continue;busy[day+pp.id]=1;
+    const a={id:'A'+(n++),code:code(),pid:pp.id,did:d.id,day,t:m,st:'booked',src:r()<.62?'online':'phone',pay:null};
+    if(off<0){const x=r();a.st=x<.08?'noshow':x<.095?'cancel':'done';if(r()<.1)a.src='walkin'}
+    else if(off===0){
+     if(m+30<=sn){a.st=r()<.08?'noshow':'done'}
+     else if(m<=sn){a.st='with';a.ci=m-10-ri(10)}
+     else if(m<=sn+50&&r()<.8){a.st='waiting';a.ci=sn-ri(25)}
+    }
+    if(a.st==='done'){fill(a,d);if(off<0||r()<.85)a.pay=pay(d);if(off===0)a.ci=m-5-ri(15)}
+    ap.push(a);
+   }
+  }
+ }
+ const cs=Math.floor(sn/30)*30,todays=ap.filter(a=>a.day===TK);
+ if(isOpen(TK)){
+  for(const d of DOCS){if(cs<d.from||cs>=d.to||todays.some(a=>a.did===d.id&&a.st==='with'))continue;
+   let a=todays.find(x=>x.did===d.id&&x.t===cs);
+   if(!a){let pp=null;for(let k=0;k<12&&!pp;k++){const c=pick(pool[d.sp]);if(!busy[TK+c.id])pp=c}if(!pp)continue;busy[TK+pp.id]=1;a={id:'A'+(n++),code:code(),pid:pp.id,did:d.id,day:TK,t:cs,src:'online',pay:null};ap.push(a);todays.push(a)}
+   Object.assign(a,{st:'with',ci:cs-12,pay:null});delete a.nk;delete a.rk;delete a.sc}
+  let w=todays.filter(a=>a.st==='waiting').length;
+  todays.filter(a=>a.st==='booked'&&a.t>sn&&a.t<=sn+120).sort((x,y)=>x.t-y.t).forEach(a=>{if(w<3){a.st='waiting';a.ci=sn-ri(20);w++}});
+ }
+ for(const p of pts){
+  if(r()<.6)continue;const k=1+ri(2);
+  for(let j=0;j<k;j++){
+   const ds=DOCS.filter(d=>pool[d.sp].includes(p));const d=pick(ds);let day=addDays(TK,-(28+ri(260)));if(!isOpen(day))day=addDays(day,-1);
+   const sl=slotsOf(d);const a={id:'A'+(n++),code:code(),pid:p.id,did:d.id,day,t:pick(sl),st:'done',src:r()<.6?'online':'phone',pay:pay(d)};fill(a,d);if(r()<.4)a.sc=SCAN[d.sp];ap.push(a);
+  }
+ }
+ ap.sort((x,y)=>x.day.localeCompare(y.day)||x.t-y.t);
+ const seen=new Set();for(const a of ap){if(!live(a)){a.kind=seen.has(a.pid)?'ret':'new';continue}a.kind=seen.has(a.pid)?'ret':'new';seen.add(a.pid)}
+ return{v:1,base:TK,pts,ap,n,codes:[...codes]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||S.v!==1||S.base!==TK||!Array.isArray(S.ap))S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();
+const newCode=()=>{let c;do{c='NB-'+(1000+Math.floor(Math.random()*9000))}while(S.codes.includes(c));S.codes.push(c);return c};
+const newAppt=o=>{const a=Object.assign({id:'A'+(S.n++),code:newCode(),pay:null},o);a.kind=visitsOf(a.pid).length?'ret':'new';S.ap.push(a);return a};
+const findOrAddPatient=(name,ph)=>{let p=ph?S.pts.find(x=>x.ph===ph):null;if(!p){p={id:'P'+(1001+S.pts.length),ar:name,en:name,g:null,age:null,ph:ph||''};S.pts.push(p)}return p};
+
+/* ui state */
+const VIEWS=['book','reception','patients','doctor','reports'];
+let cur='book';
+let B={sp:null,did:null,day:null,t:null,name:'',phone:'',kind:'new',tried:false,doneId:null};
+let R={day:TK,flt:'all',hl:null,scrolled:false};
+let P={q:'',open:null,tab:'visits'};
+let DS={did:'d1',sel:null,drafts:{}};
+const wide=()=>matchMedia('(min-width:1100px)').matches;
+
+/* shell */
+const NAV=[['book','nBook','hBook','book'],['reception','nRec','hRec','rec'],['patients','nPat','hPat','pat'],['doctor','nDoc','hDoc','doc'],['reports','nRep','hRep','rep']];
+function shell(){
+ const r=document.documentElement;r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr';
+ document.title=t('title');
+ document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});
+ document.querySelector('.brand').setAttribute('aria-label',t('brand'));
+ const lb=document.getElementById('lng');lb.innerHTML=`<span class="l">${lang==='ar'?'English':'عربي'}</span><span class="s">${lang==='ar'?'EN':'ع'}</span>`;lb.setAttribute('aria-label',lang==='ar'?'Switch to English':'التحويل للعربية');lb.lang=lang==='ar'?'en':'ar';
+ const dark=isDark();const th=document.getElementById('thm');th.innerHTML=ic(dark?'sun':'moon');th.setAttribute('aria-label',dark?t('thLight'):t('thDark'));th.title=th.getAttribute('aria-label');
+ const rs=document.getElementById('rst');rs.innerHTML=ic('reset')+`<span class="rl">${t('reset')}</span>`;rs.title=t('reset');rs.setAttribute('aria-label',t('reset'));
+ const item=(v,cls)=>{const n=NAV.find(x=>x[0]===v);return `<a href="#${v}"${cur===v?' aria-current="page"':''}>${ic(n[3])}${cls?`<span>${t(n[1])}</span>`:`<span><b>${t(n[1])}</b><small>${t(n[2])}</small></span>`}</a>`};
+ document.getElementById('side').innerHTML=`<h4>${t('gPatient')}</h4>${item('book')}<h4>${t('gClinic')}</h4>${['reception','patients','doctor','reports'].map(v=>item(v)).join('')}<div class="foot">${t('sample')}</div>`;
+ document.getElementById('bnav').innerHTML=VIEWS.map(v=>item(v,1)).join('');
+ document.getElementById('side').setAttribute('aria-label',lang==='ar'?'التنقل':'Main');
+ document.getElementById('bnav').setAttribute('aria-label',lang==='ar'?'التنقل':'Main');
+}
+function isDark(){const a=document.documentElement.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+document.getElementById('lng').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem(LKEY,lang)}catch(e){}shell();render()};
+document.getElementById('thm').onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem(TKEY,n)}catch(e){}shell()};
+function doReset(){S=seed();save();B={sp:null,did:null,day:null,t:null,name:'',phone:'',kind:'new',tried:false,doneId:null};R={day:TK,flt:'all',hl:null,scrolled:false};P={q:'',open:null,tab:'visits'};DS={did:'d1',sel:null,drafts:{}};closeDlg();render();toast(t('resetDone'))}
+document.getElementById('rst').onclick=()=>{doReset();focusH1()};
+
+let tt;function toast(m){const el=document.getElementById('toast');el.innerHTML=`<div>${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{el.innerHTML=''},3200)}
+const foot=()=>`<footer class="ft"><span><b>${t('sample')}</b><br>${t('footNote')}</span><button type="button" class="btn ghost" data-a="reset" data-k="freset">${ic('reset')}${t('reset')}</button><a href="../../">${t('powered')} <svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff5b24"/><path d="M17 33.5l10 10 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg> <b>Tickly</b></a></footer>`;
+const ph=(h,p,extra)=>`<div class="ph"><div><h1 tabindex="-1" id="h1">${h}</h1>${p?`<p>${p}</p>`:''}</div>${extra||''}</div>`;
+const tag=st=>`<span class="tag st-${st}">${t('st_'+st)}</span>`;
+const av=(txt,c,cls)=>`<span class="av${cls?' '+cls:''}"${c?` style="--c:var(--c-${c})"`:''} aria-hidden="true">${esc(txt)}</span>`;
+const dchip=d=>`<span class="dchip" style="--c:var(--c-${d.sp})">${esc(dn(d))}</span>`;
+
+/* ===== BOOK ===== */
+function nextFree(did){for(let i=0;i<14;i++){const k=addDays(TK,i);const f=freeSlots(did,k);if(f.length)return{day:k,t:f[0]}}return null}
+function vBook(){
+ if(B.doneId){const a=S.ap.find(x=>x.id===B.doneId);if(a)return vBooked(a);B.doneId=null}
+ const d=B.did?doc(B.did):null;
+ const specs=SPECS.map(s=>`<button type="button" class="spec" style="--c:var(--c-${s})" data-a="sp" data-v="${s}" data-k="sp-${s}" aria-pressed="${B.sp===s}"><span class="ic">${ic(s)}</span><b>${t('sp_'+s)}</b><small>${t('spd_'+s)}</small></button>`).join('');
+ let h=`<section class="hero"><div><h1 tabindex="-1" id="h1">${t('bookTitle')}</h1><p>${t('bookLead')}</p></div><div class="facts"><span>${ic('pin')}${ADDR[lang]}</span><span>${ic('clock')}${t('hours')}</span></div></section>`;
+ h+=`<div class="bookgrid"><div>`;
+ h+=`<section class="card step"><h2><i>1</i>${t('s1')}</h2><div class="specs" role="group" aria-label="${t('s1')}">${specs}</div></section>`;
+ if(B.sp){
+  const ds=DOCS.filter(x=>x.sp===B.sp);
+  h+=`<section class="card step" id="st2"><h2><i>2</i>${t('s2')}</h2><div class="row" style="gap:10px">${ds.map(x=>{const nf=nextFree(x.id);return `<button type="button" class="docc" data-a="doc" data-v="${x.id}" data-k="doc-${x.id}" aria-pressed="${B.did===x.id}">${av(dIni(x),x.sp,'lg')}<span class="meta"><b>${esc(dn(x))}</b><span class="sub">${t('sp_'+x.sp)} · ${t('yrs')(x.yrs)}</span><br><span class="sub">${nf?t('nextFree')(rel(nf.day)+(lang==='ar'?'، ':', ')+fmtTp(nf.t)):t('noFree')}</span></span><span class="fee">${t('fee')}<br><b>${egp(x.fee)}</b></span></button>`}).join('')}</div></section>`;
+ }
+ if(d){
+  const days=[...Array(14)].map((_,i)=>addDays(TK,i));
+  const strip=days.map(k=>{const open=isOpen(k),f=open?freeSlots(d.id,k).length:0;const top=k===TK?t('today'):dl(k,{weekday:'short'});const lab=dLong(k)+(open?(f?'':' · '+t('full')):' · '+t('closed'));
+   return `<button type="button" data-a="day" data-v="${k}" data-k="day-${k}" aria-pressed="${B.day===k}" aria-label="${esc(lab)}"${!open||!f?' disabled':''}><small>${esc(top)}</small><b class="num">${D(k).getDate()}</b><small>${!open?t('closed'):!f?t('full'):esc(dl(k,{month:'short'}))}</small></button>`}).join('');
+  let times='';
+  if(B.day){
+   const all=slotsOf(d);const groups=[['morning',0,720],['afternoon',720,1020],['evening',1020,1440]];
+   const anyFree=all.some(m=>canBook(d.id,B.day,m));
+   times=anyFree?groups.map(([g,a,b])=>{const ms=all.filter(m=>m>=a&&m<b);if(!ms.length)return'';return `<div class="tgrp"><h3>${t(g)}</h3><div class="times">${ms.map(m=>{const ok=canBook(d.id,B.day,m);return `<button type="button" data-a="time" data-v="${m}" data-k="t-${m}" aria-pressed="${B.t===m}"${ok?'':` disabled aria-label="${esc(fmtTp(m)+' · '+t('taken'))}"`}>${fmtT(m)}</button>`}).join('')}</div></div>`}).join(''):`<p class="infobox">${t('noTimes')}</p>`;
+  }
+  h+=`<section class="card step" id="st3"><h2><i>3</i>${t('s3')}</h2><div class="days" role="group" aria-label="${t('s3')}">${strip}</div>${times}</section>`;
+ }
+ if(d&&B.t!=null){
+  const ph0=normPh(B.phone),found=phOK(ph0)?S.pts.find(p=>p.ph===ph0):null;
+  const eN=B.tried&&!B.name.trim(),eP=(B.tried||ph0.length>=11)&&!phOK(ph0);
+  h+=`<section class="card step" id="st4"><h2><i>4</i>${t('s4')}</h2>
+  <label class="fld"><span>${t('fName')}</span><input id="bn" data-f="bname" data-k="bname" autocomplete="name" value="${esc(B.name)}"${eN?' aria-invalid="true" aria-describedby="bnE"':''}>${eN?`<div class="err" id="bnE">${t('errName')}</div>`:''}</label>
+  <label class="fld"><span>${t('fPhone')}</span><input id="bp" data-f="bphone" data-k="bphone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01000000000" value="${esc(B.phone)}" aria-describedby="bpH${eP?' bpE':''}"${eP?' aria-invalid="true"':''}><div class="hint" id="bpH">${t('phoneHint')}</div>${eP?`<div class="err" id="bpE">${t('errPhone')}</div>`:''}</label>
+  <fieldset><legend>${t('kindQ')}</legend><div class="seg"><label><input type="radio" name="bk" value="new" data-f="bkind"${B.kind==='new'?' checked':''}><span>${t('kNew')}</span></label><label><input type="radio" name="bk" value="ret" data-f="bkind"${B.kind==='ret'?' checked':''}><span>${t('kRet')}</span></label></div></fieldset>
+  <div aria-live="polite">${found?`<p class="okbox">${esc(t('found')(pn(found)))}</p>`:B.kind==='ret'&&phOK(ph0)?`<p class="infobox">${t('notFound')}</p>`:''}</div>
+  </section>`;
+ }
+ h+=`</div><aside class="card sum"><h2 style="margin-bottom:14px">${t('sumT')}</h2><dl>
+  <div><dt>${t('sumSpec')}</dt><dd>${B.sp?t('sp_'+B.sp):`<span class="sub">${t('pickFirst')}</span>`}</dd></div>
+  <div><dt>${t('sumDoc')}</dt><dd>${d?esc(dn(d)):`<span class="sub">${t('pickFirst')}</span>`}</dd></div>
+  <div><dt>${t('sumWhen')}</dt><dd>${B.day&&B.t!=null?esc(dMed(B.day))+'<br>'+fmtT(B.t):`<span class="sub">${t('pickFirst')}</span>`}</dd></div>
+  <div class="tot"><dt>${t('sumFee')}</dt><dd>${d?egp(d.fee):'—'}</dd></div></dl>
+  <button type="button" class="btn lg wide" style="margin-top:16px" data-a="confirm" data-k="confirm"${d&&B.t!=null?'':' disabled aria-describedby="needAll"'}>${ic('check')}${t('confirm')}</button>
+  <p class="note" id="needAll" style="margin-top:10px">${d&&B.t!=null?t('payAt'):t('needAll')}</p>
+  <p class="note" style="margin-top:6px">${t('sample')}</p></aside></div>`;
+ return h+foot();
+}
+function waText(a){const d=doc(a.did),p=pat(a.pid);return t('wa')({first:pFirst(p),code:a.code,doc:dn(d),sp:t('sp_'+d.sp),when:dMed(a.day)+(lang==='ar'?'، ':', ')+fmtTp(a.t),fee:egpP(d.fee),addr:ADDR[lang]})}
+function vBooked(a){
+ const d=doc(a.did),p=pat(a.pid);
+ return `<div class="bookgrid"><section class="card success"><div class="ok">${ic('check')}</div><h1 tabindex="-1" id="h1">${t('okT')}</h1><p class="sub" style="margin-top:6px">${t('okP')}</p><div class="code num"><span class="vh">${t('code')}: </span>${a.code}</div>
+ <div class="sum" style="text-align:start;max-width:440px;margin:22px auto 0"><dl>
+ <div><dt>${t('dPatient')}</dt><dd>${esc(pn(p))}</dd></div><div><dt>${t('sumDoc')}</dt><dd>${esc(dn(d))}<br><span class="sub">${t('sp_'+d.sp)}</span></dd></div>
+ <div><dt>${t('sumWhen')}</dt><dd>${esc(dLong(a.day))}<br>${fmtT(a.t)}</dd></div><div class="tot"><dt>${t('sumFee')}</dt><dd>${egp(d.fee)}</dd></div></dl></div>
+ <div class="row" style="justify-content:center;margin-top:22px"><button type="button" class="btn" data-a="seeRec" data-k="seeRec">${t('seeRec')}</button><button type="button" class="btn ghost" data-a="again" data-k="again">${t('again')}</button></div></section>
+ <aside class="card"><h2>${t('waT')}</h2><p class="note" style="margin:6px 0 12px">${t('waN')}</p><div class="wa"><div class="wahead"><span class="av" aria-hidden="true">${ic('general')}</span>${t('brand')}</div><div class="bubble" id="waMsg">${esc(waText(a))}<small class="num">${fmtTp(nowMin()).replace(/<[^>]+>/g,'')}</small></div></div>
+ <button type="button" class="btn soft wide" style="margin-top:14px" data-a="copy" data-k="copy" id="copyBtn">${ic('copy')}<span>${t('copy')}</span></button></aside></div>`+foot();
+}
+
+/* ===== RECEPTION ===== */
+function vRec(){
+ const k=R.day,open=isOpen(k);
+ const list=S.ap.filter(a=>a.day===k&&live(a)).sort((x,y)=>x.t-y.t);
+ const cnt=s=>list.filter(a=>a.st===s).length;
+ const lbl=k===TK?t('today')+' · '+dMed(k):dLong(k);
+ const nav=`<div class="daynav"><button type="button" class="ib" data-a="rday" data-v="-1" data-k="rprev" aria-label="${t('prevD')}">${ic('prev','flip')}</button><span class="lbl" aria-live="polite">${esc(lbl)}</span><button type="button" class="ib" data-a="rday" data-v="1" data-k="rnext" aria-label="${t('nextD')}">${ic('next','flip')}</button>${k!==TK?`<button type="button" class="btn ghost" data-a="rday" data-v="0" data-k="rtoday">${t('backToday')}</button>`:''}</div>`;
+ let h=ph(t('recT'),t('recP'),`<div class="row">${nav}${k===TK?`<button type="button" class="btn" data-a="walkin" data-k="walkin">${ic('plus')}${t('walkin')}</button>`:''}</div>`);
+ if(!open)return h+`<div class="card empty">${t('closedDay')}</div>`+foot();
+ h+=`<div class="kpis"><div class="kpi"><small>${t('kTotal')}</small><b class="num">${list.length}</b></div>${['waiting','with','done','noshow'].map(s=>`<div class="kpi k-${s}"><small>${t('st_'+s)}</small><b class="num">${cnt(s)}</b></div>`).join('')}</div>`;
+ const fl=R.flt==='all'?list:list.filter(a=>a.st===R.flt);
+ const chips=['all','booked','waiting','with','done','noshow'].map(s=>`<button type="button" data-a="flt" data-v="${s}" data-k="f-${s}" aria-pressed="${R.flt===s}">${s==='all'?t('all'):t('st_'+s)} <span class="num">${s==='all'?list.length:cnt(s)}</span></button>`).join('');
+ const rows=fl.map(a=>{const p=pat(a.pid),d=doc(a.did);const past=diff(k)<0,fut=diff(k)>0;let acts='';
+  if(!past&&!fut){
+   if(a.st==='booked')acts=`<button type="button" class="btn" data-a="checkin" data-id="${a.id}" data-k="ci-${a.id}">${t('aCheckin')}</button><button type="button" class="btn ghost" data-a="noshow" data-id="${a.id}" data-k="ns-${a.id}">${t('aNo')}</button>`;
+   else if(a.st==='waiting')acts=`<button type="button" class="btn" data-a="sendin" data-id="${a.id}" data-k="si-${a.id}">${t('aSend')}</button>`;
+   else if(a.st==='with')acts=`<button type="button" class="btn" data-a="payopen" data-id="${a.id}" data-k="co-${a.id}">${t('aOut')}</button>`;
+   else if(a.st==='done'&&!a.pay)acts=`<button type="button" class="btn" data-a="payopen" data-id="${a.id}" data-k="tp-${a.id}">${t('aPay')}</button>`;
+   else if(a.st==='noshow')acts=`<button type="button" class="btn ghost" data-a="undo" data-id="${a.id}" data-k="un-${a.id}">${t('aUndo')}</button>`;
+  }
+  if(a.st==='done'&&a.pay)acts=`<span class="paid">${t('paidL')(egp(a.pay.a),t(a.pay.m))}</span>`;
+  return `<li class="qrow st-${a.st}${R.hl===a.id?' hl':''}" id="q-${a.id}"><div class="qt"><b>${fmtT(a.t)}</b>${a.ci&&a.st!=='booked'?`<small>${t('arrived')(fmtT(a.ci))}</small>`:''}</div>
+  <div><button type="button" class="link" data-a="appt" data-id="${a.id}" data-k="ap-${a.id}">${esc(pn(p))}</button><div class="sub">${dchip(d)} · ${a.kind==='new'?t('kindNew'):t('kindRet')} · ${t('src_'+a.src)}</div></div>
+  ${tag(a.st)}<div class="qa">${acts}</div></li>`}).join('');
+ const paid=list.filter(a=>a.pay);const sum=m=>paid.filter(a=>a.pay.m===m).reduce((s,a)=>s+a.pay.a,0);const cntm=m=>paid.filter(a=>a.pay.m===m).length;
+ const tot=paid.reduce((s,a)=>s+a.pay.a,0);const owe=list.filter(a=>a.st==='done'&&!a.pay).length;
+ const pays=`<section class="card"><div class="ch2"><h2>${k===TK?t('payToday'):t('payT')}</h2>${owe?`<span class="tag st-waiting">${t('toPay')(owe)}</span>`:''}</div><div class="pays">${[['cash','EGP'],['instapay','IP'],['card','VISA']].map(([m,s])=>`<div class="pay"><span class="sw ${m}" aria-hidden="true">${s==='EGP'?ic('cash'):s==='IP'?'IP':ic('card')}</span><span>${t(m)}<small>${t('nPay')(cntm(m))}</small></span><b>${egp(sum(m))}</b></div>`).join('')}</div>
+ <div class="total"><span>${t('total')}</span><b>${egp(tot)}</b></div>
+ ${paid.length?`<ul class="plist">${paid.slice().sort((x,y)=>(y.pay.at||y.t)-(x.pay.at||x.t)).slice(0,5).map(a=>`<li><span>${esc(pn(pat(a.pid)))} <span class="sub">· ${t(a.pay.m)}</span></span><b>${egp(a.pay.a)}</b></li>`).join('')}</ul>`:''}</section>`;
+ h+=`<div class="grid2"><section class="card"><div class="ch2"><h2>${t('queue')}</h2></div><div class="chips" role="group" aria-label="${t('queue')}">${chips}</div>${fl.length?`<ul class="queue">${rows}</ul>`:`<p class="empty">${list.length?t('emptyF'):t('emptyQ')}</p>`}</section>${pays}</div>`;
+ h+=`<section class="card" style="margin-top:16px"><div class="ch2"><h2>${t('calT')}</h2><span class="note">${t('calNote')}</span></div>${cal(k,list)}<div class="legend">${['booked','waiting','with','done','noshow'].map(tag).join('')}</div></section>`;
+ return h+foot();
+}
+function cal(k,list){
+ const rows=[];for(let m=600;m<1260;m+=30)rows.push(m);
+ const cn=k===TK?Math.floor(nowMin()/30)*30:-1;
+ let g=`<div class="chd"></div>`+DOCS.map(d=>`<div class="chd">${av(dIni(d),d.sp,'sm')}<span><b>${esc(dn(d))}</b><small>${t('sp_'+d.sp)}</small></span></div>`).join('');
+ for(const m of rows){g+=`<div class="ct${m===cn?' now':''}"${m===cn?' id="calNow"':''}>${fmtT(m)}</div>`;
+  for(const d of DOCS){const a=list.find(x=>x.did===d.id&&x.t===m);const off=m<d.from||m>=d.to;
+   g+=a?`<div class="cc"><button type="button" class="ap st-${a.st}${R.hl===a.id?' hl':''}" id="c-${a.id}" data-a="appt" data-id="${a.id}" data-k="cal-${a.id}"><b>${esc(pn(pat(a.pid)))}</b><small>${t('st_'+a.st)}</small></button></div>`:`<div class="cc${off?' off':''}">${off?`<span class="vh">${t('offH')}</span>`:''}</div>`}}
+ return `<div class="calwrap" id="calwrap" tabindex="0" role="region" aria-label="${t('calT')}"><div class="cal">${g}</div></div>`;
+}
+
+/* ===== PATIENTS ===== */
+function lastVisitDay(pid){const v=pastVisits(pid).find(a=>a.st==='done');return v?v.day:null}
+function vPat(){
+ const q=P.q.trim().toLowerCase(),qd=normPh(P.q);
+ let list=S.pts.filter(p=>!q||p.ar.toLowerCase().includes(q)||p.en.toLowerCase().includes(q)||(qd.length>=3&&p.ph.includes(qd)));
+ list=list.map(p=>({p,l:lastVisitDay(p.id)||''})).sort((a,b)=>b.l.localeCompare(a.l)).map(x=>x.p);
+ if(!P.open&&wide()&&list[0])P.open=list[0].id;
+ const showFile=P.open&&pat(P.open);
+ const lst=`<section class="card plistc"${showFile&&!wide()?' hidden':''}><div class="search">${ic('search')}<label class="vh" for="pq">${t('search')}</label><input id="pq" type="search" data-f="pq" data-k="pq" placeholder="${t('search')}" value="${esc(P.q)}" autocomplete="off"></div><p class="note" style="margin:0 4px 8px" aria-live="polite">${t('nRes')(list.length)}</p>${list.length?`<ul class="plst">${list.map(p=>{const l=lastVisitDay(p.id),nx=nextAppt(p.id);return `<li><button type="button" class="pbtn" data-a="popen" data-id="${p.id}" data-k="pp-${p.id}" aria-current="${P.open===p.id}">${av(pIni(p),null)}<span class="m"><b>${esc(pn(p))}</b><small>${fmtPh(p.ph)}${l?' · '+t('lastV')(esc(dShort(l))):''}</small></span>${nx?`<span class="tag plain st-booked num">${esc(dShort(nx.day))}</span>`:''}</button></li>`}).join('')}</ul>`:`<p class="empty">${t('noRes')}</p>`}</section>`;
+ let file='';
+ if(showFile)file=vFile(pat(P.open));
+ else if(wide())file=`<section class="card empty">${t('pickPat')}</section>`;
+ return ph(t('patT'),t('patP'))+`<div class="pgrid">${lst}${file}</div>`+foot();
+}
+function thumb(type,big){
+ const W=160,H=110;let s='';
+ if(type==='xray'){s=`<rect width="${W}" height="${H}" fill="#0b1820"/><ellipse cx="80" cy="58" rx="66" ry="40" fill="#13303b"/>`;for(let i=0;i<14;i++){const x=20+i*8.7,c=(i-6.5)/6.5,y=36+c*c*12;s+=`<rect x="${x}" y="${y}" width="6.5" height="17" rx="3" fill="#d7e3e8" opacity="${.55+.35*(1-Math.abs(c))}"/><rect x="${x}" y="${H-y-17}" width="6.5" height="17" rx="3" fill="#d7e3e8" opacity="${.5+.35*(1-Math.abs(c))}"/>`}s+=`<text x="8" y="14" fill="#7fb3c2" font-size="9" font-family="monospace">PANO · SAMPLE</text>`}
+ else if(type==='skin'){s=`<rect width="${W}" height="${H}" fill="#efc7ad"/><circle cx="40" cy="30" r="40" fill="#f4d3bd" opacity=".7"/><ellipse cx="72" cy="58" rx="9" ry="7" fill="#c47f5f" opacity=".85"/><ellipse cx="98" cy="44" rx="5" ry="4" fill="#c98a6b" opacity=".7"/><ellipse cx="88" cy="74" rx="4" ry="3.5" fill="#c98a6b" opacity=".6"/><circle cx="72" cy="58" r="20" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/><text x="8" y="${H-8}" fill="#7a4a35" font-size="9" font-family="monospace">10 mm</text>`}
+ else if(type==='growth'){s=`<rect width="${W}" height="${H}" fill="#ffffff"/>`;for(let i=1;i<6;i++)s+=`<line x1="0" x2="${W}" y1="${i*18}" y2="${i*18}" stroke="#e3ecea"/>`;for(let i=1;i<8;i++)s+=`<line y1="0" y2="${H}" x1="${i*20}" x2="${i*20}" stroke="#e3ecea"/>`;s+=`<path d="M10 96 C50 70 90 46 150 30" stroke="#b9c8c5" fill="none" stroke-width="1.5"/><path d="M10 102 C50 82 90 62 150 48" stroke="#b9c8c5" fill="none" stroke-width="1.5"/><path d="M10 90 C50 60 90 32 150 14" stroke="#b9c8c5" fill="none" stroke-width="1.5"/><path d="M14 97 C40 82 70 64 118 46" stroke="#0f766e" fill="none" stroke-width="2.5"/>`;[[14,97],[40,82],[70,64],[96,54],[118,46]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#0f766e"/>`)}
+ else{s=`<rect width="${W}" height="${H}" fill="#e9f2f0"/><rect x="18" y="8" width="124" height="${H-8}" rx="4" fill="#ffffff"/><rect x="18" y="8" width="124" height="14" rx="4" fill="#0f766e"/>`;for(let i=0;i<6;i++){const y=32+i*12;s+=`<rect x="26" y="${y}" width="${44+(i*13)%30}" height="5" rx="2" fill="#c9d6d3"/><rect x="100" y="${y}" width="22" height="5" rx="2" fill="#9fb3af"/><circle cx="132" cy="${y+2.5}" r="3" fill="${i===2?'#e11d48':'#16a34a'}"/>`}}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('sc_'+type)+' · '+t('sampleImg'))}"${big?'':' focusable="false"'}>${s}</svg>`;
+}
+function vFile(p){
+ const pv=pastVisits(p.id),done=pv.filter(a=>a.st==='done'),nx=nextAppt(p.id),fd=firstDay(p.id);
+ const meta=[`${t('fileNo')} <span class="num">${p.id}</span>`,p.age!=null?t('age')(`<span class="num">${p.age}</span>`):'',p.g?t(p.g==='m'?'male':'female'):'',fmtPh(p.ph),fd?esc(t('since')(dYear(fd))):''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+ let h=`<section class="card" id="file">${!wide()?`<button type="button" class="btn ghost" style="margin-bottom:14px" data-a="pback" data-k="pback">${ic('prev','flip')}${t('backList')}</button>`:''}
+ <div class="fhead">${av(pIni(p),null,'lg')}<div class="m"><h2 id="fileT" tabindex="-1" style="font-size:22px">${esc(pn(p))}</h2><div class="meta">${meta}</div></div>
+ <div class="row"><button type="button" class="btn" data-a="print" data-id="${done[0]?done[0].id:''}" data-k="printTop"${done[0]?'':' disabled'}>${ic('print')}${t('print')}</button><button type="button" class="btn ghost" data-a="bookfor" data-id="${p.id}" data-k="bookfor">${ic('book')}${t('bookFor')}</button></div></div>
+ <div class="next">${ic('clock')}<div class="m"><b>${t('nextA')}</b><div class="sub">${nx?`${esc(dLong(nx.day))} · ${fmtT(nx.t)} · ${esc(dn(doc(nx.did)))} · <span class="num">${nx.code}</span>`:t('noNext')}</div></div>${nx?tag(nx.st):''}</div>`;
+ const rxs=done.filter(a=>rxOf(a)),scs=pv.filter(a=>a.sc&&a.st==='done');
+ const tabs=[['visits',t('tVisits'),pv.length],['rx',t('tRx'),rxs.length],['scans',t('tScans'),scs.length]];
+ h+=`<div class="tabs" role="tablist" aria-label="${esc(pn(p))}">${tabs.map(([k,l,n])=>`<button type="button" role="tab" id="tab-${k}" aria-controls="tp" aria-selected="${P.tab===k}" tabindex="${P.tab===k?0:-1}" data-a="ptab" data-v="${k}" data-k="tab-${k}">${l} <span class="num">(${n})</span></button>`).join('')}</div><div id="tp" role="tabpanel" aria-labelledby="tab-${P.tab}">`;
+ if(P.tab==='visits')h+=pv.length?`<ul class="visits">${pv.map(a=>{const d=doc(a.did);return `<li class="visit"><div class="vh2"><span><b>${esc(dLong(a.day))}</b> <span class="sub">· ${fmtT(a.t)}</span><br>${dchip(d)} <span class="sub">· ${t('sp_'+d.sp)}</span></span><span class="row">${a.st==='noshow'?tag('noshow'):`<button type="button" class="btn ghost" data-a="print" data-id="${a.id}" data-k="pr-${a.id}">${ic('print')}${t('printThis')}</button>`}</span></div>
+  ${a.st==='done'?`<span class="lbl">${t('vNote')}</span><p>${esc(noteOf(a))}</p>${rxOf(a)?`<span class="lbl">${t('vRx')}</span><div class="rxt">${esc(rxOf(a))}</div>`:''}${a.sc?`<span class="lbl">${t('vScans')}</span><div class="thumbs" style="max-width:300px"><button type="button" class="thumb" data-a="scan" data-id="${a.id}" data-k="sv-${a.id}">${thumb(a.sc)}<span>${t('sc_'+a.sc)}</span></button></div>`:''}`:''}</li>`}).join('')}</ul>`:`<p class="empty">${t('noVisits')}</p>`;
+ else if(P.tab==='rx')h+=rxs.length?`<ul class="visits">${rxs.map(a=>`<li class="visit"><div class="vh2"><b>${esc(dYear(a.day))}</b>${dchip(doc(a.did))}</div><div class="rxt">${esc(rxOf(a))}</div></li>`).join('')}</ul>`:`<p class="empty">${t('noRx')}</p>`;
+ else h+=scs.length?`<div class="thumbs">${scs.map(a=>`<button type="button" class="thumb" data-a="scan" data-id="${a.id}" data-k="sc-${a.id}">${thumb(a.sc)}<span>${t('sc_'+a.sc)}<small>${esc(dYear(a.day))}</small></span></button>`).join('')}</div><p class="note" style="margin-top:10px">${t('sampleImg')}</p>`:`<p class="empty">${t('noScans')}</p>`;
+ return h+`</div></section>`;
+}
+function printVisit(id){
+ const a=S.ap.find(x=>x.id===id);if(!a)return;const p=pat(a.pid),d=doc(a.did),nx=nextAppt(p.id);
+ const el=document.getElementById('printArea');el.dir=lang==='ar'?'rtl':'ltr';
+ el.innerHTML=`<div class="pt"><div style="display:flex;gap:10px;align-items:center"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0f766e"/><path d="M6.5 21h6.2l3-7.2 5.2 13.4 3.1-6.2h9.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${t('brand')}</b><div>${ADDR[lang]}</div></div></div><div>${esc(dYear(TK))}</div></div>
+ <h2>${t('prT')}</h2><table><tr><td>${t('prPatient')}</td><td>${esc(pn(p))}${p.age!=null?' · '+t('age')(p.age):''}</td></tr><tr><td>${t('prFile')}</td><td>${p.id}</td></tr><tr><td>${t('prDate')}</td><td>${esc(dLong(a.day))} · ${fmtTp(a.t)}</td></tr><tr><td>${t('prDoc')}</td><td>${esc(dn(d))} · ${t('sp_'+d.sp)}</td></tr></table>
+ <div class="lb">${t('prNote')}</div><div class="box">${esc(noteOf(a))||'—'}</div><div class="lb">${t('prRx')}</div><div class="box">${esc(rxOf(a))||'—'}</div>
+ <div class="lb">${t('prNext')}</div><div class="box">${nx?esc(dLong(nx.day))+' · '+fmtTp(nx.t)+' · '+esc(dn(doc(nx.did))):t('noNext')}</div><div class="pf">${t('prFoot')}</div>`;
+ window.print();
+}
+
+/* ===== DOCTOR ===== */
+function pickDefault(list){return(list.find(a=>a.st==='with')||list.find(a=>a.st==='waiting')||list.find(a=>a.st==='booked')||list[0]||{}).id||null}
+function vDoc(){
+ const d=doc(DS.did);const list=S.ap.filter(a=>a.day===TK&&a.did===d.id&&live(a)).sort((x,y)=>x.t-y.t);
+ if(!DS.sel||!list.some(a=>a.id===DS.sel))DS.sel=pickDefault(list);
+ const picker=`<div class="dpick" role="group" aria-label="${lang==='ar'?'اختار الدكتور':'Choose a doctor'}">${DOCS.map(x=>`<button type="button" data-a="dpick" data-v="${x.id}" data-k="dp-${x.id}" aria-pressed="${x.id===d.id}">${av(dIni(x),x.sp)}<span><b>${esc(dn(x))}</b><small>${t('sp_'+x.sp)}</small></span></button>`).join('')}</div>`;
+ let h=ph(t('docT'),t('docP'))+picker;
+ if(!isOpen(TK))return h+`<div class="card empty">${t('closedDay')}</div>`+foot();
+ const ls=list.length?`<ul class="dlist">${list.map(a=>`<li><button type="button" class="dl st-${a.st}" data-a="dsel" data-id="${a.id}" data-k="ds-${a.id}" aria-current="${a.id===DS.sel}"><span class="num" style="min-width:64px;font-weight:700">${fmtT(a.t)}</span><span class="m"><b>${esc(pn(pat(a.pid)))}</b><small>${a.kind==='new'?t('kindNew'):t('kindRet')}</small></span>${tag(a.st)}</button></li>`).join('')}</ul>`:`<p class="empty">${t('nobody')}</p>`;
+ h+=`<div class="dgrid"><section class="card"><h2 style="margin-bottom:12px">${t('myDay')} <span class="sub num">(${list.length})</span></h2>${ls}</section>`;
+ const a=list.find(x=>x.id===DS.sel);
+ if(a){
+  const p=pat(a.pid);const prev=pastVisits(p.id).find(x=>x.st==='done'&&x.id!==a.id&&(x.day<a.day||(x.day===a.day&&x.t<a.t)));
+  const dr=DS.drafts[a.id]||(DS.drafts[a.id]={note:'',rx:'',fu:'0'});
+  const head=a.st==='with'?t('nowIn'):a.st==='waiting'||a.st==='booked'?(a.id===pickDefault(list)?t('nextPt'):t('selPt')):t('selPt');
+  const meta=[p.age!=null?t('age')(`<span class="num">${p.age}</span>`):'',p.g?t(p.g==='m'?'male':'female'):'',a.kind==='new'?t('kindNew'):t('kindRet'),`${t('fileNo')} <span class="num">${p.id}</span>`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+  h+=`<section class="card"><div class="ch2"><span class="sub" style="font-weight:700;color:var(--pri)">${head} · ${fmtT(a.t)}</span>${tag(a.st)}</div>
+  <div class="fhead">${av(pIni(p),null,'lg')}<div class="m"><h2 style="font-size:22px">${esc(pn(p))}</h2><div class="meta">${meta}</div></div>${a.st==='waiting'?`<button type="button" class="btn" data-a="callin" data-id="${a.id}" data-k="callin">${t('callIn')}</button>`:''}</div>
+  <div class="lastv"><b>${t('lastVisit')}</b>${prev?` · <span class="sub">${esc(dYear(prev.day))} · ${esc(dn(doc(prev.did)))}</span><div style="margin-top:4px">${esc(noteOf(prev))}</div>`:`<div class="sub" style="margin-top:4px">${t('firstTime')}</div>`}</div>`;
+  if(a.st==='done'){h+=`<p class="okbox">${t('visitDone')}</p><span class="lbl note" style="display:block;margin-top:14px;font-weight:600">${t('noteL')}</span><p>${esc(noteOf(a))}</p>${rxOf(a)?`<span class="note" style="display:block;margin-top:10px;font-weight:600">${t('rxL')}</span><div class="rxt">${esc(rxOf(a))}</div>`:''}<div class="row" style="margin-top:14px"><button type="button" class="btn ghost" data-a="print" data-id="${a.id}" data-k="dprint">${ic('print')}${t('print')}</button></div>`}
+  else if(a.st==='noshow')h+=`<p class="warnbox">${t('noShowBox')}</p>`;
+  else{
+   const tp=TPL[d.sp];const chips=(ks,f)=>`<div class="tpls" role="group" aria-label="${t('tplL')}"><span class="tl">${t('tplL')}</span>${ks.map(k=>`<button type="button" data-a="tpl" data-v="${k}" data-f2="${f}" data-k="tp-${f}-${k}">${esc(TX[k][lang==='ar'?'la':'le'])}</button>`).join('')}</div>`;
+   h+=(a.st==='booked'?`<p class="infobox">${t('notArrived')}</p>`:'')+`<label class="fld" style="margin-top:14px"><span>${t('noteL')}</span><textarea id="dnote" data-f="dnote" data-k="dnote">${esc(dr.note)}</textarea></label>${chips(tp.n.concat('nf'),'note')}
+   <label class="fld"><span>${t('rxL')}</span><textarea id="drx" data-f="drx" data-k="drx">${esc(dr.rx)}</textarea></label>${chips(tp.r.concat('rn'),'rx')}
+   <label class="fld" style="max-width:280px"><span>${t('fu')}</span><select id="dfu" data-f="dfu" data-k="dfu">${['0','7','14','30'].map(v=>`<option value="${v}"${dr.fu===v?' selected':''}>${t('fu'+v)}</option>`).join('')}</select></label>
+   <button type="button" class="btn lg" data-a="ddone" data-id="${a.id}" data-k="ddone"${a.st==='booked'?' disabled':''}>${ic('check')}${t('markDone')}</button>`;
+  }
+  h+=`</section>`;
+ }
+ return h+`</div>`+foot();
+}
+
+/* ===== REPORTS ===== */
+function vRep(){
+ const R0=addDays(TK,-20);const inR=a=>a.day>=R0&&a.day<=TK&&live(a);
+ const past=S.ap.filter(inR);const done=past.filter(a=>a.st==='done');const ns=past.filter(a=>a.st==='noshow');
+ const inc=done.reduce((s,a)=>s+(a.pay?a.pay.a:0),0);const nsr=done.length+ns.length?Math.round(ns.length*100/(done.length+ns.length)):0;
+ const nw=past.filter(a=>a.kind==='new').length,rt=past.length-nw;const nwp=past.length?Math.round(nw*100/past.length):0;
+ let h=ph(t('repT'),t('repP'));
+ h+=`<div class="kpis"><div class="kpi"><small>${t('kVisits')}</small><b class="num">${done.length}</b></div><div class="kpi"><small>${t('kIncome')}</small><b>${egp(inc)}</b></div><div class="kpi k-noshow"><small>${t('kNoshow')}</small><b class="num">${nsr}%</b></div><div class="kpi"><small>${t('kNew')}</small><b class="num">${nw}</b><small>${t('ofAll')(nwp)}</small></div></div>`;
+ // weeks
+ const ws=k=>{const x=D(k);x.setDate(x.getDate()-((x.getDay()+1)%7));return key(x)};
+ const weeks=[];for(let w=ws(R0);w<=addDays(TK,13);w=addDays(w,7))weeks.push(w);
+ const wc=weeks.map(w=>S.ap.filter(a=>live(a)&&a.day>=w&&a.day<addDays(w,7)).length);
+ const mx=Math.max(1,...wc),cw=ws(TK);const n=weeks.length,W=560,H=230,bw=Math.min(64,(W-40)/n-18),gap=(W-40)/n;
+ let bars='';weeks.forEach((w,i)=>{const x=20+(lang==='ar'?n-1-i:i)*gap+(gap-bw)/2,hh=Math.round((H-70)*wc[i]/mx),y=H-40-hh;const fut=w>cw;
+  bars+=`<rect x="${x}" y="${y}" width="${bw}" height="${hh}" rx="8" style="fill:var(--pri)" opacity="${fut?.35:w===cw?1:.78}"/><text x="${x+bw/2}" y="${y-8}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">${wc[i]}</text><text x="${x+bw/2}" y="${H-18}" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${esc(w===cw?t('thisW'):dShort(w))}</text>`});
+ const wlab=weeks.map((w,i)=>`${dShort(w)}: ${wc[i]}`).join(', ');
+ h+=`<div class="rgrid"><section class="card span bar"><div class="ch2"><h2>${t('chWeek')}</h2><span class="note">${t('chWeekN')}</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('chWeek')+': '+wlab)}"><line x1="10" x2="${W-10}" y1="${H-40}" y2="${H-40}" style="stroke:var(--line)"/>${bars}</svg></section>`;
+ // income per doctor
+ const id=DOCS.map(d=>{const v=done.filter(a=>a.did===d.id);return{d,a:v.reduce((s,a)=>s+(a.pay?a.pay.a:0),0),n:v.length}});const im=Math.max(1,...id.map(x=>x.a));
+ h+=`<section class="card"><h2 style="margin-bottom:16px">${t('chInc')}</h2><div class="hb">${id.map(x=>`<div class="r"><span>${dchip(x.d)}</span><span class="tr" role="img" aria-label="${esc(dn(x.d)+': '+egpP(x.a))}"><i style="width:${Math.round(x.a*100/im)}%;--c:var(--c-${x.d.sp})"></i></span><span style="text-align:end"><b>${egp(x.a)}</b><br><span class="note">${t('visitsN')(x.n)}</span></span></div>`).join('')}</div></section>`;
+ // noshow per doctor
+ const nd=DOCS.map(d=>{const dd=past.filter(a=>a.did===d.id&&(a.st==='done'||a.st==='noshow'));const k=dd.filter(a=>a.st==='noshow').length;return{d,r:dd.length?Math.round(k*100/dd.length):0,k}});const nm=Math.max(10,...nd.map(x=>x.r));
+ h+=`<section class="card"><div class="ch2"><h2>${t('chNo')}</h2><span class="big num" style="font-size:28px;color:var(--red)">${nsr}%</span></div><div class="hb">${nd.map(x=>`<div class="r"><span>${dchip(x.d)}</span><span class="tr" role="img" aria-label="${esc(dn(x.d)+': '+x.r+'%')}"><i style="width:${Math.round(x.r*100/nm)}%;--c:var(--red)"></i></span><b class="num">${x.r}%</b></div>`).join('')}</div></section>`;
+ // heatmap
+ const DW=[6,0,1,2,3,4],HR=[];for(let i=10;i<21;i++)HR.push(i);
+ const cnt={};let hm=1;past.forEach(a=>{const k2=dow(a.day)+'-'+Math.floor(a.t/60);cnt[k2]=(cnt[k2]||0)+1;hm=Math.max(hm,cnt[k2])});
+ const wdn=w=>{let k=TK;while(dow(k)!==w)k=addDays(k,1);return dl(k,{weekday:'short'})};
+ const hl=hh=>lang==='ar'?`${hh%12||12}${hh<12?'ص':'م'}`:`${hh%12||12}${hh<12?'a':'p'}`;
+ h+=`<section class="card"><div class="ch2"><h2>${t('chHeat')}</h2></div><p class="note" style="margin-bottom:10px">${t('chHeatN')}</p><div class="heat"><table><thead><tr><th scope="col"><span class="vh">${lang==='ar'?'اليوم':'Day'}</span></th>${HR.map(x=>`<th scope="col">${hl(x)}</th>`).join('')}</tr></thead><tbody>${DW.map(w=>`<tr><th scope="row">${esc(wdn(w))}</th>${HR.map(x=>{const v=cnt[w+'-'+x]||0,p=v/hm;return `<td style="background:color-mix(in srgb,var(--pri) ${Math.round(8+p*82)}%,var(--mint2));color:${p>.5?'var(--on-pri)':'var(--ink)'}" title="${esc(wdn(w)+' '+hl(x)+': '+v)}">${v||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="scale">${t('fewer')}${[10,35,60,90].map(p=>`<i style="background:color-mix(in srgb,var(--pri) ${p}%,var(--mint2))"></i>`).join('')}${t('more')}</div></section>`;
+ // new vs returning
+ const tot=nw+rt||1,C=2*Math.PI*52,f=nw/tot;
+ h+=`<section class="card"><h2 style="margin-bottom:14px">${t('chNR')}</h2><div class="donut"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(t('newP')+' '+nw+', '+t('retP')+' '+rt)}"><circle cx="70" cy="70" r="52" fill="none" style="stroke:var(--mint)" stroke-width="20"/><circle cx="70" cy="70" r="52" fill="none" style="stroke:var(--pri)" stroke-width="20" stroke-dasharray="${(C*(1-f)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" style="stroke:var(--c-kids)" stroke-width="20" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C*(1-f)).toFixed(1)}" transform="rotate(-90 70 70)"/><text x="70" y="68" text-anchor="middle" font-size="24" font-weight="800" style="fill:var(--ink)">${past.length}</text><text x="70" y="88" text-anchor="middle" font-size="11" style="fill:var(--mute)">${lang==='ar'?'زيارة':'visits'}</text></svg><div class="lg2"><span><i style="background:var(--pri)"></i>${t('retP')}: <b class="num">${rt}</b> <span class="sub num">(${100-nwp}%)</span></span><span><i style="background:var(--c-kids)"></i>${t('newP')}: <b class="num">${nw}</b> <span class="sub num">(${nwp}%)</span></span></div></div></section></div>`;
+ return h+foot();
+}
+
+/* ===== dialogs ===== */
+const dlg=document.getElementById('dlg');
+function openDlg(html){dlg.innerHTML=`<div class="dlg">${html}</div>`;if(!dlg.open)dlg.showModal();const f=dlg.querySelector('[autofocus]')||dlg.querySelector('input,select,button');if(f)f.focus()}
+function closeDlg(){if(dlg.open)dlg.close()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+const dHead=title=>`<div class="dh"><h2 id="dlgT">${title}</h2><button type="button" class="ib" data-a="close" aria-label="${t('close')}">${ic('x')}</button></div>`;
+function apptDlg(id){
+ const a=S.ap.find(x=>x.id===id);if(!a)return;const p=pat(a.pid),d=doc(a.did);const isT=a.day===TK;
+ openDlg(dHead(t('dT'))+`<dl><dt>${t('dPatient')}</dt><dd>${esc(pn(p))}</dd><dt>${t('dPhone')}</dt><dd>${fmtPh(p.ph)}</dd><dt>${t('dDoc')}</dt><dd>${esc(dn(d))} · ${t('sp_'+d.sp)}</dd><dt>${t('dWhen')}</dt><dd>${esc(dLong(a.day))} · ${fmtT(a.t)}</dd><dt>${t('dCode')}</dt><dd class="num">${a.code}</dd><dt>${t('dKind')}</dt><dd>${a.kind==='new'?t('kindNew'):t('kindRet')}</dd><dt>${t('dSrc')}</dt><dd>${t('src_'+a.src)}</dd><dt>${t('dStatus')}</dt><dd>${tag(a.st)}</dd><dt>${t('dPay')}</dt><dd>${a.pay?egp(a.pay.a)+' · '+t(a.pay.m):t('notPaid')}</dd></dl>
+ ${isT?`<fieldset><legend>${t('setSt')}</legend><div class="seg">${['booked','waiting','with','done','noshow'].map(s=>`<label><input type="radio" name="dst" value="${s}" data-a2="setst" data-id="${a.id}"${a.st===s?' checked':''}><span>${t('st_'+s)}</span></label>`).join('')}</div></fieldset>`:''}
+ <div class="row">${isT&&a.st!=='noshow'&&!a.pay&&(a.st==='done'||a.st==='with')?`<button type="button" class="btn" data-a="payopen" data-id="${a.id}">${t('recPay')}</button>`:''}<button type="button" class="btn ghost" data-a="openfile" data-id="${p.id}">${t('openFile')}</button>${a.st==='booked'&&diff(a.day)>=0?`<button type="button" class="btn warn" data-a="cancel" data-id="${a.id}">${t('cancelA')}</button>`:''}</div>`);
+}
+function payDlg(id){
+ const a=S.ap.find(x=>x.id===id);if(!a)return;const d=doc(a.did),p=pat(a.pid);
+ openDlg(dHead(t('recPay'))+`<p class="sub" style="margin-bottom:14px">${esc(pn(p))} · ${esc(dn(d))}</p><label class="fld"><span>${t('amount')}</span><input id="pamt" type="number" inputmode="numeric" min="0" step="50" value="${d.fee}" dir="ltr" autofocus></label><fieldset><legend>${t('method')}</legend><div class="seg">${['cash','instapay','card'].map((m,i)=>`<label><input type="radio" name="pm" value="${m}"${i===0?' checked':''}><span>${t(m)}</span></label>`).join('')}</div></fieldset><button type="button" class="btn lg wide" data-a="paysave" data-id="${a.id}">${ic('check')}${t('savePay')}</button>`);
+}
+function walkDlg(){
+ const opts=did=>{const cn=clinicNow();let f=freeSlots(did,TK).filter(m=>m>=Math.floor(cn/30)*30-30);if(!f.length)f=slotsOf(doc(did)).filter(m=>!taken(did,TK,m));return f};
+ const draw=did=>{const f=opts(did);return f.length?`<select id="wt" data-k="wt">${f.map(m=>`<option value="${m}">${fmtTp(m)}</option>`).join('')}</select>`:`<p class="warnbox">${t('wiNone')}</p>`};
+ openDlg(dHead(t('wiT'))+`<p class="sub" style="margin-bottom:14px">${t('wiNote')}</p><label class="fld"><span>${t('wiName')}</span><input id="wn" autocomplete="off" autofocus></label><label class="fld"><span>${t('wiPhone')}</span><input id="wp" type="tel" inputmode="numeric" dir="ltr" placeholder="01000000000" aria-describedby="wpE"><div class="err" id="wpE" hidden>${t('errPhone')}</div></label><label class="fld"><span>${t('wiDoc')}</span><select id="wd">${DOCS.map(d=>`<option value="${d.id}">${esc(dn(d))} · ${t('sp_'+d.sp)}</option>`).join('')}</select></label><label class="fld"><span>${t('wiTime')}</span><span id="wts" style="display:block;font-weight:400">${draw('d1')}</span></label><div class="err" id="wnE" hidden style="color:var(--red);margin-bottom:10px">${t('errName')}</div><button type="button" class="btn lg wide" data-a="wiadd">${ic('plus')}${t('wiAdd')}</button>`);
+ dlg.querySelector('#wd').onchange=e=>{dlg.querySelector('#wts').innerHTML=draw(e.target.value)};
+}
+function scanDlg(id){const a=S.ap.find(x=>x.id===id);if(!a)return;openDlg(dHead(t('sc_'+a.sc))+`<div class="bigsvg">${thumb(a.sc,1)}</div><p class="sub" style="margin-top:10px">${esc(pn(pat(a.pid)))} · ${esc(dYear(a.day))} · ${esc(dn(doc(a.did)))}</p><p class="note" style="margin-top:4px">${t('sampleImg')}</p>`)}
+
+/* ===== actions ===== */
+const byId=id=>S.ap.find(x=>x.id===id);
+function setSt(a,st){a.st=st;if(st==='waiting'&&!a.ci)a.ci=nowMin();if(st==='booked'){delete a.ci}if(st==='done'&&!a.nk&&a.note==null){a.note=(DS.drafts[a.id]&&DS.drafts[a.id].note.trim())||tx('nf')}}
+const ACT={
+ sp:v=>{B.sp=v;const ds=DOCS.filter(d=>d.sp===v);B.did=ds.length===1?ds[0].id:null;B.t=null;B.day=null;if(B.did){const nf=nextFree(B.did);B.day=nf?nf.day:null}render();scrollTo2('st3')},
+ doc:v=>{B.did=v;const nf=nextFree(v);B.day=nf?nf.day:null;B.t=null;render()},
+ day:v=>{B.day=v;B.t=null;render()},
+ time:v=>{B.t=+v;render();scrollTo2('st4')},
+ confirm:()=>{const ph0=normPh(B.phone);if(!B.name.trim()||!phOK(ph0)){B.tried=true;render();const el=document.querySelector('[aria-invalid=true]');if(el)el.focus();return}
+  if(!canBook(B.did,B.day,B.t)){B.t=null;render();return}
+  const p=findOrAddPatient(B.name.trim(),ph0);const a=newAppt({pid:p.id,did:B.did,day:B.day,t:B.t,st:'booked',src:'online'});save();B.doneId=a.id;render();focusH1()},
+ copy:()=>{const a=byId(B.doneId);if(!a)return;const txt=waText(a);const ok=()=>{const b=document.getElementById('copyBtn');if(b){b.querySelector('span').textContent=t('copied');setTimeout(()=>{const b2=document.getElementById('copyBtn');if(b2)b2.querySelector('span').textContent=t('copy')},2000)}toast(t('copied'))};
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();r?ok():toast(t('copyFail'))};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb()}catch(e){fb()}},
+ seeRec:()=>{const a=byId(B.doneId);if(a){R.day=a.day;R.hl=a.id;R.flt='all';R.scrolled=false}go('reception')},
+ again:()=>{B={sp:null,did:null,day:null,t:null,name:'',phone:'',kind:'new',tried:false,doneId:null};render();focusH1()},
+ rday:v=>{R.day=+v===0?TK:addDays(R.day,+v);R.hl=null;R.scrolled=false;render()},
+ flt:v=>{R.flt=v;render()},
+ checkin:(v,id)=>{setSt(byId(id),'waiting');save();render()},
+ noshow:(v,id)=>{setSt(byId(id),'noshow');save();render()},
+ undo:(v,id)=>{setSt(byId(id),'booked');save();render()},
+ sendin:(v,id)=>{const a=byId(id);S.ap.forEach(x=>{if(x!==a&&x.day===TK&&x.did===a.did&&x.st==='with')setSt(x,'done')});setSt(a,'with');save();render()},
+ payopen:(v,id)=>payDlg(id),
+ paysave:(v,id)=>{const a=byId(id);const amt=Math.max(0,Math.round(+dlg.querySelector('#pamt').value||0));const m=(dlg.querySelector('input[name=pm]:checked')||{}).value||'cash';if(a.st!=='done')setSt(a,'done');a.pay={m,a:amt,at:nowMin()};save();closeDlg();render();toast(t('paidToast')(pn(pat(a.pid)),egpP(amt)))},
+ appt:(v,id)=>apptDlg(id),
+ cancel:(v,id)=>{const a=byId(id);a.st='cancel';save();closeDlg();render();toast(t('cancelled'))},
+ openfile:(v,id)=>{P.open=id;P.tab='visits';P.q='';closeDlg();go('patients')},
+ walkin:()=>walkDlg(),
+ wiadd:()=>{const n=dlg.querySelector('#wn').value.trim(),ph0=normPh(dlg.querySelector('#wp').value),did=dlg.querySelector('#wd').value,ts=dlg.querySelector('#wt');
+  const eN=!n,eP=ph0&&!phOK(ph0);dlg.querySelector('#wnE').hidden=!eN;dlg.querySelector('#wpE').hidden=!eP;dlg.querySelector('#wp').setAttribute('aria-invalid',eP?'true':'false');
+  if(eN){dlg.querySelector('#wn').focus();return}if(eP){dlg.querySelector('#wp').focus();return}if(!ts)return;
+  const p=findOrAddPatient(n,ph0);const a=newAppt({pid:p.id,did,day:TK,t:+ts.value,st:'waiting',src:'walkin',ci:nowMin()});save();closeDlg();R.day=TK;R.hl=a.id;R.flt='all';render();toast(t('wiAdded')(pn(p)))},
+ close:()=>closeDlg(),
+ reset:()=>{doReset();focusH1()},
+ popen:(v,id)=>{P.open=id;P.tab='visits';render();if(!wide()){window.scrollTo(0,0);const h=document.getElementById('fileT');if(h)h.focus()}},
+ pback:()=>{const id=P.open;P.open=null;render();const b=document.querySelector(`[data-k="pp-${id}"]`);if(b)b.focus()},
+ ptab:v=>{P.tab=v;render()},
+ print:(v,id)=>{if(id)printVisit(id)},
+ scan:(v,id)=>scanDlg(id),
+ bookfor:(v,id)=>{const p=pat(id);B={sp:null,did:null,day:null,t:null,name:pn(p),phone:p.ph,kind:'ret',tried:false,doneId:null};go('book')},
+ dpick:v=>{DS.did=v;DS.sel=null;render()},
+ dsel:(v,id)=>{DS.sel=id;render()},
+ callin:(v,id)=>{ACT.sendin(v,id);toast(t('called')(pn(pat(byId(id).pid))))},
+ tpl:(v,id,el)=>{const f=el.dataset.f2,ta=document.getElementById(f==='note'?'dnote':'drx');if(!ta)return;const s=tx(v);const st=ta.selectionStart!=null&&document.activeElement===ta?ta.selectionStart:ta.value.length;const before=ta.value.slice(0,st),after=ta.value.slice(st);const sep=before&&!before.endsWith('\n')?'\n':'';ta.value=before+sep+s+after;const dr=DS.drafts[DS.sel];if(dr)dr[f==='note'?'note':'rx']=ta.value;ta.focus();const p=(before+sep+s).length;ta.setSelectionRange(p,p)},
+ ddone:(v,id)=>{const a=byId(id),dr=DS.drafts[id]||{note:'',rx:'',fu:'0'};a.note=dr.note.trim()||tx('nf');a.rx=dr.rx.trim();delete a.nk;delete a.rk;a.st='done';a.end=nowMin();
+  let msg=t('doneToast')(pn(pat(a.pid)));const fu=+dr.fu;
+  if(fu){let k=addDays(TK,fu),slot=null;for(let i=0;i<14&&slot==null;i++,k=addDays(k,1)){if(!isOpen(k))continue;const f=freeSlots(a.did,k);if(f.length)slot=f.includes(a.t)?a.t:f.reduce((b,m)=>Math.abs(m-a.t)<Math.abs(b-a.t)?m:b,f[0]);if(slot!=null){newAppt({pid:a.pid,did:a.did,day:k,t:slot,st:'booked',src:'clinic'});msg+=' '+t('fuToast')(dMed(k)+' '+fmtTp(slot))}}}
+  delete DS.drafts[id];save();DS.sel=null;render();toast(msg)}
+};
+function scrollTo2(id){const el=document.getElementById(id);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function focusH1(){const h=document.getElementById('h1');if(h){h.focus({preventScroll:true});window.scrollTo(0,0)}}
+function handle(e){const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f){e.preventDefault&&el.tagName!=='A'&&e.preventDefault();f(el.dataset.v,el.dataset.id,el)}}
+const view=document.getElementById('view');
+view.addEventListener('click',handle);dlg.addEventListener('click',handle);
+dlg.addEventListener('change',e=>{const el=e.target;if(el.dataset.a2==='setst'){const a=byId(el.dataset.id);if(el.value==='with')ACT.sendin(null,a.id);else{setSt(a,el.value);save();render()}if(el.value==='done'&&!a.pay)payDlg(a.id);else apptDlg(a.id)}});
+view.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!f)return;
+ if(f==='bname'){B.name=el.value;if(B.tried)render()}
+ else if(f==='bphone'){const sig=x=>{const q=normPh(x),fd=phOK(q)?S.pts.find(p=>p.ph===q):null;return [q.length>=11,phOK(q),fd?fd.id:''].join()};const o=sig(B.phone);B.phone=el.value;if(B.tried||sig(B.phone)!==o)render()}
+ else if(f==='pq'){P.q=el.value;if(!wide())P.open=null;render()}
+ else if(f==='dnote'||f==='drx'){const dr=DS.drafts[DS.sel];if(dr)dr[f==='dnote'?'note':'rx']=el.value}});
+view.addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(f==='bkind'){B.kind=el.value;render()}else if(f==='dfu'){const dr=DS.drafts[DS.sel];if(dr)dr.fu=el.value}});
+view.addEventListener('keydown',e=>{const el=e.target;if(el.getAttribute('role')==='tab'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const ks=['visits','rx','scans'];let i=ks.indexOf(P.tab);const fwd=(e.key==='ArrowRight')!==(lang==='ar');i=(i+(fwd?1:2))%3;P.tab=ks[i];render();const nt=view.querySelector('[data-k="tab-'+P.tab+'"]');if(nt)nt.focus();e.preventDefault()}});
+
+/* ===== render & route ===== */
+function render(){
+ const ae=document.activeElement,k=ae&&view.contains(ae)&&ae.dataset?ae.dataset.k:null;let ss=null,se=null;try{if(k&&ae.selectionStart!=null){ss=ae.selectionStart;se=ae.selectionEnd}}catch(e){}
+ const fn={book:vBook,reception:vRec,patients:vPat,doctor:vDoc,reports:vRep}[cur];
+ view.innerHTML=fn();
+ if(k){const el=view.querySelector(`[data-k="${CSS.escape(k)}"]`);if(el){el.focus({preventScroll:true});if(ss!=null&&el.setSelectionRange)try{el.setSelectionRange(ss,se)}catch(e){}}}
+ if(cur==='reception'){const w=document.getElementById('calwrap');if(w&&!R.scrolled){R.scrolled=true;const tg=R.hl?document.getElementById('c-'+R.hl):document.getElementById('calNow');if(tg)w.scrollTop=Math.max(0,tg.offsetTop-110);if(R.hl){const q=document.getElementById('q-'+R.hl);if(q&&q.scrollIntoView)setTimeout(()=>q.scrollIntoView({block:'center'}),60)}}}
+}
+function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+function route(first){
+ const h=location.hash.slice(1);cur=VIEWS.includes(h)?h:'book';
+ if(cur!=='reception')R.hl=null;
+ shell();render();
+ if(!first){window.scrollTo(0,0);if(!(cur==='reception'&&R.hl))focusH1()}
+}
+window.addEventListener('hashchange',()=>route(false));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',shell);
+route(true);
+}
+</script>
+</body>
+</html>
