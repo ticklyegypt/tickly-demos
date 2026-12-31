@@ -319,6 +319,6 @@ load(); applyLang();
   let seen = false, typing = false;
   const sync = () => bar.classList.toggle('away', seen || typing);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); sync(); }, {rootMargin: '0px 0px -30% 0px'}).observe(form);
-  document.addEventListener('focusin', e => { typing = !!(e.target.closest && e.target.closest('input,textarea,select')); sync(); });
+  document.addEventListener('focusin', e => { typing = !!(e.target.closest && e.target.closest('input:not([type=checkbox]):not([type=radio]),textarea,select')); sync(); });
   document.addEventListener('focusout', () => { typing = false; setTimeout(sync, 60); });
 })();
