@@ -6,24 +6,22 @@
 <title>Level 27</title>
 <meta name="claude:search" content="Level 27 is a personal life planner for 2027 played like a game. You keep one main thing a day, log training, sleep, water, money left and prayer times, and a player card with five stats and an olive tree grow as you keep your days. It has a spending freeze, savings goals, a vision board wallpaper, a weekly review, a monthly receipt and a printable A4 daily paper. Similar to a gamified habit tracker, daily planner and budget tracker in one.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0d1511">
+<meta name="theme-color" content="#2563eb">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#eef2ea,#0d1511);--bg2:light-dark(#ffffff,#15201a);--bg3:light-dark(#e2e9dd,#1d2b23);
---ink:light-dark(#122018,#eaf2ec);--mute:light-dark(#4d5e53,#9fb3a6);--line:light-dark(#cdd8c8,#2a3b31);
---olive:light-dark(#5d7a1f,#a9c94a);
---body:light-dark(#2f8f2f,#7be36a);--money:light-dark(#a07400,#f4c44e);--faith:light-dark(#0f8a8a,#45d6d0);--mind:light-dark(#6a4fd6,#b39cff);--career:light-dark(#c2560e,#ff9a4d);
---ok:light-dark(#2f8f2f,#7be36a);--warn:light-dark(#b45309,#ffb35c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#f2f5fb;--bg2:#ffffff;--bg3:#eaf0f9;--ink:#0b1b33;--mute:#5a6a83;--line:#e2e8f2;
+--olive:#2563eb;--blue:#0ea5e9;--glass:#ffffff;--gline:#e2e8f2;
+--body:#0f9d6e;--money:#d97706;--faith:#4f46e5;--mind:#7c3aed;--career:#ea580c;--ok:#0f9d6e;--warn:#c2410c}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3,.disp{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;margin:0}
+h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0}
 h2{font-size:22px;margin:0 0 10px}h3{font-size:17px;margin:0 0 8px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--bg3);font-weight:600}
@@ -37,7 +35,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.brand{font-family:"Chakra Petch";font-weight:700;font-size:22px;letter-spacing:.5px}
+.brand{font-family:"Plus Jakarta Sans";font-weight:700;font-size:22px;letter-spacing:.5px}
 .brand b{color:var(--olive)}
 .lvl{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 .lvl .bar{width:90px;height:8px;border-radius:9px;background:var(--bg3);overflow:hidden}
@@ -51,10 +49,10 @@ nav.tabs button[aria-current=page]{color:var(--olive)}
 .grow{flex:1}
 .mute{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px}
 .hero{padding:18px 0 4px}
-.hero .day{font-family:"Chakra Petch";font-size:34px;font-weight:700}
+.hero .day{font-family:"Plus Jakarta Sans";font-size:34px;font-weight:700}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;background:var(--bg3)}
 .main{border:2px solid var(--olive);background:linear-gradient(135deg,color-mix(in srgb,var(--olive) 14%,var(--bg2)),var(--bg2))}
-.main .t{font-family:"Chakra Petch";font-size:26px;font-weight:600}
+.main .t{font-family:"Plus Jakarta Sans";font-size:26px;font-weight:600}
 .task{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .task:last-child{border-bottom:0}
 .tick{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid var(--olive);background:transparent;min-height:0;padding:0;display:grid;place-items:center}
@@ -68,7 +66,7 @@ nav.tabs button[aria-current=page]{color:var(--olive)}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mini .card{margin:0;padding:12px}
 .mini .k{font-size:13px;color:var(--mute)}
-.mini .v{font-family:"Chakra Petch";font-size:22px;font-weight:700}
+.mini .v{font-family:"Plus Jakarta Sans";font-size:22px;font-weight:700}
 .banner{border-radius:16px;padding:14px 16px;margin:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--olive) 22%,var(--bg2));border:1px solid var(--olive)}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots button{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--faith);background:transparent}
@@ -85,10 +83,10 @@ nav.tabs button[aria-current=page]{color:var(--olive)}
 .stat{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
 .pcard{position:relative;max-width:340px;margin:10px auto;aspect-ratio:3/4.1;border-radius:22px 22px 60px 60px;padding:22px 22px 30px;color:#1b1500;background:linear-gradient(160deg,#f7e08a,#d9a930 55%,#b7861c);box-shadow:0 10px 30px #0006;overflow:hidden}
 .pcard:before{content:"";position:absolute;inset:8px;border:2px solid #fff6;border-radius:16px 16px 52px 52px;pointer-events:none}
-.pcard .ov{font-family:"Chakra Petch";font-size:64px;font-weight:700;line-height:1}
-.pcard .pos{font-family:"Chakra Petch";font-weight:700;font-size:16px}
-.pcard .nm{font-family:"Chakra Petch";font-weight:700;font-size:24px;text-align:center;margin:12px 0 8px;border-bottom:2px solid #0003;padding-bottom:6px}
-.pcard .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-family:"Chakra Petch";font-size:19px;font-weight:700}
+.pcard .ov{font-family:"Plus Jakarta Sans";font-size:64px;font-weight:700;line-height:1}
+.pcard .pos{font-family:"Plus Jakarta Sans";font-weight:700;font-size:16px}
+.pcard .nm{font-family:"Plus Jakarta Sans";font-weight:700;font-size:24px;text-align:center;margin:12px 0 8px;border-bottom:2px solid #0003;padding-bottom:6px}
+.pcard .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-family:"Plus Jakarta Sans";font-size:19px;font-weight:700}
 .pcard .st span{display:flex;gap:8px}
 .pcard .st span em{font-style:normal;font-weight:500;opacity:.75}
 .pcard .em{position:absolute;inset-inline-end:22px;top:24px;width:96px;height:96px}
@@ -114,6 +112,71 @@ table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:6px 4px
 .offline{background:color-mix(in srgb,var(--warn) 25%,var(--bg2));border:1px solid var(--warn);border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .day{font-size:28px}.main .t{font-size:22px}}
+
+/* Clean fitness-dashboard look: white cards, blue, big numbers */
+body{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+header.top{background:rgba(242,245,251,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0}
+.brand{font-family:"Plus Jakarta Sans";font-weight:800;letter-spacing:-.02em}.brand b{color:var(--olive)}
+.lvl .bar{background:#dde6f5}.lvl .bar i{background:var(--olive)}
+.card{background:#fff;border:1px solid #e8edf6;border-radius:24px;padding:18px;box-shadow:0 12px 28px -20px rgba(20,50,110,.35)}
+button{background:var(--bg3);border:0;border-radius:14px;color:var(--ink);transition:background .15s ease,transform .15s ease}
+button:hover{background:#dfe8f7}button:active{transform:scale(.98)}
+button.pri{background:var(--olive);color:#fff;box-shadow:0 8px 18px -10px var(--olive)}button.pri:hover{background:#1d4fd7}
+button.ghost{background:transparent;border:1px solid var(--line)}
+input,select,textarea{background:#f6f8fc;border:1px solid var(--line);border-radius:14px}
+nav.tabs{inset-inline:12px;bottom:12px;max-width:620px;margin:0 auto;border-radius:24px;background:#fff;border:1px solid #e3e9f3;box-shadow:0 14px 34px -14px rgba(20,50,110,.35);padding:6px;padding-bottom:6px}
+nav.tabs button{background:none;min-height:56px;border-radius:18px}nav.tabs button:hover{background:#f1f5fc}
+nav.tabs button[aria-current=page]{color:#fff;background:var(--olive)}
+body{padding-bottom:104px}
+.fab{bottom:92px;background:var(--olive);color:#fff;box-shadow:0 12px 26px -8px var(--olive)}
+.hero{position:relative;display:flex;align-items:center;gap:16px;margin:16px 0 14px;padding:22px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#2563eb,#1e40af 55%,#0ea5e9);box-shadow:0 18px 40px -22px #1e40af}
+.hero>.hx{flex:1}.hero .mute{color:#dbe7ff}
+.hero .day{font-size:32px;font-weight:800;letter-spacing:-.03em}
+.hero .chip{background:rgba(255,255,255,.18);color:#fff}.hero .chip[style]{color:#d1fae5!important}
+.hero button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}.hero button:hover{background:rgba(255,255,255,.26)}
+.orb{flex:none;width:112px;height:112px;position:relative;display:grid;place-items:center}
+.orb i{display:none}.orb svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.orb b{position:relative;font-family:"Plus Jakarta Sans";font-size:13px;font-weight:700;text-align:center;line-height:1.1;color:#fff}.orb b span{display:block;font-size:30px;font-weight:800}
+.chip{background:var(--bg3)}
+.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.mini .card{padding:16px;border-radius:22px}.mini .k{font-size:13px;font-weight:600;color:var(--mute)}
+.mini .v{font-family:"Plus Jakarta Sans";font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.main{background:#eef4ff;border:2px solid #c7d8fb}.main .t{font-family:"Plus Jakarta Sans";font-weight:700}
+.banner{background:#eef4ff;border:1px solid #c7d8fb;border-radius:20px}
+.tick{border-radius:50%;border-color:var(--olive)}.tick.on{background:var(--olive);color:#fff}
+.pr button{background:#f3f6fc;border:1px solid #e4ebf6}.pr button.next{outline:2px solid var(--olive)}.pr button.on{background:#e0e7ff;color:#3730a3}
+.dots button{border-color:var(--blue)}.dots button.on{background:var(--blue)}
+.seg{background:var(--bg3)}.seg button{background:transparent}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px -2px rgba(20,50,110,.3)}
+.yn button[aria-pressed=true]{background:var(--olive);color:#fff}
+.sheet{background:rgba(11,27,51,.45)}.sheet .in{background:#fff}
+.pcard{color:#fff;background:linear-gradient(155deg,#3b82f6,#1e3a8a 60%,#0ea5e9);box-shadow:0 20px 44px -20px #1e40af}
+.pcard:before{border-color:rgba(255,255,255,.3)}.pcard .nm{border-bottom-color:rgba(255,255,255,.3)}
+.cdown .disp{font-size:34px!important;font-weight:800}
+.toast{background:#0b1b33;color:#fff;border-radius:16px}
+.offline{background:#fff7ed;border-color:#fdba74}
+.breath{background:radial-gradient(circle,rgba(37,99,235,.55),rgba(14,165,233,.2) 55%,transparent 72%)}
+@media(max-width:520px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.mini .v{font-size:26px}.pr{gap:4px}.pr button{padding:2px;font-size:11px}.pr button b{font-size:13px}.orb{width:92px;height:92px}.orb b span{font-size:24px}.hero{padding:18px}.hero .day{font-size:25px}}
+
+/* Computer layout: side menu and a two-column dashboard */
+@media(min-width:1000px){
+ body{padding-bottom:32px}
+ header.top .wrap{max-width:none;padding:0 28px}
+ nav.tabs{top:72px;bottom:auto;inset-inline:auto;left:20px;width:220px;max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:24px}
+ nav.tabs button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 16px;font-size:15px}
+ nav.tabs button svg{width:22px;height:22px}
+ #view{max-width:1240px;margin:0 0 0 260px;padding:0 28px 0 20px;columns:2;column-gap:20px}
+ #view>*{break-inside:avoid}
+ #view>.hero,#view>.mini,#view>.banner,#view>.offline,#view>.lockbox,#view>.row,#view>.seg,#view>p,#view>h2,#view>.pcard,#view>.cdown{column-span:all}
+ #view>.card{margin:0 0 20px;display:inline-block;width:100%}
+ #view>.cdown,#view>.pcard{display:block}
+ .hero{margin:20px 0}.hero .day{font-size:40px}.orb{width:128px;height:128px}.orb b span{font-size:34px}
+ .mini{margin:0 0 20px;gap:20px}.mini .v{font-size:36px}
+ .fab{bottom:28px;inset-inline-end:28px}
+ .toast{bottom:40px}
+ .sheet .in{max-width:720px}
+}
+@media(min-width:1500px){#view{columns:3}}
 </style>
 </head>
 <body>
@@ -183,7 +246,7 @@ const waitDays=p=>p<500?2:p<=3000?7:30;
 const S={settings:null,days:{},tasks:{},ice:{},goals:{},vision:{},career:{},months:{},ready:false,mode:'loading',loaded:new Set()};
 const COLS=['days','tasks','ice','goals','vision','career','months'];
 let DB=null,BASE='',ASSETS=null,DL=null;
-const LKEY='level27-local';
+const DEMO=location.hash==='#demo';const LKEY=DEMO?'level27-demo':'level27-local';
 function lsave(){try{localStorage.setItem(LKEY,JSON.stringify({settings:S.settings,...Object.fromEntries(COLS.map(c=>[c,S[c]]))}))}catch(e){}}
 function lload(){try{const o=JSON.parse(localStorage.getItem(LKEY)||'{}');S.settings=o.settings||null;COLS.forEach(c=>S[c]=o[c]||{})}catch(e){}}
 const queues={};
@@ -208,7 +271,8 @@ async function sbLoad(silent){if(!silent){S.ready=false;S.loadErr=false;render()
  catch(e){console.error(e);if(!silent){S.loadErr=true;render()}}}
 async function sbStart(session){SBUSER=session.user;S.mode='sb';S.email=session.user.email;await sbLoad(false)}
 async function boot(){
- if(!window.claude?.use&&CFG.url&&CFG.key&&window.supabase){try{SB=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});const {data}=await SB.auth.getSession();if(data.session)return sbStart(data.session);S.mode='auth';S.ready=true;render();return}catch(e){console.error(e)}}
+ if(DEMO){S.mode='local';lload();if(!S.settings){const T=today();S.settings={created:T,habits:{a:'Clean air',b:'Strong mind'},pin:'',debts:[{id:'d1',name:'Payment 1',amount:1000,end:'2027-05'}],name:'Player',city:'Cairo',countdown:{label:'Countdown example',date:addD(T,100),from:addD(T,-30)},longDays:[6,0,1],longLabel:'Long day',workName:'Work',trainDays:[2,3,4,5]};S.tasks={t1:{title:'Plan the week ahead',space:'personal',area:'mind',date:T,first:T,created:Date.now(),main:true,done:false},t2:{title:'20 minutes reading',space:'personal',area:'career',date:T,first:T,created:Date.now(),done:false},t3:{title:'Walk after lunch',space:'personal',area:'body',date:T,first:T,created:Date.now(),done:true,doneDate:T}};S.days={[T]:{date:T,xp:{body:30,mind:20,faith:15,money:10},prayers:['Fajr','Dhuhr'],spends:[],habits:{a:'yes'},water:4,rhr:64}};[6420,8130,4210,9870,7350,11240,5980].forEach((n,i)=>{const x=addD(T,i-7);S.days[x]={date:x,xp:{},prayers:[],spends:[],habits:{},water:0,steps:n,sleep:[6.5,7,5.5,7.5,6,8,7][i]}});S.goals={g1:{name:'New phone',target:20000,saved:6000,order:0}};S.months={[monthKey(T)]:{start:8000,setAt:T}}}S.ready=true;render();return}
+ if(!window.claude?.use&&CFG.url&&CFG.key&&window.supabase){try{SB=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});const {data}=await SB.auth.getSession();if(data.session){if(location.hash.startsWith('#link='))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return sbStart(data.session)}S.mode='auth';S.ready=true;render();if(location.hash.startsWith('#link='))linkWith(location.hash,t=>{const e=$('#lmsg');if(e)e.textContent=t});return}catch(e){console.error(e)}}
  let user=null;
  try{[DB,user,ASSETS,DL]=await Promise.all(['db','user','assets','downloads'].map(n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null)))}catch(e){}
  let id=null;try{id=user?await user.id():null}catch(e){}
@@ -273,7 +337,7 @@ function render(auto){if(auto&&($('#obgo')&&!S.settings||dirty())){pending=true;
  const t=totals(),tot=Object.values(t).reduce((x,y)=>x+y,0),L=levelOf(tot);
  $('#lvl').innerHTML=S.settings?`<span>LVL ${L.l}</span><span class="bar"><i style="width:${Math.round(L.p*100)}%"></i></span>`:'';
  let h='';
- if(S.mode==='local')h+='<div class="offline">Saved on this device only for now. Sync between your phone and PC is being set up.</div>';
+ if(S.mode==='local'&&!DEMO)h+='<div class="offline">Saved on this device only for now. Sync between your phone and PC is being set up.</div>';
  if(S.slow&&!S.ready)h+='<div class="offline">Your saved data can\'t be reached yet. It will appear once the connection is back.</div>';
  if(S.mode==='sb'&&S.loadErr){$('#view').innerHTML=h+'<div class="lockbox"><h2>Can\'t reach your data</h2><p class="mute">Check your internet, then try again. Nothing was changed.</p><button class="pri" id="retry">Try again</button></div>';$('#retry').onclick=()=>sbLoad(false);$('#fab').hidden=true;$('#tabs').hidden=true;return}
  if(!S.ready){$('#view').innerHTML=h+'<p class="mute" style="padding:30px 0">Loading your 2027...</p>';return}
@@ -291,11 +355,22 @@ function closeSheet(){$('#sheets').innerHTML='';if(pending)render()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheets').innerHTML)closeSheet()});
 
 /* ---------- sign in ---------- */
-function authHTML(){return `<div class="hero"><div class="day">Level 27</div><p class="mute">Sign in so your phone and PC show the same days.</p></div><div class="card"><form id="af"><label for="aem">Email</label><input id="aem" type="email" autocomplete="username" required><label for="apw">Password</label><input id="apw" type="password" autocomplete="current-password" minlength="6" required><p class="small" id="amsg" style="color:var(--warn)"></p><div class="row" style="margin-top:12px"><button class="pri grow" id="ain">Sign in</button><button type="button" class="ghost" id="aup">Create my account</button></div></form><p class="note">Use the same email and password on your phone and your PC. Your days are only visible after you sign in.</p></div>`}
-function bindAuth(){const msg=t=>$('#amsg').textContent=t;const go=async up=>{const email=$('#aem').value.trim(),password=$('#apw').value;if(!email||password.length<6){msg('Enter your email and a password of 6 or more characters.');return}msg(up?'Creating your account...':'Signing in...');
+function authHTML(){return `<div class="hero"><div class="hx"><div class="day">Level 27</div><p class="mute">Link this device to your Level 27, once. After that it opens straight to your day.</p></div></div><div class="card"><h3>Link this device</h3><ol class="small" style="padding-inline-start:18px;margin:6px 0 10px"><li>On a device where Level 27 is already open, go to You, then Link another device.</li><li>Scan the code with this device's camera, or paste the link code here.</li></ol><form id="lf"><label for="lcode">Link code</label><input id="lcode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link code"><p class="small" id="lmsg" style="color:var(--warn)"></p><button class="pri" style="width:100%;margin-top:8px" id="lgo">Link this device</button></form></div><details class="card"><summary class="small" style="cursor:pointer">Use email instead</summary><form id="af"><label for="aem">Email</label><input id="aem" type="email" autocomplete="username" required><label for="apw">Password</label><input id="apw" type="password" autocomplete="current-password" minlength="6" required><p class="small" id="amsg" style="color:var(--warn)"></p><div class="row" style="margin-top:12px"><button class="pri grow" id="ain">Sign in</button><button type="button" class="ghost" id="aup">Create my account</button></div></form></details>`}
+function unpackCode(c){c=(c||'').trim().replace(/^.*#link=/,'');try{const t=decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/'))));const n=t.lastIndexOf('|');if(n<1)return null;return{email:t.slice(0,n),password:t.slice(n+1)}}catch(e){return null}}
+async function linkWith(code,msg){const c=unpackCode(code);if(!c||c.password.length<12){msg('That link code doesn\'t look right. Make a new one on your other device.');return false}msg('Linking...');const r=await SB.auth.signInWithPassword(c);if(r.error){msg('That link code didn\'t work. It stops working once a newer one is made, so make a new one on your other device.');return false}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}sbStart(r.data.session);return true}
+function bindAuth(){const lm=t=>{const e=$('#lmsg');if(e)e.textContent=t};$('#lf').onsubmit=e=>{e.preventDefault();linkWith($('#lcode').value,lm)};
+ const msg=t=>$('#amsg').textContent=t;const go=async up=>{const email=$('#aem').value.trim(),password=$('#apw').value;if(!email||password.length<6){msg('Enter your email and a password of 6 or more characters.');return}msg(up?'Creating your account...':'Signing in...');
  const r=up?await SB.auth.signUp({email,password}):await SB.auth.signInWithPassword({email,password});
  if(r.error){msg(r.error.message);return}if(!r.data.session){msg('Check your email to confirm your account, then sign in here.');return}$('#apw').value='';document.activeElement?.blur();sbStart(r.data.session)};
  $('#af').onsubmit=e=>{e.preventDefault();go(false)};$('#aup').onclick=()=>go(true)}
+function loadQR(){return window.qrcode?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement('script');t.src='qr.js';t.onload=ok;t.onerror=no;setTimeout(no,4000);document.head.appendChild(t)})}
+async function linkSheet(){const go=async()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(24));const pw=Array.from(r,x=>A[x%A.length]).join('');
+  const u=await SB.auth.updateUser({password:pw});if(u.error){toast('Couldn\'t make a link code: '+u.error.message);return}
+  const code=btoa(unescape(encodeURIComponent(SBUSER.email+'|'+pw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const link=location.origin+location.pathname+'#link='+code;
+  let svg='';try{await loadQR();const q=qrcode(0,'M');q.addData(link);q.make();svg=q.createSvgTag({cellSize:5,margin:3,scalable:true})}catch(e){}
+  openSheet(`<h2>Link another device</h2><p class="small">Scan this with the phone's camera, or open the link on the other device. It opens Level 27 there with all your data, and you won't need to sign in.</p>${svg?`<div style="background:#fff;border-radius:16px;padding:10px;max-width:260px;margin:12px auto">${svg}</div>`:''}<label for="lnk">Link</label><input id="lnk" readonly value="${esc(link)}"><div class="row" style="margin-top:10px"><button class="pri grow" id="lcopy">Copy link</button><button class="ghost" data-close>Done</button></div><p class="note">Anyone who gets this code can open your Level 27, so only use it on your own devices. Making a new code stops this one working. Your PIN still locks Money and habits.</p>`,el=>{el.querySelector('#lcopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Link copied')}catch(e){el.querySelector('#lnk').select()}}})};
+ needPin()?askPin(go):go()}
+
 async function signOut(){try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem(LKEY);sessionStorage.removeItem('l27u')}catch(e){}location.reload()}
 
 /* ---------- onboarding ---------- */
@@ -329,7 +404,14 @@ function bindOnboard(){const mv=$('#obmove');if(mv)mv.onclick=moveLocal;const ob
 
 /* ---------- TODAY ---------- */
 function todayHTML(){const T=today(),d=day(T),mil=isMil(T),light=d.light??mil;const tasks=todayTasks();const open=tasks;const main=open[0],extras=open.slice(1,3);const m=minsNow();
- let h=`<div class="hero"><div class="day">${esc(nice(T))}</div><div class="row" style="margin-top:8px"><span class="chip">${esc(dayType(T))}</span>${isTrain(T)?'<span class="chip" style="color:var(--body)">Training day</span>':''}<button class="sm ghost" id="light" aria-pressed="${light}">${light?'Light day: on':'Light day: off'}</button></div></div>`;
+ const tt=totals(),Lv=levelOf(Object.values(tt).reduce((x,y)=>x+y,0)),C=2*Math.PI*60;let h=`<div class="hero"><div class="hx"><div class="day">${esc(nice(T))}</div><div class="row" style="margin-top:8px"><span class="chip">${esc(dayType(T))}</span>${isTrain(T)?'<span class="chip" style="color:var(--body)">Training day</span>':''}<button class="sm ghost" id="light" aria-pressed="${light}">${light?'Light day: on':'Light day: off'}</button></div></div><div class="orb" aria-label="Level ${Lv.l}, ${Math.round(Lv.p*100)}% to the next"><i></i><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="60" fill="none" style="stroke:rgba(255,255,255,.28)" stroke-width="7"/><circle cx="66" cy="66" r="60" fill="none" style="stroke:#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*Lv.p).toFixed(1)} ${C.toFixed(1)}"/><defs><linearGradient id="og"><stop offset="0" style="stop-color:var(--olive)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs></svg><b>LVL<span>${Lv.l}</span></b></div></div>`;
+ const mn=moneyNow();const plan=planFor(T);
+ h+=`<div class="mini"><div class="card"><div class="k">Money left</div><div class="v" style="color:var(--money)">${needPin()?'Locked':mn.last?fmt(mn.last.moneyLeft):mn.expected!=null?'~'+fmt(mn.expected):'Set up'}</div></div>
+ <div class="card"><div class="k">Workout</div><div class="v" style="color:var(--body);font-size:18px">${d.workout?.done?'Done':esc(plan.n)}</div></div>
+ <div class="card"><div class="k">Water</div><div class="v" style="color:var(--faith)">${d.water||0}<span class="small mute"> / 8</span></div></div>
+ <div class="card"><div class="k">Steps yesterday</div><div class="v" style="color:var(--olive)">${day(addD(T,-1)).steps?fmt(day(addD(T,-1)).steps):'–'}</div></div></div>`;
+ {const c=S.settings.countdown;if(c&&c.date){const left=diffD(T,c.date),tot=Math.max(1,diffD(c.from||S.settings.created||T,c.date)),pc=Math.max(0,Math.min(1,1-left/tot));const ld=S.settings.longDays||[];const blk=(a,b)=>{let n=0,dd=0,prev=false;for(let x=a;x<b;x=addD(x,1)){const l=ld.includes(pd(x).getDay());if(l){dd++;if(!prev)n++}prev=l}return{n,dd}};const B=ld.length?blk(T,c.date):{n:0,dd:0},Bd=ld.length?blk(c.from||S.settings.created||T,T):{n:0,dd:0};const LL=longLabel().toLowerCase();const inBlk=ld.includes(pd(T).getDay())&&ld.includes(pd(addD(T,-1)).getDay())&&Bd.n>0;const doneB=Math.max(0,Bd.n-(inBlk?1:0)),allB=doneB+B.n;
+ h+=left>=0?`<div class="card cdown"><div class="row"><div class="grow"><div class="tiny mute">${esc(c.label)}</div><div class="disp" style="font-size:30px">${left===0?'Today':`${left} day${left===1?'':'s'}`}</div><div class="small mute">${left===0?'This is the day.':`to go, until ${esc(nice(c.date))}, ${esc(c.date.slice(0,4))}`}</div></div><div class="disp" style="font-size:20px;color:var(--olive)">${Math.round(pc*100)}%</div></div><div class="bar2" style="margin-top:10px"><i style="width:${(pc*100).toFixed(1)}%;background:linear-gradient(90deg,var(--olive),var(--blue))"></i></div>${B.n?`<p class="small" style="margin-top:12px"><b>${B.n}</b> block${B.n===1?'':'s'} of ${esc(LL)}s left, ${B.dd} ${esc(LL)}${B.dd===1?'':'s'} in all.</p>${allB<=60?`<div class="dots" style="margin-top:6px" aria-label="${doneB} of ${allB} blocks done">${Array.from({length:allB},(_,i)=>`<span style="width:16px;height:16px;border-radius:50%;display:inline-block;${i<doneB?'background:linear-gradient(135deg,var(--olive),var(--blue))':'border:2px solid var(--gline)'}"></span>`).join('')}</div>`:''}`:''}</div>`:`<div class="card cdown"><b>${esc(c.label)}</b><div class="small mute">That was ${-left} day${left===-1?'':'s'} ago, on ${esc(nice(c.date))}. Well done. You can set a new countdown in You, then My week.</div></div>`}}
  if(m>=18*60&&!d.checked)h+=`<div class="banner"><div class="grow"><b>Your 6 PM check is open.</b><div class="small">Two to fifteen minutes, then you're done for the day.</div></div><button class="pri" id="docheck">Start check</button></div>`;
  if(pd(T).getDay()===5&&m>=16*60&&!d.review)h+=`<div class="banner"><div class="grow"><b>Friday check-in.</b><div class="small">About 15 minutes. Your tree grows a branch.</div></div><button class="pri" id="doreview">Start</button></div>`;
  h+=`<div class="card main"><div class="small mute">Main thing</div>${main?`<div class="row" style="margin-top:8px"><button class="tick ${main.done?'on':''}" data-tick="${main.id}" aria-label="Mark done">${main.done?'✓':''}</button><div class="t grow ${main.done?'mute':''}" style="${main.done?'text-decoration:line-through':''}">${esc(main.title)}</div></div><div class="tiny mute" style="margin-top:6px">${main.space==='work'?esc(workName()):'Personal'}</div>`:`<div class="row" style="margin-top:8px"><input id="newmain" class="grow" placeholder="What's the one thing today?"><button class="pri" id="addmain">Set</button></div>`}</div>`;
@@ -337,11 +419,8 @@ function todayHTML(){const T=today(),d=day(T),mil=isMil(T),light=d.light??mil;co
  else if(light&&open.length>1)h+=`<p class="small mute">${open.length-1} more waiting. Light day keeps them out of sight.</p>`;
  const st=staleTasks();if(st.length)h+=`<div class="card"><h3>Still want these?</h3><p class="small mute">They've moved for 10 days or more.</p>${st.slice(0,3).map(t=>`<div class="task"><div class="grow tt">${esc(t.title)}</div><button class="sm" data-keep="${t.id}">Keep</button><button class="sm ghost" data-drop="${t.id}">Let go</button></div>`).join('')}</div>`;
  const p=prayers(T);const names=Object.keys(p);const nx=names.find(k=>p[k]>m);
+ h+=ideasHTML(T);
  h+=`<div class="card"><div class="row"><h3 class="grow">Prayer times</h3><span class="tiny mute">${esc(city())}</span></div><div class="pr">${names.map(k=>`<button data-pray="${k}" class="${(d.prayers||[]).includes(k)?'on':''} ${k===nx?'next':''}" aria-pressed="${(d.prayers||[]).includes(k)}"><span>${k}</span><b>${hm(p[k])}</b></button>`).join('')}</div><p class="note">Tap a prayer once you've prayed it. Times are calculated, so they can differ from your mosque by a few minutes.</p></div>`;
- const mn=moneyNow();const plan=planFor(T);
- h+=`<div class="mini"><div class="card"><div class="k">Money left</div><div class="v" style="color:var(--money)">${needPin()?'Locked':mn.last?fmt(mn.last.moneyLeft):mn.expected!=null?'~'+fmt(mn.expected):'Set up'}</div></div>
- <div class="card"><div class="k">Workout</div><div class="v" style="color:var(--body);font-size:18px">${d.workout?.done?'Done':esc(plan.n)}</div></div>
- <div class="card"><div class="k">Water</div><div class="v" style="color:var(--faith)">${d.water||0}<span class="small mute"> / 8</span></div></div></div>`;
  h+=`<div class="card"><h3>Water</h3><div class="dots">${Array.from({length:8},(_,i)=>`<button data-water="${i+1}" class="${(d.water||0)>i?'on':''}" aria-label="${i+1} glasses"></button>`).join('')}</div></div>`;
  h+=`<div class="row" style="margin:16px 0 24px"><button id="print">Print today's paper</button><button id="breathe" class="ghost">Breathe for 2 minutes</button>${m<18*60&&!d.checked?'<button class="ghost" id="docheck2">Do my check now</button>':''}</div>`;
  return h}
@@ -367,6 +446,8 @@ function bodyHTML(){const T=today(),d=day(T),plan=planFor(T);const logs=Object.v
  ${isTrain(T)?`<div class="split" style="margin-top:10px"><div><label for="wp">Push-ups, your best set</label><input id="wp" inputmode="numeric" value="${d.workout?.push??''}"></div><div><label for="wl">Pull-ups or rows, best set</label><input id="wl" inputmode="numeric" value="${d.workout?.pull??''}"></div></div><button class="pri" id="wdone" style="width:100%;margin-top:10px">${d.workout?.done?'Update':'Done, +30 Body'}</button>`:''}</div>`;
  h+=`<div class="card"><h3>Your strength</h3>${logs.length?chartSVG(logs):'<p class="small mute">Your push-up and pull-up counts show here after your first session.</p>'}${(()=>{const p=logs.filter(x=>x.workout.push);if(p.length<2)return'';const last=p[p.length-1],old=p.find(x=>diffD(x.date,last.date)<=14)||p[0];return `<p class="small" style="margin-top:8px"><b>${last.workout.push} push-ups</b>, ${last.workout.push>=old.workout.push?'up':'down'} from ${old.workout.push} on ${esc(nice(old.date))}.</p>`})()}</div>`;
  const yd=addD(T,-1);const sl=day(yd).sleep;const sleeps=Object.values(S.days).filter(x=>x.sleep).slice(-28);const avg=a=>a.length?(a.reduce((s,x)=>s+x.sleep,0)/a.length).toFixed(1):'-';
+ {const wd=Array.from({length:7},(_,i)=>addD(T,i-7)).map(x=>({x,st:day(x).steps||0}));const mx=Math.max(1000,...wd.map(w=>w.st));const hrs=Object.values(S.days).filter(x=>x.rhr).sort((a,b)=>a.date<b.date?-1:1);const lastHr=hrs[hrs.length-1];const got=wd.filter(w=>w.st);
+ h+=`<div class="card"><div class="row"><h3 class="grow">From your watch</h3><button class="sm" id="wadd">Add readings</button></div>${got.length?`<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px;margin-top:6px">${wd.map(w=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><div style="width:100%;max-width:28px;border-radius:8px;height:${Math.max(4,Math.round(w.st/mx*80))}px;background:${w.st?'linear-gradient(180deg,var(--olive),var(--blue))':'var(--bg3)'}" title="${w.st} steps"></div><span class="tiny mute">${DN[pd(w.x).getDay()].slice(0,2)}</span></div>`).join('')}</div><p class="small" style="margin-top:8px"><b>${fmt(Math.round(got.reduce((a,w)=>a+w.st,0)/got.length))}</b> steps a day over the last week${lastHr?`, resting heart rate <b>${lastHr.rhr}</b> on ${esc(nice(lastHr.date))}`:''}.</p>`:'<p class="small mute">Copy your steps and resting heart rate from Mi Fitness once a day, here or in your 6 PM check. Sleep goes in the card below.</p>'}</div>`}
  h+=`<div class="card"><h3>Sleep last night</h3><div class="row"><button class="sm" data-sl="-0.5" aria-label="Less">−</button><div class="disp" style="font-size:28px;min-width:90px;text-align:center">${sl??'?'} h</div><button class="sm" data-sl="0.5" aria-label="More">+</button></div><p class="small mute" style="margin-top:8px">Last 4 weeks: ${avg(sleeps.filter(x=>isMil(addD(x.date,1))))} h before ${esc(longLabel().toLowerCase())}s, ${avg(sleeps.filter(x=>!isMil(addD(x.date,1))))} h before other days.</p></div>`;
  h+=habitsHTML();return h}
 function chartSVG(logs){const W=600,H=180,P=30;const pts=logs.slice(-16);const mx=Math.max(10,...pts.map(x=>Math.max(+x.workout.push||0,+x.workout.pull||0)));const X=i=>P+(W-2*P)*(pts.length>1?i/(pts.length-1):.5),Y=v=>H-P-(H-2*P)*v/mx;
@@ -408,7 +489,7 @@ function youHTML(){const t=totals(),tot=Object.values(t).reduce((a,b)=>a+b,0),L=
  ${cs2.filter(c=>c.learned).length?`<h3 style="margin-top:14px">What you've learned</h3>${cs2.filter(c=>c.learned).map(c=>`<div class="ex"><span>${esc(c.learned)}</span><span class="tiny mute">${esc(c.week)}</span></div>`).join('')}`:''}</div>`;
  h+=`<div class="card"><h3>Monthly receipt</h3><p class="small mute">On the 1st, your last month as a receipt.</p><div class="row"><button id="rcpt">Show last month</button><button class="ghost" id="rcpt2">This month so far</button></div></div>
  <div class="card"><h3>Plan with Claude</h3><p class="small mute">Copies your last 7 days as a ready message. Paste it into Claude to plan next week. Your money and habits stay out of it.</p><button id="claude">Copy my week for Claude</button></div>
- <div class="card"><h3>Settings</h3><div class="row"><button class="sm" id="sethab">Habit names</button><button class="sm" id="setpin">PIN</button><button class="sm" id="setdebt">Payments</button><button class="sm" id="setphase">My week</button><button class="sm ghost" id="backup">Save a backup</button>${S.mode==='sb'?'<button class="sm ghost" id="signout">Sign out</button>':''}</div>${S.mode==='sb'?`<p class="note">Signed in as ${esc(S.email||'')}.</p>`:''}<p class="note">When your schedule changes, update My week. Your tree, stats and history stay.</p></div>`;
+ <div class="card"><h3>Settings</h3><div class="row"><button class="sm" id="sethab">Habit names</button><button class="sm" id="setpin">PIN</button><button class="sm" id="setdebt">Payments</button><button class="sm" id="setphase">My week</button><button class="sm ghost" id="backup">Save a backup</button>${S.mode==='sb'?'<button class="sm" id="linkdev">Link another device</button><button class="sm ghost" id="signout">Sign out</button>':''}</div>${S.mode==='sb'?`<p class="note">Signed in as ${esc(S.email||'')}.</p>`:''}<p class="note">When your schedule changes, update My week. Your tree, stats and history stay.</p></div>`;
  h+=remHTML();
  return h}
 const CSTEPS=['Read about one job field for 20 minutes','Write down 3 jobs that pay well and fit your skills','Look at 5 job posts in one field and note what they ask for','Message one person who works in a field you\'re curious about','Update your LinkedIn headline and summary','Apply to one job','Learn one Excel or data skill for 30 minutes','Ask what your next role will pay'];
@@ -458,11 +539,41 @@ function bind(){const v=$('#view');const on=(sel,fn)=>v.querySelectorAll(sel).fo
  on('#setdebt',()=>{const go=debtSheet;needPin()?askPin(go):go()});
  on('#setphase',weekSheet);
  bindRem(v);
- on('#backup',backup);on('#signout',()=>confirmSheet('Sign out of Level 27 on this device?','Your days stay in your account. You can sign in again any time.',signOut));
+ bindIdeas(v);
+ on('#wadd',()=>{const T=today(),yd=addD(T,-1);formSheet('From your watch',[['s','Steps yesterday',day(yd).steps??'','numeric'],['h','Resting heart rate today (BPM)',day(T).rhr??'','numeric']],f=>{const st=+f.s,hr=+f.h;if(st>0)putDay(yd,x=>{if(x.steps==null)xpAdd(x,'body',5);x.steps=Math.round(st)});if(hr>20&&hr<220)putDay(T,x=>{x.rhr=Math.round(hr)});if(st>0||hr>0)toast('Saved')})});
+ on('#linkdev',linkSheet);on('#backup',backup);on('#signout',()=>confirmSheet('Sign out of Level 27 on this device?','Your days stay in your account. You can sign in again any time.',signOut));
 }
 $('#fab').onclick=()=>formSheet('Quick capture',[['x','What\'s on your mind?','','text']],f=>{if(f.x){newTask(f.x,{date:null});putDay(today(),d=>xpAdd(d,'mind',1));toast('In your Inbox')}},'Drop it in the Inbox');
 function habSet(k,val){const go=()=>putDay(today(),d=>{d.habits=d.habits||{};const old=d.habits[k];if(old===val){delete d.habits[k];if(val==='yes')xpAdd(d,'mind',-10)}else{if(val==='yes')xpAdd(d,'mind',10);if(old==='yes')xpAdd(d,'mind',-10);d.habits[k]=val}});needPin()?askPin(go):go()}
 
+
+/* ---------- ideas for today (made from your own day, goals and lists; free and offline) ---------- */
+const POOL={body:['Walk until your watch shows 8,000 steps','Do 10 minutes of stretching before bed','Drink all 8 glasses of water','Sleep by 11 PM tonight','Take the stairs whenever you can today'],
+ faith:['Pray all five prayers on time','Pray one prayer at the mosque','Spend 10 quiet minutes on reflection after a prayer','Make a short dua for someone you love'],
+ mind:['No phone for the first 30 minutes after waking','Breathe for 2 minutes when you feel rushed','Write down three things that went well today','Clear your Inbox, a day for each item or let it go','Go to bed without scrolling tonight'],
+ money:['Log every spend today, even small ones','Check your ice box before you buy anything','Write down one thing you almost bought and skipped','Look at what you already own before shopping'],
+ career:['Read about one job field for 20 minutes','Update one line of your CV','Message one person who works in a field you like','Watch one short lesson on a skill you want']};
+function seeded(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>((h=Math.imul(h^(h>>>15),2246822507),h=Math.imul(h^(h>>>13),3266489909),(h^=h>>>16)>>>0)/4294967296)}
+function ideasFor(T){const d=day(T),rnd=seeded(T+':'+(d.sugSeed||0)),pick=a=>a[Math.floor(rnd()*a.length)];const out=[];const add=(title,area,why)=>{if(!out.some(x=>x.title===title))out.push({title,area,why})};
+ const mil=isMil(T),dow=pd(T).getDay();
+ const wk=isoWeek(T),cs=Object.values(S.career).find(c=>c.week===wk&&!c.done);if(cs)add(cs.step,'career','This week\'s career step');
+ if(isTrain(T)&&!d.workout?.done)add('Do today\'s '+planFor(T).n.toLowerCase(),'body','Training day');
+ if(dow===5)add('Do the Friday check-in at 4 PM','mind','Friday');
+ if(!mil&&dow!==5)add('Finish one task from your '+workName()+' list','career',workName()+' day');
+ const mk=monthKey(T);if(!S.months[mk])add('Enter how much money you have this month','money','New month');
+ const g=Object.values(S.goals).filter(x=>(x.target||0)>(x.saved||0)).sort((a,b)=>(a.order||0)-(b.order||0))[0];if(g&&!mil)add('Put a little toward '+g.name,'money','Your first saving goal');
+ const ice=Object.values(S.ice).find(x=>x.status==='wait'&&x.until<=T);if(ice)add('Decide on '+ice.name+': buy it or let it go','money','Its wait is over');
+ tlist().filter(t=>!t.date&&!t.done&&!t.dropped).slice(0,2).forEach(t=>add(t.title,t.area||'mind','From your Inbox'));
+ const areas=mil?['faith','body','mind']:['body','faith','mind','money','career'];areas.forEach(a=>add(pick(POOL[a]),a,AREAS[a]));
+ const have=new Set(todayTasks().map(t=>t.title.toLowerCase())),hid=new Set(d.sugHidden||[]);
+ return out.filter(x=>!have.has(x.title.toLowerCase())&&!hid.has(x.title)).slice(0,mil?4:6)}
+function ideasHTML(T){const d=day(T);if(d.sugClosed)return '';const ids=ideasFor(T);if(!ids.length)return '';
+ return `<div class="card"><div class="row"><h3 class="grow">Ideas for today</h3><button class="sm ghost" id="sugmore">Different ideas</button><button class="sm ghost" id="sugclose" aria-label="Hide ideas for today">Hide</button></div><p class="small mute">${isMil(T)?'A '+esc(longLabel().toLowerCase())+', so just a few light ones.':'Pick what fits today. Only what you add shows on your day.'}</p>${ids.map((x,i)=>`<div class="task"><span class="area" style="background:${AC[x.area]}"></span><div class="grow"><div class="tt">${esc(x.title)}</div><div class="tiny mute">${esc(x.why)}</div></div><button class="sm" data-sugadd="${i}">Add</button><button class="sm ghost" data-sughide="${i}" aria-label="Not today">✕</button></div>`).join('')}</div>`}
+function bindIdeas(v){const T=today(),ids=ideasFor(T);
+ v.querySelectorAll('[data-sugadd]').forEach(b=>b.onclick=()=>{const x=ids[+b.dataset.sugadd];if(!x)return;const inbox=tlist().find(t=>!t.date&&!t.done&&!t.dropped&&t.title===x.title);if(inbox)put('tasks',inbox.id,{...S.tasks[inbox.id],date:T,first:T});else newTask(x.title,{area:x.area});toast('Added to today')});
+ v.querySelectorAll('[data-sughide]').forEach(b=>b.onclick=()=>{const x=ids[+b.dataset.sughide];if(x)putDay(T,d=>{d.sugHidden=[...(d.sugHidden||[]),x.title]})});
+ const m=v.querySelector('#sugmore');if(m)m.onclick=()=>putDay(T,d=>{d.sugSeed=(d.sugSeed||0)+1});
+ const c=v.querySelector('#sugclose');if(c)c.onclick=()=>putDay(T,d=>{d.sugClosed=true})}
 /* ---------- reminders (web push) ---------- */
 const REMS=[['check','6 PM check','Every day at 6 PM, unless you already did it'],['review','Friday check-in','Fridays at 4 PM'],['prayers','Prayer times','At each prayer time for your city'],['month','New month money','On the 1st at 10 AM, until you enter how much you have'],['ice','Ice box wait over','At 10 AM on the day a wait ends']];
 const remOn=k=>(S.settings?.reminders||{})[k]!==false;
@@ -490,7 +601,7 @@ function bindRem(v){v.querySelectorAll('[data-rem]').forEach(c=>c.onchange=()=>{
 /* ---------- sheets ---------- */
 function formSheet(title,fields,cb,btn='Save'){openSheet(`<h2>${esc(title)}</h2><form id="fs">${fields.map(([k,l,v,im])=>`<label for="f_${k}">${esc(l)}</label><input id="f_${k}" ${im?`inputmode="${im}"`:''} value="${esc(v||'')}" autocomplete="off">`).join('')}<div class="row" style="margin-top:14px"><button type="button" class="ghost" data-close>Cancel</button><button class="pri grow">${esc(btn)}</button></div></form>`,el=>{el.querySelector('#fs').onsubmit=e=>{e.preventDefault();const o={};fields.forEach(([k])=>o[k]=el.querySelector('#f_'+k).value.trim());closeSheet();cb(o)}})}
 function confirmSheet(t,body,cb){openSheet(`<h2>${esc(t)}</h2><p>${esc(body)}</p><div class="row"><button class="ghost" data-close>Cancel</button><button class="pri grow" id="ok">Yes</button></div>`,el=>el.querySelector('#ok').onclick=()=>{closeSheet();cb()})}
-function weekSheet(){const st=S.settings;openSheet(`<h2>My week</h2><label>Long days, when the app asks for less</label>${dayBoxes('wl',st.longDays||[])}<label for="wlab">What to call a long day</label><input id="wlab" value="${esc(longLabel())}"><label for="wwork">What to call your work list</label><input id="wwork" value="${esc(workName())}"><label>Training days</label>${dayBoxes('wt',st.trainDays||[2,3,4,5])}<label for="wname">Name on your player card</label><input id="wname" value="${esc(st.name||'')}"><label for="wcity">City for prayer times</label><select id="wcity">${Object.keys(CITIES).map(c=>`<option ${c===city()?'selected':''}>${c}</option>`).join('')}</select><div class="row" style="margin-top:14px"><button class="ghost" data-close>Cancel</button><button class="pri grow" id="wsave">Save</button></div>`,el=>el.querySelector('#wsave').onclick=()=>{const o={...S.settings,longDays:boxVals(el,'wl'),trainDays:boxVals(el,'wt'),longLabel:el.querySelector('#wlab').value.trim()||'Long day',workName:el.querySelector('#wwork').value.trim()||'Work',name:el.querySelector('#wname').value.trim()||'Player',city:el.querySelector('#wcity').value,scheduleChanged:today()};closeSheet();put('settings','settings',o)})}
+function weekSheet(){const st=S.settings;openSheet(`<h2>My week</h2><label>Long days, when the app asks for less</label>${dayBoxes('wl',st.longDays||[])}<label for="wlab">What to call a long day</label><input id="wlab" value="${esc(longLabel())}"><label for="wwork">What to call your work list</label><input id="wwork" value="${esc(workName())}"><label>Training days</label>${dayBoxes('wt',st.trainDays||[2,3,4,5])}<label for="wname">Name on your player card</label><input id="wname" value="${esc(st.name||'')}"><label for="wcdl">Count down to</label><input id="wcdl" placeholder="For example, the end of my service" value="${esc(st.countdown?.label||'')}"><label for="wcdd">On this date</label><input id="wcdd" type="date" value="${esc(st.countdown?.date||'')}"><label for="wcity">City for prayer times</label><select id="wcity">${Object.keys(CITIES).map(c=>`<option ${c===city()?'selected':''}>${c}</option>`).join('')}</select><div class="row" style="margin-top:14px"><button class="ghost" data-close>Cancel</button><button class="pri grow" id="wsave">Save</button></div>`,el=>el.querySelector('#wsave').onclick=()=>{const o={...S.settings,longDays:boxVals(el,'wl'),trainDays:boxVals(el,'wt'),longLabel:el.querySelector('#wlab').value.trim()||'Long day',workName:el.querySelector('#wwork').value.trim()||'Work',name:el.querySelector('#wname').value.trim()||'Player',city:el.querySelector('#wcity').value,scheduleChanged:today()};{const cl=el.querySelector('#wcdl').value.trim(),cd=el.querySelector('#wcdd').value;o.countdown=cd?{label:cl||'The big day',date:cd,from:st.countdown?.date===cd?(st.countdown.from||today()):today()}:null}closeSheet();put('settings','settings',o)})}
 function debtSheet(){const ds3=debts();openSheet(`<h2>Your payments</h2><div id="dl">${ds3.map(x=>drow(x)).join('')}</div><button class="sm ghost" id="dadd" style="margin-top:8px">Add a payment</button><div class="row" style="margin-top:14px"><button class="ghost" data-close>Cancel</button><button class="pri grow" id="dsave">Save</button></div>`,el=>{el.querySelector('#dadd').onclick=()=>el.querySelector('#dl').insertAdjacentHTML('beforeend',drow({}));el.onclick=e=>{const b=e.target.closest('[data-drm]');if(b)b.parentElement.remove()};
  el.querySelector('#dsave').onclick=()=>{const rows=[...el.querySelectorAll('.drow')].map(r=>{const i=r.querySelectorAll('input');return{id:r.dataset.id||uid(),name:i[0].value.trim(),amount:+i[1].value,end:i[2].value}}).filter(r=>r.name&&r.amount>0);closeSheet();put('settings','settings',{...S.settings,debts:rows})}})}
 const drow=x=>`<div class="split drow" data-id="${esc(x.id||'')}" style="grid-template-columns:2fr 1fr 1.4fr auto;margin-bottom:8px"><input aria-label="Name" value="${esc(x.name||'')}" placeholder="Name"><input aria-label="Monthly" inputmode="numeric" value="${esc(x.amount||'')}" placeholder="EGP"><input aria-label="Last month" type="month" value="${esc(x.end||'')}"><button class="sm ghost" data-drm aria-label="Remove">✕</button></div>`;
@@ -513,14 +624,15 @@ function openCheck(){const T=today(),d=day(T);const tasks=todayTasks().slice(0,3
  <h3 style="margin-top:12px">1. Today</h3>${tasks.map(t=>`<div class="task ${t.done?'done':''}"><button class="tick ${t.done?'on':''}" data-ct="${t.id}" aria-label="Mark done">${t.done?'✓':''}</button><div class="grow tt">${esc(t.title)}</div></div>`).join('')||'<p class="small mute">No tasks today.</p>'}
  <h3 style="margin-top:14px">2. Money left right now</h3><input id="cm" inputmode="numeric" placeholder="EGP" value="${d.moneyLeft??''}">
  <h3 style="margin-top:14px">3. Your two habits today</h3>${['a','b'].map(k=>`<div style="margin:8px 0"><div class="small">${esc(st.habits?.[k])}</div><div class="yn" style="margin-top:4px"><button data-ch="${k}" data-v="yes" aria-pressed="${draft.habits[k]==='yes'}">Kept it</button><button data-ch="${k}" data-v="no" aria-pressed="${draft.habits[k]==='no'}">Slipped</button></div></div>`).join('')}
- <h3 style="margin-top:14px">4. Sleep last night</h3><div class="row"><button class="sm" data-cs="-0.5" aria-label="Less">−</button><div class="disp" id="csv" style="font-size:26px;min-width:90px;text-align:center">${draft.sleep??'?'} h</div><button class="sm" data-cs="0.5" aria-label="More">+</button></div>
+ <h3 style="margin-top:14px">4. Sleep last night</h3><p class="tiny mute">Your watch shows it in Mi Fitness.</p><div class="row"><button class="sm" data-cs="-0.5" aria-label="Less">−</button><div class="disp" id="csv" style="font-size:26px;min-width:90px;text-align:center">${draft.sleep??'?'} h</div><button class="sm" data-cs="0.5" aria-label="More">+</button></div>
+ <h3 style="margin-top:14px">5. From your watch</h3><p class="tiny mute">Optional. Open Mi Fitness and copy two numbers.</p><div class="split"><div><label for="cst">Steps yesterday</label><input id="cst" inputmode="numeric" placeholder="Steps" value="${day(yd).steps??''}"></div><div><label for="chr">Resting heart rate</label><input id="chr" inputmode="numeric" placeholder="BPM" value="${d.rhr??''}"></div></div>
  <div class="row" style="margin-top:18px"><button class="ghost" data-close>Later</button><button class="pri grow" id="cdone">Done for today</button></div>`,el=>{
  el.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{toggleTask(b.dataset.ct);b.classList.toggle('on');b.textContent=b.classList.contains('on')?'✓':'';b.closest('.task').classList.toggle('done')});
  el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{draft.habits[b.dataset.ch]=b.dataset.v;el.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))});
  el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{draft.sleep=Math.max(0,Math.min(14,(draft.sleep??6)+(draft.sleep==null?0:+b.dataset.cs)));el.querySelector('#csv').textContent=draft.sleep+' h'});
  el.querySelector('#cdone').onclick=()=>{const mv=el.querySelector('#cm').value.trim();const wkNew=!Object.values(S.days).some(x=>(x.checked||x.review)&&isoWeek(x.date)===isoWeek(T));closeSheet();
   putDay(T,x=>{if(!x.checked)xpAdd(x,'mind',15);x.checked=true;if(mv!==''){if(x.moneyLeft==null)xpAdd(x,'money',10);x.moneyLeft=+mv}x.habits=x.habits||{};['a','b'].forEach(k=>{const o=x.habits[k],n=draft.habits[k];if(n&&o!==n){if(n==='yes')xpAdd(x,'mind',10);if(o==='yes')xpAdd(x,'mind',-10);x.habits[k]=n}})});
-  if(draft.sleep!=null)putDay(yd,x=>{if(x.sleep==null)xpAdd(x,'body',5);x.sleep=draft.sleep});
+  const stv=+el.querySelector('#cst').value,hrv=+el.querySelector('#chr').value;if(draft.sleep!=null||stv>0)putDay(yd,x=>{if(draft.sleep!=null){if(x.sleep==null)xpAdd(x,'body',5);x.sleep=draft.sleep}if(stv>0){if(x.steps==null)xpAdd(x,'body',5);x.steps=Math.round(stv)}});if(hrv>20&&hrv<220)putDay(T,x=>{x.rhr=Math.round(hrv)});
   toast(wkNew?'Done. Your tree grew a new branch.':'Done for today. Rest well.')}});
  needPin()?askPin(go):go()}
 
@@ -564,7 +676,7 @@ async function printPaper(s){const J=window.jspdf?.jsPDF;if(!J){toast('The paper
  doc.setFontSize(9);doc.setTextColor(120);doc.text('Your olive tree has '+weeksKept()+' branches. Keep going.',105,290,{align:'center'});
  const ok=await saveFile('Level27-'+s+'.pdf',doc.output('blob'),'The paper');if(ok)toast('Your paper is saved. Open it and print.')}
 async function makeWallpaper(){const vis=Object.values(S.vision).sort((a,b)=>(a.order||0)-(b.order||0)).slice(0,4);const W=1080,H=2340;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- g.fillStyle='#0d1511';g.fillRect(0,0,W,H);g.fillStyle='#a9c94a';g.font='700 120px "Chakra Petch", sans-serif';g.textAlign='center';g.fillText('2027',W/2,640);
+ g.fillStyle='#0d1511';g.fillRect(0,0,W,H);g.fillStyle='#a9c94a';g.font='700 120px Sora, sans-serif';g.textAlign='center';g.fillText('2027',W/2,640);
  const imgs=await Promise.all(vis.map(v=>imgSrc(v)?new Promise(r=>{const i=new Image();if(v.asset)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=imgSrc(v)}):null));
  const cw=460,ch=420,gap=40,x0=(W-2*cw-gap)/2,y0=740;
  vis.forEach((v,i)=>{const x=x0+(i%2)*(cw+gap),y=y0+Math.floor(i/2)*(ch+190);g.fillStyle='#1d2b23';g.fillRect(x,y,cw,ch);const im=imgs[i];if(im){const s=Math.max(cw/im.width,ch/im.height),w=im.width*s,h=im.height*s;g.save();g.beginPath();g.rect(x,y,cw,ch);g.clip();g.drawImage(im,x+(cw-w)/2,y+(ch-h)/2,w,h);g.restore()}
