@@ -383,6 +383,7 @@ function todayHTML(){const T=today(),d=day(T),mil=isMil(T),light=d.light??mil;co
  else if(light&&open.length>1)h+=`<p class="small mute">${open.length-1} more waiting. Light day keeps them out of sight.</p>`;
  const st=staleTasks();if(st.length)h+=`<div class="card"><h3>Still want these?</h3><p class="small mute">They've moved for 10 days or more.</p>${st.slice(0,3).map(t=>`<div class="task"><div class="grow tt">${esc(t.title)}</div><button class="sm" data-keep="${t.id}">Keep</button><button class="sm ghost" data-drop="${t.id}">Let go</button></div>`).join('')}</div>`;
  const p=prayers(T);const names=Object.keys(p);const nx=names.find(k=>p[k]>m);
+ h+=ideasHTML(T);
  h+=`<div class="card"><div class="row"><h3 class="grow">Prayer times</h3><span class="tiny mute">${esc(city())}</span></div><div class="pr">${names.map(k=>`<button data-pray="${k}" class="${(d.prayers||[]).includes(k)?'on':''} ${k===nx?'next':''}" aria-pressed="${(d.prayers||[]).includes(k)}"><span>${k}</span><b>${hm(p[k])}</b></button>`).join('')}</div><p class="note">Tap a prayer once you've prayed it. Times are calculated, so they can differ from your mosque by a few minutes.</p></div>`;
  const mn=moneyNow();const plan=planFor(T);
  h+=`<div class="mini"><div class="card"><div class="k">Money left</div><div class="v" style="color:var(--money)">${needPin()?'Locked':mn.last?fmt(mn.last.moneyLeft):mn.expected!=null?'~'+fmt(mn.expected):'Set up'}</div></div>
@@ -506,12 +507,41 @@ function bind(){const v=$('#view');const on=(sel,fn)=>v.querySelectorAll(sel).fo
  on('#setdebt',()=>{const go=debtSheet;needPin()?askPin(go):go()});
  on('#setphase',weekSheet);
  bindRem(v);
+ bindIdeas(v);
  on('#wadd',()=>{const T=today(),yd=addD(T,-1);formSheet('From your watch',[['s','Steps yesterday',day(yd).steps??'','numeric'],['h','Resting heart rate today (BPM)',day(T).rhr??'','numeric']],f=>{const st=+f.s,hr=+f.h;if(st>0)putDay(yd,x=>{if(x.steps==null)xpAdd(x,'body',5);x.steps=Math.round(st)});if(hr>20&&hr<220)putDay(T,x=>{x.rhr=Math.round(hr)});if(st>0||hr>0)toast('Saved')})});
  on('#backup',backup);on('#signout',()=>confirmSheet('Sign out of Level 27 on this device?','Your days stay in your account. You can sign in again any time.',signOut));
 }
 $('#fab').onclick=()=>formSheet('Quick capture',[['x','What\'s on your mind?','','text']],f=>{if(f.x){newTask(f.x,{date:null});putDay(today(),d=>xpAdd(d,'mind',1));toast('In your Inbox')}},'Drop it in the Inbox');
 function habSet(k,val){const go=()=>putDay(today(),d=>{d.habits=d.habits||{};const old=d.habits[k];if(old===val){delete d.habits[k];if(val==='yes')xpAdd(d,'mind',-10)}else{if(val==='yes')xpAdd(d,'mind',10);if(old==='yes')xpAdd(d,'mind',-10);d.habits[k]=val}});needPin()?askPin(go):go()}
 
+
+/* ---------- ideas for today (made from your own day, goals and lists; free and offline) ---------- */
+const POOL={body:['Walk until your watch shows 8,000 steps','Do 10 minutes of stretching before bed','Drink all 8 glasses of water','Sleep by 11 PM tonight','Take the stairs whenever you can today'],
+ faith:['Pray all five prayers on time','Pray one prayer at the mosque','Spend 10 quiet minutes on reflection after a prayer','Make a short dua for someone you love'],
+ mind:['No phone for the first 30 minutes after waking','Breathe for 2 minutes when you feel rushed','Write down three things that went well today','Clear your Inbox, a day for each item or let it go','Go to bed without scrolling tonight'],
+ money:['Log every spend today, even small ones','Check your ice box before you buy anything','Write down one thing you almost bought and skipped','Look at what you already own before shopping'],
+ career:['Read about one job field for 20 minutes','Update one line of your CV','Message one person who works in a field you like','Watch one short lesson on a skill you want']};
+function seeded(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>((h=Math.imul(h^(h>>>15),2246822507),h=Math.imul(h^(h>>>13),3266489909),(h^=h>>>16)>>>0)/4294967296)}
+function ideasFor(T){const d=day(T),rnd=seeded(T+':'+(d.sugSeed||0)),pick=a=>a[Math.floor(rnd()*a.length)];const out=[];const add=(title,area,why)=>{if(!out.some(x=>x.title===title))out.push({title,area,why})};
+ const mil=isMil(T),dow=pd(T).getDay();
+ const wk=isoWeek(T),cs=Object.values(S.career).find(c=>c.week===wk&&!c.done);if(cs)add(cs.step,'career','This week\'s career step');
+ if(isTrain(T)&&!d.workout?.done)add('Do today\'s '+planFor(T).n.toLowerCase(),'body','Training day');
+ if(dow===5)add('Do the Friday check-in at 4 PM','mind','Friday');
+ if(!mil&&dow!==5)add('Finish one task from your '+workName()+' list','career',workName()+' day');
+ const mk=monthKey(T);if(!S.months[mk])add('Enter how much money you have this month','money','New month');
+ const g=Object.values(S.goals).filter(x=>(x.target||0)>(x.saved||0)).sort((a,b)=>(a.order||0)-(b.order||0))[0];if(g&&!mil)add('Put a little toward '+g.name,'money','Your first saving goal');
+ const ice=Object.values(S.ice).find(x=>x.status==='wait'&&x.until<=T);if(ice)add('Decide on '+ice.name+': buy it or let it go','money','Its wait is over');
+ tlist().filter(t=>!t.date&&!t.done&&!t.dropped).slice(0,2).forEach(t=>add(t.title,t.area||'mind','From your Inbox'));
+ const areas=mil?['faith','body','mind']:['body','faith','mind','money','career'];areas.forEach(a=>add(pick(POOL[a]),a,AREAS[a]));
+ const have=new Set(todayTasks().map(t=>t.title.toLowerCase())),hid=new Set(d.sugHidden||[]);
+ return out.filter(x=>!have.has(x.title.toLowerCase())&&!hid.has(x.title)).slice(0,mil?4:6)}
+function ideasHTML(T){const d=day(T);if(d.sugClosed)return '';const ids=ideasFor(T);if(!ids.length)return '';
+ return `<div class="card"><div class="row"><h3 class="grow">Ideas for today</h3><button class="sm ghost" id="sugmore">Different ideas</button><button class="sm ghost" id="sugclose" aria-label="Hide ideas for today">Hide</button></div><p class="small mute">${isMil(T)?'A '+esc(longLabel().toLowerCase())+', so just a few light ones.':'Pick what fits today. Only what you add shows on your day.'}</p>${ids.map((x,i)=>`<div class="task"><span class="area" style="background:${AC[x.area]}"></span><div class="grow"><div class="tt">${esc(x.title)}</div><div class="tiny mute">${esc(x.why)}</div></div><button class="sm" data-sugadd="${i}">Add</button><button class="sm ghost" data-sughide="${i}" aria-label="Not today">✕</button></div>`).join('')}</div>`}
+function bindIdeas(v){const T=today(),ids=ideasFor(T);
+ v.querySelectorAll('[data-sugadd]').forEach(b=>b.onclick=()=>{const x=ids[+b.dataset.sugadd];if(!x)return;const inbox=tlist().find(t=>!t.date&&!t.done&&!t.dropped&&t.title===x.title);if(inbox)put('tasks',inbox.id,{...S.tasks[inbox.id],date:T,first:T});else newTask(x.title,{area:x.area});toast('Added to today')});
+ v.querySelectorAll('[data-sughide]').forEach(b=>b.onclick=()=>{const x=ids[+b.dataset.sughide];if(x)putDay(T,d=>{d.sugHidden=[...(d.sugHidden||[]),x.title]})});
+ const m=v.querySelector('#sugmore');if(m)m.onclick=()=>putDay(T,d=>{d.sugSeed=(d.sugSeed||0)+1});
+ const c=v.querySelector('#sugclose');if(c)c.onclick=()=>putDay(T,d=>{d.sugClosed=true})}
 /* ---------- reminders (web push) ---------- */
 const REMS=[['check','6 PM check','Every day at 6 PM, unless you already did it'],['review','Friday check-in','Fridays at 4 PM'],['prayers','Prayer times','At each prayer time for your city'],['month','New month money','On the 1st at 10 AM, until you enter how much you have'],['ice','Ice box wait over','At 10 AM on the day a wait ends']];
 const remOn=k=>(S.settings?.reminders||{})[k]!==false;
