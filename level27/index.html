@@ -178,6 +178,14 @@ body{padding-bottom:104px}
 }
 @media(min-width:1500px){#view{columns:3}}
 [hidden]{display:none!important}
+
+.wxrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.wxrow .tick{margin-top:2px}
+.wxwarm{margin:8px 0;padding:8px 12px;background:var(--bg3);border-radius:14px}.wxwarm ul{margin:6px 0 2px;padding-inline-start:18px}
+details summary{cursor:pointer}
+.mini.rep{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mini.rep .v{font-size:22px!important}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
+.badge{border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;opacity:.75}.badge.on{opacity:1;background:#eef4ff;border-color:#c7d8fb}.badge .bi{font-size:24px;line-height:1.2}
+@media(max-width:520px){.mini.rep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -235,10 +243,10 @@ const isTrain=s=>(S.settings?.trainDays||[2,3,4,5]).includes(pd(s).getDay());
 const longLabel=()=>S.settings?.longLabel||'Long day';const workName=()=>S.settings?.workName||'Work';
 const dayType=s=>isMil(s)?longLabel():pd(s).getDay()===5?'Free day':workName()+' day';
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const PLAN={2:{n:'Push day',x:[['Push-ups','your max, then 2 more sets'],['Chair dips','3 sets of 8 to 12'],['Pike push-ups','3 sets of 6 to 10'],['Plank','3 holds of 30 seconds']]},
-3:{n:'Legs and core',x:[['Squats','3 sets of 15'],['Lunges','3 sets of 10 each leg'],['Glute bridges','3 sets of 15'],['Side plank','2 holds of 20 seconds each side']]},
-4:{n:'Pull day',x:[['Pull-ups or door towel rows','your max, then 2 more sets'],['Table rows','3 sets of 8 to 12'],['Superman hold','3 holds of 20 seconds'],['Hollow hold','3 holds of 20 seconds']]},
-5:{n:'Test day',x:[['Max push-ups','one set, count them'],['Max pull-ups or rows','one set, count them'],['Squats','3 sets of 20'],['Plank','one long hold']]}};
+const PLAN={2:{n:'Push day',focus:'Chest, shoulders and arms',x:[['Push-ups','4 sets of 8 to 15'],['Pike push-ups','3 sets of 6 to 10'],['Chair dips','3 sets of 8 to 12'],['Diamond push-ups','2 sets of 5 to 10'],['Plank','3 holds of 30 to 45 seconds']]},
+3:{n:'Legs and core',focus:'Legs, hips and belly',x:[['Squats','4 sets of 15 to 20'],['Reverse lunges','3 sets of 10 each leg'],['Glute bridges','3 sets of 15'],['Wall sit','3 holds of 30 to 45 seconds'],['Dead bug','3 sets of 10 each side']]},
+4:{n:'Pull day',focus:'Back, arms and grip',x:[['Door towel rows','4 sets of 8 to 12'],['Table rows','3 sets of 8 to 12'],['Superman hold','3 holds of 20 seconds'],['Reverse snow angels','3 sets of 12'],['Hollow hold','3 holds of 20 seconds']]},
+5:{n:'Full body and test',focus:'Test your numbers, then a short full-body round',x:[['Max push-ups','1 set, count them'],['Max rows or pull-ups','1 set, count them'],['Squats','3 sets of 20'],['Burpees','3 sets of 8'],['Plank','1 long hold']]}};
 const restPlan={n:'Rest day',x:[['Walk or stretch','10 minutes if you have energy']]};
 const planFor=s=>isTrain(s)?PLAN[pd(s).getDay()]:restPlan;
 const waitDays=p=>p<500?2:p<=3000?7:30;
@@ -346,7 +354,7 @@ function render(auto){if(auto&&($('#obgo')&&!S.settings||dirty())){pending=true;
  if(!S.settings){$('#view').innerHTML=h+onboardHTML();bindOnboard();$('#fab').hidden=true;$('#tabs').hidden=true;return}
  $('#fab').hidden=false;$('#tabs').hidden=false;
  h+=({today:todayHTML,plan:planHTML,body:bodyHTML,money:moneyHTML,you:youHTML})[TAB]();
- $('#view').innerHTML=h;bind();}
+ $('#view').innerHTML=h;bind();checkBadges();}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render(true)},50));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;if(TAB==='money'&&needPin()){askPin()}render();scrollTo(0,0);snap()});
 function snap(){window.claude?.hot?.snapshot?.(()=>({TAB,SUB}))}
@@ -406,11 +414,7 @@ function bindOnboard(){const mv=$('#obmove');if(mv)mv.onclick=moveLocal;const ob
 /* ---------- TODAY ---------- */
 function todayHTML(){const T=today(),d=day(T),mil=isMil(T),light=d.light??mil;const tasks=todayTasks();const open=tasks;const main=open[0],extras=open.slice(1,3);const m=minsNow();
  const tt=totals(),Lv=levelOf(Object.values(tt).reduce((x,y)=>x+y,0)),C=2*Math.PI*60;let h=`<div class="hero"><div class="hx"><div class="day">${esc(nice(T))}</div><div class="row" style="margin-top:8px"><span class="chip">${esc(dayType(T))}</span>${isTrain(T)?'<span class="chip" style="color:var(--body)">Training day</span>':''}<button class="sm ghost" id="light" aria-pressed="${light}">${light?'Light day: on':'Light day: off'}</button></div></div><div class="orb" aria-label="Level ${Lv.l}, ${Math.round(Lv.p*100)}% to the next"><i></i><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="60" fill="none" style="stroke:rgba(255,255,255,.28)" stroke-width="7"/><circle cx="66" cy="66" r="60" fill="none" style="stroke:#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*Lv.p).toFixed(1)} ${C.toFixed(1)}"/><defs><linearGradient id="og"><stop offset="0" style="stop-color:var(--olive)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs></svg><b>LVL<span>${Lv.l}</span></b></div></div>`;
- const mn=moneyNow();const plan=planFor(T);
- h+=`<div class="mini"><div class="card"><div class="k">Money left</div><div class="v" style="color:var(--money)">${needPin()?'Locked':mn.last?fmt(mn.last.moneyLeft):mn.expected!=null?'~'+fmt(mn.expected):'Set up'}</div></div>
- <div class="card"><div class="k">Workout</div><div class="v" style="color:var(--body);font-size:18px">${d.workout?.done?'Done':esc(plan.n)}</div></div>
- <div class="card"><div class="k">Water</div><div class="v" style="color:var(--faith)">${d.water||0}<span class="small mute"> / 8</span></div></div>
- <div class="card"><div class="k">Steps yesterday</div><div class="v" style="color:var(--olive)">${day(addD(T,-1)).steps?fmt(day(addD(T,-1)).steps):'–'}</div></div></div>`;
+ {const c0=S.settings.countdown;if(!c0||!c0.date)h+=`<div class="card cdown"><b>Set your countdown</b><div class="small mute">Count down the days to a date that matters, like the end of your service.</div><button class="sm" id="setcd" style="margin-top:8px">Set it in My week</button></div>`;}
  {const c=S.settings.countdown;if(c&&c.date){const left=diffD(T,c.date),tot=Math.max(1,diffD(c.from||S.settings.created||T,c.date)),pc=Math.max(0,Math.min(1,1-left/tot));const ld=S.settings.longDays||[];const blk=(a,b)=>{let n=0,dd=0,prev=false;for(let x=a;x<b;x=addD(x,1)){const l=ld.includes(pd(x).getDay());if(l){dd++;if(!prev)n++}prev=l}return{n,dd}};const B=ld.length?blk(T,c.date):{n:0,dd:0},Bd=ld.length?blk(c.from||S.settings.created||T,T):{n:0,dd:0};const LL=longLabel().toLowerCase();const inBlk=ld.includes(pd(T).getDay())&&ld.includes(pd(addD(T,-1)).getDay())&&Bd.n>0;const doneB=Math.max(0,Bd.n-(inBlk?1:0)),allB=doneB+B.n;
  h+=left>=0?`<div class="card cdown"><div class="row"><div class="grow"><div class="tiny mute">${esc(c.label)}</div><div class="disp" style="font-size:30px">${left===0?'Today':`${left} day${left===1?'':'s'}`}</div><div class="small mute">${left===0?'This is the day.':`to go, until ${esc(nice(c.date))}, ${esc(c.date.slice(0,4))}`}</div></div><div class="disp" style="font-size:20px;color:var(--olive)">${Math.round(pc*100)}%</div></div><div class="bar2" style="margin-top:10px"><i style="width:${(pc*100).toFixed(1)}%;background:linear-gradient(90deg,var(--olive),var(--blue))"></i></div>${B.n?`<p class="small" style="margin-top:12px"><b>${B.n}</b> block${B.n===1?'':'s'} of ${esc(LL)}s left, ${B.dd} ${esc(LL)}${B.dd===1?'':'s'} in all.</p>${allB<=60?`<div class="dots" style="margin-top:6px" aria-label="${doneB} of ${allB} blocks done">${Array.from({length:allB},(_,i)=>`<span style="width:16px;height:16px;border-radius:50%;display:inline-block;${i<doneB?'background:linear-gradient(135deg,var(--olive),var(--blue))':'border:2px solid var(--gline)'}"></span>`).join('')}</div>`:''}`:''}</div>`:`<div class="card cdown"><b>${esc(c.label)}</b><div class="small mute">That was ${-left} day${left===-1?'':'s'} ago, on ${esc(nice(c.date))}. Well done. You can set a new countdown in You, then My week.</div></div>`}}
  if(m>=18*60&&!d.checked)h+=`<div class="banner"><div class="grow"><b>Your 6 PM check is open.</b><div class="small">Two to fifteen minutes, then you're done for the day.</div></div><button class="pri" id="docheck">Start check</button></div>`;
@@ -420,6 +424,11 @@ function todayHTML(){const T=today(),d=day(T),mil=isMil(T),light=d.light??mil;co
  else if(light&&open.length>1)h+=`<p class="small mute">${open.length-1} more waiting. Light day keeps them out of sight.</p>`;
  const st=staleTasks();if(st.length)h+=`<div class="card"><h3>Still want these?</h3><p class="small mute">They've moved for 10 days or more.</p>${st.slice(0,3).map(t=>`<div class="task"><div class="grow tt">${esc(t.title)}</div><button class="sm" data-keep="${t.id}">Keep</button><button class="sm ghost" data-drop="${t.id}">Let go</button></div>`).join('')}</div>`;
  const p=prayers(T);const names=Object.keys(p);const nx=names.find(k=>p[k]>m);
+ const mn=moneyNow();const plan=planFor(T);
+ h+=`<div class="mini"><div class="card"><div class="k">Money left</div><div class="v" style="color:var(--money)">${needPin()?'Locked':mn.last?fmt(mn.last.moneyLeft):mn.expected!=null?'~'+fmt(mn.expected):'Set up'}</div></div>
+ <div class="card"><div class="k">Workout</div><div class="v" style="color:var(--body);font-size:18px">${d.workout?.done?'Done':esc(plan.n)}</div></div>
+ <div class="card"><div class="k">Water</div><div class="v" style="color:var(--faith)">${d.water||0}<span class="small mute"> / 8</span></div></div>
+ <div class="card"><div class="k">Steps yesterday</div><div class="v" style="color:var(--olive)">${day(addD(T,-1)).steps?fmt(day(addD(T,-1)).steps):'–'}</div></div></div>`;
  h+=ideasHTML(T);
  h+=`<div class="card"><div class="row"><h3 class="grow">Prayer times</h3><span class="tiny mute">${esc(city())}</span></div><div class="pr">${names.map(k=>`<button data-pray="${k}" class="${(d.prayers||[]).includes(k)?'on':''} ${k===nx?'next':''}" aria-pressed="${(d.prayers||[]).includes(k)}"><span>${k}</span><b>${hm(p[k])}</b></button>`).join('')}</div><p class="note">Tap a prayer once you've prayed it. Times are calculated, so they can differ from your mosque by a few minutes.</p></div>`;
  h+=`<div class="card"><h3>Water</h3><div class="dots">${Array.from({length:8},(_,i)=>`<button data-water="${i+1}" class="${(d.water||0)>i?'on':''}" aria-label="${i+1} glasses"></button>`).join('')}</div></div>`;
@@ -443,7 +452,7 @@ const PREP=['Write down every daily task the next role owns','List what the team
 /* ---------- BODY ---------- */
 function bodyHTML(){const T=today(),d=day(T),plan=planFor(T);const logs=Object.values(S.days).filter(x=>x.workout?.done).sort((a,b)=>a.date<b.date?-1:1);
  let h=`<div class="hero"><div class="day">Body</div><p class="mute">Free home training on ${esc((S.settings?.trainDays||[2,3,4,5]).map(i=>DOW[i]).join(', '))}.</p></div>`;
- h+=`<div class="card"><div class="row"><h3 class="grow">Today: ${esc(plan.n)}</h3>${d.workout?.done?'<span class="chip" style="color:var(--body)">Done</span>':''}</div>${plan.x.map(([a,b])=>`<div class="ex"><b>${esc(a)}</b><span class="mute">${esc(b)}</span></div>`).join('')}
+ h+=`${workoutHTML(T,d,plan)}
  ${isTrain(T)?`<div class="split" style="margin-top:10px"><div><label for="wp">Push-ups, your best set</label><input id="wp" inputmode="numeric" value="${d.workout?.push??''}"></div><div><label for="wl">Pull-ups or rows, best set</label><input id="wl" inputmode="numeric" value="${d.workout?.pull??''}"></div></div><button class="pri" id="wdone" style="width:100%;margin-top:10px">${d.workout?.done?'Update':'Done, +30 Body'}</button>`:''}</div>`;
  h+=`<div class="card"><h3>Your strength</h3>${logs.length?chartSVG(logs):'<p class="small mute">Your push-up and pull-up counts show here after your first session.</p>'}${(()=>{const p=logs.filter(x=>x.workout.push);if(p.length<2)return'';const last=p[p.length-1],old=p.find(x=>diffD(x.date,last.date)<=14)||p[0];return `<p class="small" style="margin-top:8px"><b>${last.workout.push} push-ups</b>, ${last.workout.push>=old.workout.push?'up':'down'} from ${old.workout.push} on ${esc(nice(old.date))}.</p>`})()}</div>`;
  const yd=addD(T,-1);const sl=day(yd).sleep;const sleeps=Object.values(S.days).filter(x=>x.sleep).slice(-28);const avg=a=>a.length?(a.reduce((s,x)=>s+x.sleep,0)/a.length).toFixed(1):'-';
@@ -467,7 +476,8 @@ function moneyHTML(){if(needPin())return `<div class="lockbox"><h2>Money is lock
  <div style="margin-top:14px" class="small mute">You should have about</div><div class="disp" style="font-size:40px;color:var(--money)">${fmt(mn.expected)} EGP</div>
  ${mn.gap!=null&&Math.abs(mn.gap)>=1?`<p class="small" style="margin-top:6px">You reported ${fmt(mn.last.moneyLeft)} on ${esc(nice(mn.last.date))}. ${mn.gap>0?`About <b>${fmt(mn.gap)} EGP</b> went on things you didn't log.`:`That's ${fmt(-mn.gap)} more than expected. Did money come in?`}</p>${mn.gap>0?'<button class="sm" id="loggap">Log it as small spends</button>':''}`:''}</div>
  <div class="card"><h3>What's left right now?</h3><div class="row"><input id="mleft" class="grow" inputmode="numeric" placeholder="EGP" value="${d.moneyLeft??''}"><button class="pri" id="mleftb">Save</button></div></div>
- <div class="card"><h3>Log a spend</h3><div class="split" style="grid-template-columns:1fr 2fr"><input id="sa" inputmode="numeric" placeholder="EGP"><input id="sn" placeholder="What for"></div><button style="width:100%;margin-top:8px" id="sadd">Add</button>${(d.spends||[]).length?`<div style="margin-top:8px">${d.spends.map((x,i)=>`<div class="ex"><span>${esc(x.n||'Spend')}</span><span>${fmt(x.a)} EGP <button class="sm ghost" data-unsp="${i}" aria-label="Remove">✕</button></span></div>`).join('')}</div>`:''}</div>`}
+ <div class="card"><h3>Log a spend</h3><div class="split" style="grid-template-columns:1fr 2fr"><input id="sa" inputmode="numeric" placeholder="EGP"><input id="sn" placeholder="What for"></div><div class="row" style="gap:6px;margin-top:8px" role="group" aria-label="Type of spend">${CATS.map(c=>`<button class="sm ${SCAT===c[0]?'pri':''}" data-scat="${c[0]}" aria-pressed="${SCAT===c[0]}">${c[1]}</button>`).join('')}</div><button style="width:100%;margin-top:8px" id="sadd">Add</button>${(d.spends||[]).length?`<div style="margin-top:8px">${d.spends.map((x,i)=>`<div class="ex"><span><span class="area" style="background:${catOf(x)[2]}"></span>${esc(x.n||catOf(x)[1])}</span><span>${fmt(x.a)} EGP <button class="sm ghost" data-unsp="${i}" aria-label="Remove">✕</button></span></div>`).join('')}</div>`:''}</div>`}
+ h+=spendHTML();
  const ice=Object.entries(S.ice).map(([id,x])=>({id,...x})).filter(x=>x.status==='wait'||x.status==='ready').sort((a,b)=>a.until<b.until?-1:1);
  h+=`<div class="card"><h3>The Ice box</h3><p class="small mute">Want to buy something you didn't plan? It waits first: 2 days under 500 EGP, 7 days up to 3,000, 30 days above.</p>
  <div class="split" style="grid-template-columns:2fr 1fr"><input id="in" placeholder="What do you want?"><input id="ip" inputmode="numeric" placeholder="EGP"></div><label for="is">Something you already own that's like it</label><input id="is" placeholder="For example, my black hoodie"><button style="width:100%;margin-top:8px" id="iadd">Put it on ice</button>
@@ -483,6 +493,7 @@ function youHTML(){const t=totals(),tot=Object.values(t).reduce((a,b)=>a+b,0),L=
  <div class="pcard" aria-label="Your player card"><div class="ov">${ov}</div><div class="pos">LVL ${L.l}</div><div class="em">${treeSVG(wk,96)}</div><div class="nm">${esc(S.settings.name||'Player')}</div><div class="st">${Object.entries(AREAS).map(([k,n])=>`<span>${st[k]} <em>${n.slice(0,3).toUpperCase()}</em></span>`).join('')}<span>${wk} <em>WKS</em></span></div></div>
  <p class="small mute" style="text-align:center">${fmt(L.toNext)} XP to level ${L.l+1}. Level 27 by December 31 is the goal.</p>
  <div class="card" style="text-align:center"><h3>Your olive tree</h3><div style="color:var(--ink)">${treeSVG(wk)}</div><p class="small"><b>${esc(treeStage(wk))}</b>, ${wk} branch${wk===1?'':'es'}. Each week you check in, even once, it grows one more. It never shrinks.</p></div>`;
+ h+=reportHTML()+badgesHTML()+careerPathHTML();
  const vis=Object.entries(S.vision).map(([id,x])=>({id,...x})).sort((a,b)=>(a.order||0)-(b.order||0));
  h+=`<div class="card"><div class="row"><h3 class="grow">Vision board</h3><button class="sm" id="vnew">Add</button>${vis.length?'<button class="sm pri" id="wall">Make wallpaper</button>':''}</div><div class="vis">${vis.map(v=>`<div class="v" data-vedit="${v.id}" role="button" tabindex="0">${imgSrc(v)?`<img src="${esc(imgSrc(v))}" alt="${esc(v.title)}">`:'<div class="ph">No picture yet</div>'}<div class="c"><b>${esc(v.title)}</b>${v.obstacle?`<div class="mute">In the way: ${esc(v.obstacle)}</div>`:''}${v.plan?`<div>If ${esc(v.plan)}</div>`:''}</div></div>`).join('')||'<p class="small mute">Add what you want in 2027, like the clothes, the phone, the car or the body. Each one gets the thing in the way and your if-then plan.</p>'}</div></div>`;
  const wkKey=isoWeek(today());const cs2=Object.entries(S.career).map(([id,x])=>({id,...x})).sort((a,b)=>a.week<b.week?1:-1);const cur=cs2.find(c=>c.week===wkKey);
@@ -520,7 +531,7 @@ function bind(){const v=$('#view');const on=(sel,fn)=>v.querySelectorAll(sel).fo
  on('#msave',()=>{const v=+$('#mstart').value;if(v>0){document.activeElement?.blur();put('months',monthKey(today()),{start:v,setAt:today()})}});
  on('#mleftb',()=>{const v=$('#mleft').value.trim();if(v==='')return;document.activeElement?.blur();putDay(today(),d=>{if(d.moneyLeft==null)xpAdd(d,'money',10);d.moneyLeft=+v});toast('Saved')});
  on('#loggap',()=>{const mn=moneyNow();if(mn.gap>0)putDay(today(),d=>{d.spends=d.spends||[];d.spends.push({a:Math.round(mn.gap),n:'Not logged',t:Date.now()})})});
- on('#sadd',()=>{const a=+$('#sa').value;if(!(a>0))return;const n=$('#sn').value.trim();document.activeElement?.blur();putDay(today(),d=>{d.spends=d.spends||[];d.spends.push({a,n,t:Date.now()});xpAdd(d,'money',2)})});
+ on('#sadd',()=>{const a=+$('#sa').value;if(!(a>0))return;const n=$('#sn').value.trim();document.activeElement?.blur();putDay(today(),d=>{d.spends=d.spends||[];d.spends.push({a,n,c:SCAT,t:Date.now()});xpAdd(d,'money',2)})});
  on('[data-unsp]',el=>putDay(today(),d=>{d.spends.splice(+el.dataset.unsp,1);xpAdd(d,'money',-2)}));
  on('#iadd',()=>{const n=$('#in').value.trim(),p=+$('#ip').value;if(!n||!(p>0)){toast('Add what it is and its price.');return}document.activeElement?.blur();const T=today();put('ice',uid(),{name:n,price:p,similar:$('#is').value.trim(),added:T,until:addD(T,waitDays(p)),status:'wait'});toast('On ice for '+waitDays(p)+' days')});
  on('[data-ibuy]',el=>{put('ice',el.dataset.ibuy,{...S.ice[el.dataset.ibuy],status:'bought',done:today()});putDay(today(),d=>xpAdd(d,'money',15))});
@@ -540,6 +551,7 @@ function bind(){const v=$('#view');const on=(sel,fn)=>v.querySelectorAll(sel).fo
  on('#setdebt',()=>{const go=debtSheet;needPin()?askPin(go):go()});
  on('#setphase',weekSheet);
  bindRem(v);
+ bindMore(v);on('#setcd',()=>weekSheet());on('[data-scat]',el=>{SCAT=el.dataset.scat;v.querySelectorAll('[data-scat]').forEach(b=>{const on=b===el;b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on)})});
  bindIdeas(v);
  on('#wadd',()=>{const T=today(),yd=addD(T,-1);formSheet('From your watch',[['s','Steps yesterday',day(yd).steps??'','numeric'],['h','Resting heart rate today (BPM)',day(T).rhr??'','numeric']],f=>{const st=+f.s,hr=+f.h;if(st>0)putDay(yd,x=>{if(x.steps==null)xpAdd(x,'body',5);x.steps=Math.round(st)});if(hr>20&&hr<220)putDay(T,x=>{x.rhr=Math.round(hr)});if(st>0||hr>0)toast('Saved')})});
  on('#linkdev',linkSheet);on('#backup',backup);on('#signout',()=>confirmSheet('Sign out of Level 27 on this device?','Your days stay in your account. You can sign in again any time.',signOut));
@@ -575,6 +587,124 @@ function bindIdeas(v){const T=today(),ids=ideasFor(T);
  v.querySelectorAll('[data-sughide]').forEach(b=>b.onclick=()=>{const x=ids[+b.dataset.sughide];if(x)putDay(T,d=>{d.sugHidden=[...(d.sugHidden||[]),x.title]})});
  const m=v.querySelector('#sugmore');if(m)m.onclick=()=>putDay(T,d=>{d.sugSeed=(d.sugSeed||0)+1});
  const c=v.querySelector('#sugclose');if(c)c.onclick=()=>putDay(T,d=>{d.sugClosed=true})}
+let SCAT='food';
+/* ---------- workouts: full home programs ---------- */
+const HOW={
+ 'Push-ups':{how:'Hands under shoulders, body in one straight line. Lower your chest to a fist above the floor, then push up.',easy:'Hands on a bed or table',hard:'Feet on a chair',rest:90},
+ 'Pike push-ups':{how:'Hips high like an upside-down V. Bend your elbows to bring the top of your head toward the floor, then press up.',easy:'Hands on a step, smaller bend',hard:'Feet on a chair',rest:90},
+ 'Chair dips':{how:'Hands on the edge of a steady chair behind you. Lower until elbows are at 90 degrees, then push up.',easy:'Bend your knees, feet close',hard:'Legs straight, feet on a second chair',rest:75},
+ 'Diamond push-ups':{how:'Thumbs and first fingers touch under your chest. Keep elbows close to your body as you lower.',easy:'On your knees',hard:'Pause 2 seconds at the bottom',rest:75},
+ 'Plank':{how:'Forearms under shoulders, squeeze your belly and glutes, keep your hips level. Breathe slowly.',easy:'On your knees',hard:'Lift one foot, switch halfway',rest:45},
+ 'Squats':{how:'Feet shoulder width, sit back and down until thighs are level with the floor, chest up, then stand.',easy:'Sit down onto a chair and stand',hard:'Jump at the top',rest:75},
+ 'Reverse lunges':{how:'Step one foot back, lower the back knee close to the floor, push through the front heel to stand.',easy:'Hold a wall',hard:'Hold a full backpack',rest:75},
+ 'Glute bridges':{how:'Lie on your back, knees bent. Push through your heels to lift your hips until your body is straight, squeeze, lower.',easy:'Smaller lift',hard:'One leg at a time',rest:60},
+ 'Wall sit':{how:'Back flat on a wall, slide down until knees are at 90 degrees, hold.',easy:'Sit higher',hard:'Hold a full backpack on your lap',rest:60},
+ 'Dead bug':{how:'On your back, arms up, knees over hips. Lower the opposite arm and leg slowly, keep your lower back on the floor.',easy:'Move only the legs',hard:'Slower, 3 seconds each way',rest:45},
+ 'Door towel rows':{how:'Wrap a strong towel around the handles of a closed, locked door. Lean back with straight arms, pull your chest to the door.',easy:'Stand more upright',hard:'Lean back further, feet closer to the door',rest:90},
+ 'Table rows':{how:'Lie under a sturdy table, grip the edge, body straight, pull your chest up to the table.',easy:'Bend your knees',hard:'Feet on a chair',rest:90},
+ 'Superman hold':{how:'Lie on your front, lift arms, chest and legs off the floor, hold and breathe.',easy:'Lift only the arms',hard:'Pulse arms forward and back',rest:45},
+ 'Reverse snow angels':{how:'Lie on your front, arms by your sides, lift them and sweep them over your head and back.',easy:'Smaller arc',hard:'Hold a water bottle in each hand',rest:45},
+ 'Hollow hold':{how:'On your back, lift shoulders and legs, press your lower back to the floor, arms by your ears.',easy:'Knees bent',hard:'Arms and legs lower',rest:45},
+ 'Max push-ups':{how:'One set with good form until you can\'t do one more. Write the number below.',easy:'',hard:'',rest:120},
+ 'Max rows or pull-ups':{how:'One set of door towel rows or pull-ups until you can\'t do one more. Write the number below.',easy:'',hard:'',rest:120},
+ 'Burpees':{how:'Squat, hands down, jump feet back, jump feet in, jump up.',easy:'Step back instead of jumping',hard:'Add a push-up',rest:75},
+};
+const WARM=['Arm circles, 30 seconds each way','20 jumping jacks','10 slow squats','10 hip circles each way','10 wall push-ups'];
+const COOL=['Chest stretch in a doorway, 30 seconds','Thigh stretch, 30 seconds each leg','Child\'s pose, 45 seconds','Slow breathing, 1 minute'];
+const progWeek=()=>Math.max(1,Math.floor(diffD(S.settings?.created||today(),today())/7)+1);
+function workoutHTML(T,d,plan){const done=new Set(d.wx||[]);const train=isTrain(T);const wk=progWeek();
+ const row=([n,dose],i)=>{const h=HOW[n]||{};const on=done.has(n);return `<div class="wxrow"><button class="tick ${on?'on':''}" data-wx="${esc(n)}" aria-label="${on?'Done':'Mark done'}, ${esc(n)}">${on?'✓':''}</button><div class="grow"><div class="row" style="gap:8px"><b class="grow">${esc(n)}</b><span class="small mute">${esc(dose)}</span></div>${train?`<details><summary class="tiny mute">How to do it${h.rest?` · rest ${h.rest} s`:''}</summary><p class="small" style="margin:6px 0">${esc(h.how||'')}</p>${h.easy?`<p class="tiny"><b>Easier:</b> ${esc(h.easy)}. <b>Harder:</b> ${esc(h.hard)}.</p>`:''}</details>`:''}</div></div>`};
+ return `<div class="card"><div class="row"><h3 class="grow">Today: ${esc(plan.n)}</h3>${d.workout?.done?'<span class="chip" style="color:var(--body)">Done</span>':train?`<span class="chip">${done.size} of ${plan.x.length}</span>`:''}</div>${plan.focus?`<p class="small mute">${esc(plan.focus)}. Week ${wk}: add 1 rep to each set compared with last week. When every set reaches the top number, move to the harder version.</p>`:''}
+ ${train?`<details class="wxwarm"><summary class="small"><b>Warm-up</b>, 5 minutes</summary><ul class="small">${WARM.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+ ${plan.x.map(row).join('')}
+ ${train?`<details class="wxwarm"><summary class="small"><b>Cool-down</b>, 3 minutes</summary><ul class="small">${COOL.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}`}
+
+/* ---------- spending ---------- */
+const CATS=[['food','Food','#e8590c'],['transport','Transport','#1c7ed6'],['shopping','Shopping','#ae3ec9'],['bills','Bills','#0ca678'],['fun','Fun','#f59f00'],['other','Other','#868e96']];
+const catOf=x=>CATS.find(c=>c[0]===x.c)||CATS[5];
+function spendsIn(mk){return Object.values(S.days).filter(d=>d.date&&monthKey(d.date)===mk).flatMap(d=>(d.spends||[]).map(x=>({...x,date:d.date})))}
+function spendHTML(){const T=today(),mk=monthKey(T),pm=monthKey(addD(mk+'-01',-1));const cur=spendsIn(mk),prev=spendsIn(pm);const sum=a=>a.reduce((s,x)=>s+(+x.a||0),0);const tot=sum(cur),ptot=sum(prev);
+ if(!cur.length)return `<div class="card"><h3>Where your money went</h3><p class="small mute">Log a spend above with its type, and this month's picture shows here.</p></div>`;
+ const by=CATS.map(c=>({c,v:sum(cur.filter(x=>catOf(x)[0]===c[0]))})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const days=new Set(cur.map(x=>x.date)).size;const dom=+T.slice(8);
+ const top=[...cur].sort((a,b)=>b.a-a.a).slice(0,5);
+ return `<div class="card"><div class="row"><h3 class="grow">Where your money went</h3><span class="small mute">${esc(MON[+mk.slice(5)-1])}</span></div>
+ <div class="mini" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 10px"><div><div class="k">Spent</div><div class="v" style="font-size:24px;color:var(--money)">${fmt(tot)}</div></div><div><div class="k">A day</div><div class="v" style="font-size:24px">${fmt(tot/Math.max(1,dom))}</div></div><div><div class="k">Last month</div><div class="v" style="font-size:24px">${ptot?fmt(ptot):'–'}</div></div></div>
+ ${by.map(({c,v})=>`<div style="margin:8px 0"><div class="row small"><span class="grow"><span class="area" style="background:${c[2]}"></span>${esc(c[1])}</span><b>${fmt(v)} EGP</b><span class="mute" style="min-width:40px;text-align:end">${Math.round(v/tot*100)}%</span></div><div class="bar2" style="margin-top:4px"><i style="width:${(v/by[0].v*100).toFixed(1)}%;background:${c[2]}"></i></div></div>`).join('')}
+ <p class="small" style="margin-top:10px">${by[0]?`Most went on <b>${esc(by[0].c[1].toLowerCase())}</b>.`:''} ${ptot?(tot>ptot?`You've already spent ${fmt(tot-ptot)} EGP more than all of last month.`:`So far ${fmt(ptot-tot)} EGP less than all of last month.`):''} You logged on ${days} day${days===1?'':'s'}.</p>
+ <h3 style="margin-top:12px">Biggest this month</h3>${top.map(x=>`<div class="ex"><span><span class="area" style="background:${catOf(x)[2]}"></span>${esc(x.n||catOf(x)[1])} <span class="tiny mute">${esc(nice(x.date))}</span></span><b>${fmt(x.a)}</b></div>`).join('')}</div>`}
+
+/* ---------- weekly report ---------- */
+function weekStats(end,n=7){const ds=Array.from({length:n},(_,i)=>addD(end,i-n+1));const D=ds.map(s=>day(s));const sum=f=>D.reduce((a,d)=>a+(f(d)||0),0);
+ const trainDays=ds.filter(isTrain).length;const steps=D.filter(d=>d.steps);const sl=D.filter(d=>d.sleep);
+ return{ds,checked:sum(d=>d.checked?1:0),workouts:sum(d=>d.workout?.done?1:0),trainDays,prayers:sum(d=>(d.prayers||[]).length),habits:sum(d=>(d.habits?.a==='yes'?1:0)+(d.habits?.b==='yes'?1:0)),slips:sum(d=>(d.habits?.a==='no'?1:0)+(d.habits?.b==='no'?1:0)),
+  spent:D.reduce((a,d)=>a+(d.spends||[]).reduce((s,x)=>s+(+x.a||0),0),0),water:sum(d=>d.water),tasks:tlist().filter(t=>t.done&&t.doneDate&&ds.includes(t.doneDate)).length,
+  steps:steps.length?Math.round(steps.reduce((a,d)=>a+d.steps,0)/steps.length):null,sleep:sl.length?(sl.reduce((a,d)=>a+d.sleep,0)/sl.length):null,
+  xp:sum(d=>Object.values(d.xp||{}).reduce((a,b)=>a+b,0)),best:Math.max(0,...D.map(d=>+d.workout?.push||0))}}
+function reportHTML(){const T=today();const dow=pd(T).getDay();const n=(dow+1)%7+1;const end=T;const w=weekStats(end,n),p=weekStats(addD(end,-7),n);const early=n<4;
+ const cell=(k,v,was,unit='')=>`<div><div class="k">${esc(k)}</div><div class="v" style="font-size:24px">${v==null?'–':esc(String(v))}${unit}</div>${was!=null&&v!=null&&was!==v?`<div class="tiny ${v>was?'':'mute'}">${v>was?'▲':'▼'} from ${esc(String(was))}</div>`:''}</div>`;
+ const good=[],fix=[];
+ if(w.workouts>=w.trainDays&&w.trainDays)good.push('You trained on every training day so far.');else if(w.trainDays)fix.push(`You trained ${w.workouts} of ${w.trainDays} training days. Put your sessions at a fixed time, like right after work.`);
+ if(w.checked>=n-1&&w.checked)good.push(`You did your 6 PM check ${w.checked} times.`);else fix.push(`${w.checked} of ${n} evening checks done. Try doing it straight after Maghrib.`);
+ if(w.prayers>=n*4)good.push(`${w.prayers} prayers marked.`);else if(w.prayers<n*3)fix.push('Fewer prayers marked than usual. Tap each one right after you pray.');
+ if(w.slips>w.habits)fix.push('Your habits slipped more than they held. Use "I feel an urge" the moment it starts.');else if(w.habits>=8)good.push(`${w.habits} good habit days.`);
+ if(w.sleep!=null&&w.sleep<6.5)fix.push(`Sleep averaged ${w.sleep.toFixed(1)} hours. Aim for 7 before your long days.`);
+ if(p.spent&&w.spent>p.spent*1.3)fix.push(`You spent ${fmt(w.spent-p.spent)} EGP more than the week before. Check the Ice box before buying.`);
+ if(w.best>p.best&&p.best)good.push(`New best: ${w.best} push-ups.`);
+ return `<div class="card"><div class="row"><h3 class="grow">${n===7?'Weekly report':'This week so far'}</h3><span class="small mute">${esc(nice(w.ds[0]))} to ${esc(nice(end))}</span></div>
+ <div class="mini rep" style="margin:8px 0">${cell('Workouts',w.workouts+' / '+w.trainDays,null)}${cell('Evening checks',w.checked,p.checked)}${cell('Prayers',w.prayers,p.prayers)}${cell('Habit days',w.habits,p.habits)}${cell('Tasks done',w.tasks,p.tasks)}${cell('Spent',fmt(w.spent),null)}${cell('Steps a day',w.steps==null?null:fmt(w.steps),null)}${cell('XP',w.xp,p.xp)}</div>
+ ${good.length?`<h3 style="margin-top:10px">What went well</h3>${good.slice(0,3).map(x=>`<p class="small" style="margin:4px 0">✓ ${esc(x)}</p>`).join('')}`:''}
+ ${early?`<p class="small mute" style="margin-top:8px">Day ${n} of 7. Compared with the same days last week. Tips on what to improve come from Tuesday, and the full report on Friday.</p>`:fix.length?`<h3 style="margin-top:10px">What to improve ${n===7?'next week':'this week'}</h3>${fix.slice(0,3).map(x=>`<p class="small" style="margin:4px 0">→ ${esc(x)}</p>`).join('')}`:`<p class="small" style="margin-top:8px">Nothing to fix this week. Keep the same plan.</p>`}</div>`}
+
+/* ---------- badges ---------- */
+function streakOf(f){let best=0,run=0,prev=null;Object.values(S.days).filter(d=>d.date).sort((a,b)=>a.date<b.date?-1:1).forEach(d=>{if(f(d)){run=prev&&diffD(prev,d.date)===1?run+1:1;best=Math.max(best,run);prev=d.date}else{run=0;prev=null}});return best}
+function badgeList(){const D=Object.values(S.days);const cnt=f=>D.filter(f).length;const T=totals(),tot=Object.values(T).reduce((a,b)=>a+b,0),L=levelOf(tot).l;
+ const pushBest=Math.max(0,...D.map(d=>+d.workout?.push||0)),pullBest=Math.max(0,...D.map(d=>+d.workout?.pull||0));const allP=cnt(d=>(d.prayers||[]).length>=5);
+ const dropped=Object.values(S.ice).filter(x=>x.status==='dropped').length;const cdone=Object.values(S.career).filter(c=>c.done).length;const tdone=tlist().filter(t=>t.done).length;
+ const saved=Object.values(S.goals).reduce((a,g)=>a+(+g.saved||0),0);const goalHit=Object.values(S.goals).some(g=>g.target&&g.saved>=g.target);
+ const B=(id,ic,n,need,have,goal)=>({id,ic,n,need,have:Math.min(have,goal),goal,ok:have>=goal});
+ return [B('start','🌱','First step','Do your first 6 PM check',cnt(d=>d.checked),1),B('week','📅','One good week','6 PM check 7 days in a row',streakOf(d=>d.checked),7),B('month','🗓️','Steady month','6 PM check 30 days in a row',streakOf(d=>d.checked),30),
+  B('w1','💪','First session','Finish a workout',cnt(d=>d.workout?.done),1),B('w10','🏋️','Ten sessions','Finish 10 workouts',cnt(d=>d.workout?.done),10),B('w40','🔥','Forty sessions','Finish 40 workouts',cnt(d=>d.workout?.done),40),
+  B('p30','💯','Thirty push-ups','30 push-ups in one set',pushBest,30),B('r15','🧗','Fifteen rows','15 rows or pull-ups in one set',pullBest,15),
+  B('f1','🕌','All five','Mark all 5 prayers in a day',allP,1),B('f7','🌙','A week of prayer','All 5 prayers on 7 days',allP,7),
+  B('h7','🛡️','Seven clean days','Keep both habits 7 days in a row',streakOf(d=>d.habits?.a==='yes'&&d.habits?.b==='yes'),7),B('h30','🏆','Thirty clean days','Keep both habits 30 days in a row',streakOf(d=>d.habits?.a==='yes'&&d.habits?.b==='yes'),30),
+  B('ice3','🧊','Cool head','Drop 3 things from the Ice box',dropped,3),B('save','💰','Saver','Save 5,000 EGP toward your goals',saved,5000),B('goal','🎯','Goal reached','Reach a saving goal',goalHit?1:0,1),
+  B('c4','🧭','Explorer','Finish 4 career steps',cdone,4),B('c12','🚀','On the path','Finish 12 career steps',cdone,12),B('t50','✅','Fifty done','Finish 50 tasks',tdone,50),
+  B('l5','⭐','Level 5','Reach level 5',L,5),B('l10','🌟','Level 10','Reach level 10',L,10)]}
+function badgesHTML(){const b=badgeList(),got=b.filter(x=>x.ok);
+ return `<div class="card"><div class="row"><h3 class="grow">Badges</h3><span class="chip">${got.length} of ${b.length}</span></div><div class="badges">${b.map(x=>`<div class="badge ${x.ok?'on':''}" title="${esc(x.need)}"><div class="bi" aria-hidden="true">${x.ok?x.ic:'🔒'}</div><b class="small">${esc(x.n)}</b><span class="tiny mute">${x.ok?'Earned':esc(x.need)}</span>${x.ok?'':`<div class="bar2" style="height:6px;margin-top:6px"><i style="width:${(x.have/x.goal*100).toFixed(0)}%;background:var(--olive)"></i></div>`}</div>`).join('')}</div></div>`}
+function checkBadges(){try{const k='l27-badges';const seen=new Set(JSON.parse(localStorage.getItem(k)||'null')||[]);const first=!localStorage.getItem(k);const got=badgeList().filter(x=>x.ok);const fresh=got.filter(x=>!seen.has(x.id));localStorage.setItem(k,JSON.stringify(got.map(x=>x.id)));if(!first&&fresh.length)setTimeout(()=>toast('New badge: '+fresh[0].n),400)}catch(e){}}
+
+/* ---------- career path ---------- */
+const TRACKS={
+ ops:{n:'Operations and project management',fit:'Good if you like running teams, plans and daily work.',c:['PMI KICKOFF, project basics in under an hour','https://www.pmi.org/kickoff'],
+  steps:['Finish PMI KICKOFF and write down 3 things you will use at work','Write one project plan for something real: goal, steps, dates, risks','Learn the 5 project phases and map your plan onto them','Track one week of work in a simple board: to do, doing, done','Learn how to write a short weekly status report, then write one','Read 3 job posts for operations or project roles and list the skills they ask for','Pick the 2 skills you lack most and learn one of them this week','Write a one-page case study of a project you ran, with numbers']},
+ data:{n:'Data and business analysis',fit:'Good if you like Excel, numbers and finding answers in data.',c:['Microsoft Learn, Get started with Power BI','https://learn.microsoft.com/training/paths/get-started-power-bi'],
+  steps:['Finish the first 2 modules of Get started with Power BI','Install Power BI Desktop (free) and load one Excel sheet into it','Build one chart that answers a real question from your own numbers','Learn what a data model is and link two tables','Build a one-page dashboard with 3 charts and a title that states the finding','Read 3 job posts for data analyst roles and list the skills they ask for','Learn the basics of SQL: select, where, group by','Publish a short case study of your dashboard: question, data, answer']},
+ finance:{n:'Finance and banking operations',fit:'Good if you like money flows, accuracy and daily closing.',c:['Coursera, Financial Markets by Yale','https://www.coursera.org/learn/financial-markets-global'],
+  steps:['Watch week 1 of Financial Markets and note 5 new words','Explain in your own words how a bank makes money','Learn how a cash flow statement works, using one real company report','Build a monthly budget model in Excel for a small business','Watch week 2 of Financial Markets','Read 3 job posts in banking or finance operations and list the skills they ask for','Learn what a reconciliation is and do one on your own spending','Write a one-page summary of what you do well with money and numbers']},
+ product:{n:'Building digital products',fit:'Good if you like making apps, websites and tools.',c:['freeCodeCamp, Responsive Web Design (free)','https://www.freecodecamp.org/'],
+  steps:['Finish the first 3 lessons of Responsive Web Design','Write down one problem a small business near you has','Sketch on paper a simple app that solves it: 3 screens','Build the first screen as a web page','Show it to one person and write down what confused them','Read 3 job posts for product or no-code roles and list the skills they ask for','Learn how to write a short product brief, then write one','Publish your project and write how you built it']}};
+const PATH_END=['Update your CV with what you learned and built','Make a list of 10 companies you would like to work for','Write a short LinkedIn post about your project','Apply to 3 jobs and ask one person for a referral'];
+const pathOf=()=>S.settings?.path||{rate:{},track:null,done:[]};
+function savePath(p){put('settings','settings',{...S.settings,path:p})}
+function careerPathHTML(){const p=pathOf();const ids=Object.keys(TRACKS);const rated=ids.filter(k=>p.rate?.[k]);
+ let h=`<div class="card"><div class="row"><h3 class="grow">Career path</h3><span class="chip">${p.track?'Stage 3 of 4':rated.length<ids.length?'Stage 1 of 4':'Stage 2 of 4'}</span></div>`;
+ if(!p.track){h+=`<p class="small mute">Stage 1: try each field for about an hour using its free course, then rate how much you liked it. Stage 2: pick one. Stage 3: one step a week. Stage 4: get ready to apply.</p>`+ids.map(k=>{const t=TRACKS[k],r=p.rate?.[k]||0;return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(t.n)}</b><p class="tiny mute" style="margin:2px 0 6px">${esc(t.fit)}</p><a class="small" href="${esc(t.c[1])}" target="_blank" rel="noopener">${esc(t.c[0])}</a><div class="row" style="gap:6px;margin-top:8px"><span class="tiny mute">How much did you like it?</span>${[1,2,3,4,5].map(n=>`<button class="sm ${r===n?'pri':''}" data-prate="${k}" data-v="${n}" aria-pressed="${r===n}">${n}</button>`).join('')}</div></div>`}).join('');
+  const best=[...ids].sort((a,b)=>(p.rate?.[b]||0)-(p.rate?.[a]||0))[0];
+  h+=rated.length?`<p class="small" style="margin-top:10px">Stage 2: ${rated.length<ids.length?`rate the other ${ids.length-rated.length} first, or pick now.`:`your favourite is <b>${esc(TRACKS[best].n.toLowerCase())}</b>.`}</p><div class="row" style="margin-top:6px">${ids.filter(k=>p.rate?.[k]).sort((a,b)=>p.rate[b]-p.rate[a]).map(k=>`<button class="sm ${k===best?'pri':''}" data-ptrack="${k}">Pick ${esc(TRACKS[k].n.split(' ')[0].toLowerCase())}</button>`).join('')}</div>`:'';
+  return h+'</div>'}
+ const t=TRACKS[p.track];const all=[...t.steps,...PATH_END];const done=new Set(p.done||[]);const next=all.findIndex((_,i)=>!done.has(i));
+ const wk=isoWeek(today());const cur=Object.values(S.career).find(c=>c.week===wk);
+ h+=`<p class="small"><b>${esc(t.n)}</b>. ${done.size} of ${all.length} steps done.</p><div class="bar2" style="margin:6px 0 10px"><i style="width:${(done.size/all.length*100).toFixed(0)}%;background:var(--olive)"></i></div>`;
+ h+=all.map((s,i)=>`<div class="task ${done.has(i)?'done':''}"><button class="tick ${done.has(i)?'on':''}" data-pstep="${i}" aria-label="${done.has(i)?'Done':'Mark done'}, step ${i+1}">${done.has(i)?'✓':''}</button><div class="grow"><div class="tt small">${i+1}. ${esc(s)}</div>${i===t.steps.length?'<div class="tiny mute">Stage 4: get ready to apply</div>':''}</div>${i===next&&!cur?`<button class="sm" data-pweek="${i}">This week</button>`:''}</div>`).join('');
+ h+=`<p class="note">Free course: <a href="${esc(t.c[1])}" target="_blank" rel="noopener">${esc(t.c[0])}</a>. <button class="sm ghost" id="preset">Change field</button></p></div>`;return h}
+function bindMore(v){const on=(sel,fn)=>v.querySelectorAll(sel).forEach(el=>el.onclick=e=>fn(el,e));
+ on('[data-wx]',el=>{const n=el.dataset.wx;putDay(today(),d=>{const s=new Set(d.wx||[]);s.has(n)?s.delete(n):s.add(n);d.wx=[...s]})});
+ on('[data-prate]',el=>{const p=pathOf();savePath({...p,rate:{...(p.rate||{}),[el.dataset.prate]:+el.dataset.v}})});
+ on('[data-ptrack]',el=>{const p=pathOf();savePath({...p,track:el.dataset.ptrack,done:[]});toast('Your career path is set')});
+ on('[data-pstep]',el=>{const p=pathOf(),i=+el.dataset.pstep,s=new Set(p.done||[]);const was=s.has(i);was?s.delete(i):s.add(i);savePath({...p,done:[...s]});putDay(today(),d=>xpAdd(d,'career',was?-20:20));if(!was)toast('+20 Career')});
+ on('[data-pweek]',el=>{const p=pathOf(),t=TRACKS[p.track],all=[...t.steps,...PATH_END];put('career',uid(),{week:isoWeek(today()),step:all[+el.dataset.pweek],done:false});toast('Set as this week\'s career step')});
+ on('#preset',()=>confirmSheet('Change your career field?','Your ratings stay. Steps you ticked in this field are cleared.',()=>{const p=pathOf();savePath({...p,track:null,done:[]})}))}
 /* ---------- reminders (web push) ---------- */
 const REMS=[['check','6 PM check','Every day at 6 PM, unless you already did it'],['review','Friday check-in','Fridays at 4 PM'],['prayers','Prayer times','At each prayer time for your city'],['month','New month money','On the 1st at 10 AM, until you enter how much you have'],['ice','Ice box wait over','At 10 AM on the day a wait ends']];
 const remOn=k=>(S.settings?.reminders||{})[k]!==false;
