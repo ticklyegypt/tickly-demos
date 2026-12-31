@@ -1357,7 +1357,7 @@ function openSettings() {
     toggle(T.sound, prefs.sound, v => pf('sound', v), h('button.btn.xs', {type: 'button', style: {marginInlineStart: 'auto'}, onclick: () => { const was = prefs.sound; prefs.sound = true; chime(); prefs.sound = was; }}, T.testSound)),
     toggle(T.notif, prefs.notif && 'Notification' in window && Notification.permission === 'granted', async v => { if (!v) return pf('notif', false); if (!('Notification' in window)) return false; const p = await Notification.requestPermission(); return pf('notif', p === 'granted'); }),
     !DEMO && toggle(T.samples, prefs.samples, v => { pf('samples', v); render(); return v; }),
-    toggle(T.themeDark, !prefs.light, v => { setTheme(!v); return v; }),
+    toggle(T.themeDark, !prefs.light, v => { setTheme(!v, {currentTarget: document.activeElement && document.activeElement.classList.contains('tg') ? document.activeElement : null}); return v; }),
     h('div.sw', h('span', T.lang), h('div.seg', ['ar', 'en'].map(x => h('button', {type: 'button', 'aria-pressed': String(lang === x), onclick: () => { s.close(); setLang(x); }}, x === 'ar' ? T.langAr : T.langEn)))),
     h('h4', T.install), h('p.mute', {style: {fontSize: '13px', margin: 0}}, T.installHow),
     installBtn && h('button.btn.sm', {type: 'button', style: {marginTop: '8px'}, onclick: async () => { installBtn.prompt(); installBtn = null; s.close(); }}, ic('dl'), T.install2),
