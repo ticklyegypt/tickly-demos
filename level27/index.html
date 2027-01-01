@@ -186,6 +186,13 @@ details summary{cursor:pointer}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
 .badge{border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;opacity:.75}.badge.on{opacity:1;background:#eef4ff;border-color:#c7d8fb}.badge .bi{font-size:24px;line-height:1.2}
 @media(max-width:520px){.mini.rep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card.tapcard{cursor:pointer;transition:transform .15s,box-shadow .15s}.card.tapcard:active{transform:scale(.985)}
+.dbars{position:relative;display:flex;align-items:flex-end;gap:3px;padding-top:4px}.dbars .db{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.dbars .dv{width:100%;border-radius:5px}.dbars .db span{height:18px;line-height:18px;white-space:nowrap;font-size:10px}
+.dgoal{position:absolute;inset-inline:0;border-top:2px dashed var(--line)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:8px}
+.hdots{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:8px 0}.hdots span{aspect-ratio:1;border-radius:50%}
+.ptab{width:100%;border-collapse:collapse;text-align:center}.ptab td,.ptab th{padding:6px 2px;border-bottom:1px solid var(--line)}.ptab td:first-child{text-align:start}
 </style>
 </head>
 <body>
@@ -377,7 +384,7 @@ function render(auto){if(auto&&($('#obgo')&&!S.settings||dirty())){pending=true;
  if(!S.settings){$('#view').innerHTML=h+onboardHTML();bindOnboard();$('#fab').hidden=true;$('#tabs').hidden=true;return}
  $('#fab').hidden=false;$('#tabs').hidden=false;
  h+=({today:todayHTML,plan:planHTML,body:bodyHTML,money:moneyHTML,you:youHTML})[TAB]();
- $('#view').innerHTML=h;bind();checkBadges();}
+ $('#view').innerHTML=h;bind();detailCards($('#view'));checkBadges();}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render(true)},50));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;if(TAB==='money'&&needPin()){askPin()}render();scrollTo(0,0);snap()});
 function snap(){window.claude?.hot?.snapshot?.(()=>({TAB,SUB}))}
@@ -623,6 +630,67 @@ function podReadings(){return Object.values(S.days).filter(d=>d.date&&d.pod!=nul
 function podByDay(){const r=podReadings(),o={};r.forEach((d,i)=>{if(i===0)return;const p=r[i-1],v=d.pod-p.pod;o[d.date]=v>=0?v:d.pod});return o}
 function podHTML(T){const r=podReadings(),by=podByDay(),d=day(T),prev=r.filter(x=>x.date<T).pop();const ds7=Array.from({length:7},(_,i)=>addD(T,i-6));const vals=ds7.map(x=>by[x]);const have=vals.filter(v=>v!=null);const avg=have.length?Math.round(have.reduce((a,b)=>a+b,0)/have.length):null;const mx=Math.max(1,...have);
  return `<div class="card"><div class="row"><h3 class="grow">Pod counter</h3>${by[T]!=null?`<span class="chip">${fmt(by[T])} today</span>`:''}</div><p class="small mute" style="margin:2px 0 8px">Type the number your pod shows, once a day. ${prev?`Last reading ${fmt(prev.pod)} on ${esc(nice(prev.date))}.`:'The first reading starts the count.'}</p><div class="row"><input id="podv" class="grow" inputmode="numeric" placeholder="${prev?fmt(prev.pod):'Number on the pod'}" value="${d.pod??''}" aria-label="Number on the pod"><button class="pri" id="pods">Save</button></div>${have.length?`<div class="row" style="align-items:flex-end;gap:6px;height:70px;margin-top:12px" aria-label="Puffs a day, last 7 days">${ds7.map((x,i)=>`<div style="flex:1;text-align:center"><div style="height:${vals[i]==null?2:Math.max(3,Math.round(vals[i]/mx*48))}px;background:${vals[i]==null?'var(--line)':'var(--blue)'};border-radius:6px"></div><div class="tiny mute">${DOW[pd(x).getDay()].slice(0,2)}</div></div>`).join('')}</div><p class="small" style="margin:8px 0 0">${avg!=null?`About ${fmt(avg)} puffs a day over the days you logged this week.`:''}</p>`:''}</div>`}
+/* ---------- tap a card for its detail page ---------- */
+const lastN=(n,end=today())=>Array.from({length:n},(_,i)=>addD(end,i-n+1));
+const avgOf=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null};
+const short=s=>MON[+s.slice(5,7)-1]+' '+(+s.slice(8));
+function bars(vals,labels,o={}){const color=o.color||'var(--blue)',h=o.h||90;const mx=Math.max(1,o.goal||0,...vals.filter(v=>v!=null));const every=Math.ceil(vals.length/10);
+ return `<div class="dbars" style="height:${h+22}px" role="img" aria-label="${esc(o.label||'Chart')}">${o.goal?`<div class="dgoal" style="bottom:${22+o.goal/mx*h}px"></div>`:''}${vals.map((v,i)=>`<div class="db"><div class="dv" title="${esc(labels[i])}: ${v==null?'–':fmt(v)}" style="height:${v==null?2:Math.max(3,Math.round(v/mx*h))}px;background:${v==null?'var(--line)':(o.colorOf?o.colorOf(v):color)}"></div><span class="tiny mute">${i%every===0||i===vals.length-1?esc(labels[i]):''}</span></div>`).join('')}</div>`}
+const sgrid=items=>`<div class="dgrid">${items.filter(Boolean).map(([k,v,n])=>`<div><div class="tiny mute">${esc(k)}</div><div class="disp" style="font-size:22px">${v}</div>${n?`<div class="tiny mute">${esc(n)}</div>`:''}</div>`).join('')}</div>`;
+const dsec=(t,b)=>`<h3 style="margin:18px 0 8px">${esc(t)}</h3>${b}`;
+function dsheet(title,body){openSheet(`<div class="row" style="margin-bottom:6px"><h2 class="grow" style="margin:0">${esc(title)}</h2><button class="sm ghost" data-close>Close</button></div>${body}`)}
+function detailService(){const c=S.settings.countdown,T=today();if(!c?.date)return weekSheet();const ld=S.settings.longDays||[];const isL=x=>ld.includes(pd(x).getDay());
+ let exd=0;(c.extra||[]).forEach(e=>{for(let x=e.from;x<=e.to&&x<T;x=addD(x,1)){const w=pd(x).getDay();if(w!==5&&!ld.includes(w))exd++}});
+ let usual=0;if(c.started)for(let x=c.from;x<T;x=addD(x,1))if(isL(x))usual++;const fut=[];for(let x=T;x<c.date;x=addD(x,1))if(isL(x))fut.push(x);
+ const served=usual+exd,total=served+fut.length,left=diffD(T,c.date);const blocks=[];fut.forEach(x=>{const b=blocks[blocks.length-1];if(b&&diffD(b[1],x)===1)b[1]=x;else blocks.push([x,x])});
+ const ms=[50,75,90].map(p=>{const need=Math.ceil(total*p/100)-served;return[p,need<=0?null:fut[need-1]]});
+ const pc=c.started&&total?served/total:null;const months=Math.floor(left/30.44);
+ let h=sgrid([['Days left',fmt(left),`until ${nice(c.date)}`],['Weeks left',(left/7).toFixed(1)],['Blocks left',blocks.length,'Sat, Sun and Mon'],['Service days left',fut.length],c.started?['Service days done',served,exd?`${usual} usual + ${exd} extra`:'']:null,pc!=null?['Done',Math.round(pc*100)+'%','of your service days']:null]);
+ if(pc!=null)h+=`<div class="bar2" style="margin:12px 0 4px"><i style="width:${(pc*100).toFixed(1)}%;background:linear-gradient(90deg,var(--olive),var(--blue))"></i></div><p class="tiny mute">Started ${esc(nice(c.from))}, ${c.from.slice(0,4)}. ${fmt(diffD(c.from,T))} days ago.</p>`;
+ if(c.started)h+=dsec('Milestones',ms.map(([p,d])=>`<div class="ex"><span>${p}% done</span><b>${d?esc(nice(d)):'Reached'}</b></div>`).join('')+`<div class="ex"><span>Last day</span><b>${esc(nice(c.date))}</b></div>`);
+ h+=dsec('Next blocks',blocks.slice(0,6).map((b,i)=>`<div class="ex"><span>${i===0&&b[0]===T?'Now':'Block '+(i+1)}</span><b>${esc(short(b[0]))}${b[1]!==b[0]?' to '+esc(short(b[1])):''}</b></div>`).join('')||'<p class="small mute">No blocks left.</p>');
+ const byM={};blocks.forEach(b=>{const k=monthKey(b[0]);byM[k]=(byM[k]||0)+1});h+=dsec('Blocks left by month',bars(Object.values(byM),Object.keys(byM).map(k=>MON[+k.slice(5)-1]),{label:'Blocks left each month',h:70}));
+ if(c.extra?.length)h+=dsec('Extra time',c.extra.map(e=>`<div class="ex"><span>${esc(short(e.from))} to ${esc(short(e.to))}, ${e.from.slice(0,4)}</span><b>every day but Friday</b></div>`).join(''));
+ h+=`<button class="sm" style="margin-top:16px" id="dedit">Change dates in My week</button>`;
+ dsheet(c.label||'Countdown',h);$('#dedit').onclick=()=>{closeSheet();weekSheet()}}
+function detailPod(){const by=podByDay(),r=podReadings(),T=today();const d30=lastN(30),v30=d30.map(x=>by[x]??null);const w1=lastN(7).map(x=>by[x]??null),w0=lastN(7,addD(T,-7)).map(x=>by[x]??null);
+ const sum=a=>a.filter(v=>v!=null).reduce((p,q)=>p+q,0);const a1=avgOf(w1),a0=avgOf(w0);const mk=monthKey(T);const mon=Object.entries(by).filter(([k])=>monthKey(k)===mk).map(e=>e[1]);const all=Object.entries(by);
+ const lo=all.length?all.reduce((m,e)=>e[1]<m[1]?e:m):null,hi=all.length?all.reduce((m,e)=>e[1]>m[1]?e:m):null;
+ let h=sgrid([['Today',by[T]!=null?fmt(by[T]):'–','puffs'],['Yesterday',by[addD(T,-1)]!=null?fmt(by[addD(T,-1)]):'–','puffs'],['Last 7 days',fmt(sum(w1)),a1!=null?`about ${fmt(a1)} a day`:''],['This month',fmt(sum(mon)),`${mon.length} day${mon.length===1?'':'s'} logged`],a1!=null&&a0!=null?['Change',(a1>a0?'+':'')+Math.round((a1-a0)/Math.max(1,a0)*100)+'%','vs the 7 days before']:null,r.length?['Pod shows',fmt(r[r.length-1].pod),'last reading']:null]);
+ h+=dsec('Puffs a day, last 30 days',all.length?bars(v30,d30.map(short),{label:'Puffs a day, last 30 days'}):'<p class="small mute">Log two readings to see your puffs a day.</p>');
+ if(lo)h+=dsec('Your days',`<div class="ex"><span>Fewest</span><b>${fmt(lo[1])} on ${esc(short(lo[0]))}</b></div><div class="ex"><span>Most</span><b>${fmt(hi[1])} on ${esc(short(hi[0]))}</b></div>`);
+ h+=dsec('Readings',r.slice(-14).reverse().map(x=>`<div class="ex"><span>${esc(nice(x.date))}</span><b>${fmt(x.pod)}${by[x.date]!=null?` <span class="tiny mute">(${fmt(by[x.date])} puffs)</span>`:''}</b></div>`).join('')||'<p class="small mute">No readings yet.</p>');
+ dsheet('Pod counter',h)}
+function detailMoney(){const T=today(),mk=monthKey(T),mm=monthMoney(mk);const dom=+T.slice(8);const days=Array.from({length:dom},(_,i)=>mk+'-'+String(i+1).padStart(2,'0'));const per=days.map(x=>(day(x).spends||[]).reduce((a,s)=>a+(+s.a||0),0));
+ const un=unpaidFor(mk);let h=sgrid([['Came in',fmt(mm.income)],mm.carry?['Carried over',fmt(mm.carry)]:null,['Payments paid',(mm.fixed?'−':'')+fmt(mm.fixed)],['Spent',(mm.spent?'−':'')+fmt(mm.spent)],['Left',fmt(mm.left),mm.last?'from what you reported':'worked out'],['A day so far',fmt(mm.spent/Math.max(1,dom))],un.length?['Still to pay',fmt(un.reduce((a,x)=>a+(+x.amount||0),0)),un.length+' payment'+(un.length===1?'':'s')]:null]);
+ const dl=diffD(T,nextMk(mk)+'-01'),owe=un.reduce((a,x)=>a+(+x.amount||0),0),free=mm.left-owe;if(dl>0&&mm.left>0)h+=`<p class="small" style="margin-top:10px">${free>0?`With ${dl} day${dl===1?'':'s'} left this month${owe?' and your payments still to pay set aside':''}, you can spend about <b>${fmt(free/dl)} EGP a day</b>.`:`Your payments still to pay are more than what's left this month.`}</p>`;
+ h+=dsec('Spent each day this month',bars(per,days.map(short),{label:'Spent each day this month',color:'var(--money)'}));
+ h+='<div style="margin-top:18px">'+spendHTML().replace(/^<div class="card">/,'<div>')+'</div>';
+ const ms=[2,1,0].map(i=>{let k=mk;for(let j=0;j<i;j++)k=prevMk(k);return k});h+=dsec('Last 3 months',ms.map(k=>{const x=monthMoney(k);return `<div class="ex"><span>${esc(MON[+k.slice(5)-1])} ${k.slice(0,4)}</span><b>${x.total?`${fmt(x.total)} in, ${fmt(x.spent)} spent, ${fmt(x.left)} left`:'–'}</b></div>`}).join(''));
+ dsheet('Money in '+MON[+mk.slice(5)-1],h)}
+function detailWorkout(){const T=today();const L=Object.values(S.days).filter(d=>d.date&&d.workout?.done).sort((a,b)=>a.date<b.date?1:-1);const bp=Math.max(0,...L.map(d=>+d.workout.push||0)),bl=Math.max(0,...L.map(d=>+d.workout.pull||0));
+ const d28=lastN(28).filter(x=>x>=(S.settings.created||'')&&x<=today()),tr=d28.filter(isTrain),dn=tr.filter(x=>day(x).workout?.done).length;const mk=monthKey(T);
+ let h=sgrid([['This month',L.filter(d=>monthKey(d.date)===mk).length,'sessions'],['Last 4 weeks',`${dn} of ${tr.length}`,'training days done'],['Best push-ups',bp||'–'],['Best rows',bl||'–'],['Week',progWeek(),'of your plan']]);
+ const pts=L.filter(d=>d.workout.push).slice(0,12).reverse();if(pts.length)h+=dsec('Push-ups, best set',bars(pts.map(d=>+d.workout.push),pts.map(d=>short(d.date)),{label:'Push-ups by session',color:'var(--body)'}));
+ h+=dsec('Your week',[2,3,4,5].map(w=>{const p=PLAN[w];return `<details class="wxwarm"><summary class="small"><b>${esc(DOW[w])}: ${esc(p.n)}</b></summary><ul class="small">${p.x.map(([n,dz])=>`<li><b>${esc(n)}</b>, ${esc(dz)}${HOW[n]?`. ${esc(HOW[n].how)}`:''}</li>`).join('')}</ul></details>`}).join(''));
+ h+=dsec('Past sessions',L.slice(0,10).map(d=>`<div class="ex"><span>${esc(nice(d.date))}</span><b>${esc(planFor(d.date).n)}${d.workout.push?` · ${d.workout.push} push`:''}${d.workout.pull?` · ${d.workout.pull} rows`:''}</b></div>`).join('')||'<p class="small mute">Your sessions show here once you finish one.</p>');
+ dsheet('Workouts',h)}
+function detailWater(){const d14=lastN(14),v=d14.map(x=>S.days[x]?(S.days[x].water||0):null);const mk=monthKey(today());const full=Object.values(S.days).filter(d=>d.date&&monthKey(d.date)===mk&&(d.water||0)>=8).length;const a=avgOf(v);
+ dsheet('Water',sgrid([['Today',(day(today()).water||0)+' / 8'],['A day',a!=null?a.toFixed(1):'–','last 14 days'],['All 8 glasses',full,'days this month']])+dsec('Glasses a day, last 14 days',bars(v,d14.map(short),{goal:8,label:'Glasses of water a day',colorOf:x=>x>=8?'var(--body)':'var(--blue)'})))}
+function detailPrayer(){const d7=lastN(7),P=['Fajr','Dhuhr','Asr','Maghrib','Isha'];const d30=lastN(30);const cnt=P.map(k=>d30.filter(x=>(day(x).prayers||[]).includes(k)).length);const all5=d30.filter(x=>(day(x).prayers||[]).length>=5).length;
+ let h=sgrid([['All five',all5,'days, last 30'],['Marked',cnt.reduce((a,b)=>a+b,0),'prayers, last 30 days']]);
+ h+=dsec('Last 7 days',`<table class="ptab"><tr><th></th>${P.map(k=>`<th class="tiny">${k.slice(0,3)}</th>`).join('')}</tr>${d7.map(x=>`<tr><td class="tiny">${esc(DOW[pd(x).getDay()].slice(0,3))} ${esc(short(x))}</td>${P.map(k=>`<td>${(day(x).prayers||[]).includes(k)?'<span style="color:var(--body)">✓</span>':'<span class="mute">·</span>'}</td>`).join('')}</tr>`).join('')}</table>`);
+ h+=dsec('Each prayer, last 30 days',bars(cnt,P,{label:'Days each prayer was marked',h:70,color:'var(--faith)'}));dsheet('Prayers',h)}
+function detailHabits(){if(needPin())return;const st=S.settings,d30=lastN(30);let h='';['a','b'].forEach(k=>{const s=habitStats(k);let run=0;for(let i=d30.length-1;i>=0;i--){if(day(d30[i]).habits?.[k]==='yes')run++;else if(i<d30.length-1||day(d30[i]).habits?.[k])break}
+  h+=dsec(st.habits?.[k]||'Habit',sgrid([['Good days',s.good,'this month'],['Run now',run,'days'],['Best run',s.best,'days']])+`<div class="hdots" aria-label="Last 30 days">${d30.map(x=>{const v=day(x).habits?.[k];return `<span title="${esc(short(x))}" style="background:${v==='yes'?'var(--body)':v==='no'?'var(--danger,#e03131)':'var(--line)'}"></span>`}).join('')}</div><p class="tiny mute">Last 30 days. Green is kept, red is a slip, grey is not marked.</p>`)});dsheet('Your two habits',h)}
+function detailWatch(){const d14=lastN(14),st=d14.map(x=>S.days[x]?.steps??null),sl=d14.map(x=>S.days[x]?.sleep??null),hr=d14.map(x=>S.days[x]?.rhr??null);const a=avgOf(st),b=avgOf(sl),c=avgOf(hr);
+ dsheet('Steps and sleep',sgrid([['Steps a day',a!=null?fmt(a):'–','last 14 days'],['Sleep',b!=null?b.toFixed(1)+' h':'–','a night'],['Resting heart',c!=null?Math.round(c):'–','bpm']])+dsec('Steps, last 14 days',bars(st,d14.map(short),{goal:8000,label:'Steps a day',colorOf:x=>x>=8000?'var(--body)':'var(--blue)'}))+dsec('Sleep, last 14 days',bars(sl,d14.map(short),{goal:7,label:'Hours of sleep',color:'var(--mind,#7048e8)'})))}
+function detailTasks(){const d7=lastN(7);const done=tlist().filter(t=>t.done&&t.doneDate&&d7.includes(t.doneDate)).sort((a,b)=>a.doneDate<b.doneDate?1:-1);const open=tlist().filter(t=>!t.done&&!t.dropped);
+ dsheet('Your tasks',sgrid([['Done',done.length,'last 7 days'],['Still open',open.length]])+dsec('Done this week',done.map(t=>`<div class="ex"><span>${esc(t.title)}</span><b class="tiny mute">${esc(short(t.doneDate))}</b></div>`).join('')||'<p class="small mute">Nothing ticked off in the last 7 days.</p>')+dsec('Open',open.slice(0,12).map(t=>`<div class="ex"><span>${esc(t.title)}</span><b class="tiny mute">${t.date?esc(short(t.date)):''}</b></div>`).join('')||'<p class="small mute">No open tasks.</p>'))}
+const DETAIL={countdown:detailService,'Pod counter':detailPod,'Money left':detailMoney,'Workout':detailWorkout,'Water':detailWater,'Steps yesterday':detailWatch,'Prayer times':detailPrayer,'Your two habits':detailHabits,'Your strength':detailWorkout,'From your watch':detailWatch,'Sleep last night':detailWatch,'Where your money went':detailMoney,"What's left right now?":detailMoney,'Log a spend':detailMoney,'What you owe':detailMoney,'Money that came in':detailMoney,money:detailMoney,'Two small extras':detailTasks,'Main thing':detailTasks};
+function detailCards(v){v.querySelectorAll('.card').forEach(c=>{let key=null;if(c.classList.contains('cdown'))key=S.settings?.countdown?.date?'countdown':null;else if(c.closest('.mini'))key=c.querySelector('.k')?.textContent.trim();else if(c.classList.contains('main'))key='Main thing';else if(c.textContent.includes('You should have about'))key='money';else{const h=c.querySelector('h3');const t=h?.textContent.trim()||'';key=/^Today: /.test(t)?'Workout':t}
+  const fn=DETAIL[key];if(!fn)return;c.classList.add('tapcard');c.addEventListener('click',e=>{if(e.target.closest('button,a,input,select,textarea,label,details,summary,[data-pray],[data-water]'))return;fn()});
+  if(c.closest('.mini')){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label',key+', open details');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}})}
 let SCAT='food';
 /* ---------- workouts: full home programs ---------- */
 const HOW={
