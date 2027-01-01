@@ -188,8 +188,8 @@ details summary{cursor:pointer}
 @media(max-width:520px){.mini.rep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .card.foldable>.cardhead{cursor:pointer;position:relative;padding-inline-end:30px}
-.card.foldable>.cardhead .chev{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-60%);font-size:20px;line-height:1;color:var(--mute);transition:transform .2s}
-.card.foldable.shut>.cardhead .chev{transform:translateY(-60%) rotate(-90deg)}
+.card.foldable>.cardhead .chev{position:absolute;inset-inline-end:-6px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;color:var(--mute);transition:transform .2s;background:none;border:0;box-shadow:none;min-height:36px;min-width:36px;padding:0}
+.card.foldable.shut>.cardhead .chev{transform:translateY(-50%) rotate(-90deg)}
 .card.foldable.shut>:not(.cardhead){display:none!important}
 .card.foldable.shut>.cardhead{margin-bottom:0}
 .mini>.card.tap{cursor:pointer;transition:transform .15s}.mini>.card.tap:active{transform:scale(.97)}
@@ -641,10 +641,9 @@ function foldCards(v){
   if(c.classList.contains('cdown')){head=c.querySelector(':scope>.row');title='countdown'}else if(row&&(!h3||c.children[0]===row)){head=row;title=row.querySelector('h3').textContent.trim()}else if(h3&&c.children[0]===h3){head=h3;title=h3.textContent.trim()}
   if(!head||c.children.length<2)return;if(/^Today: /.test(title))title='Workout';
   const shut=title in FOLD?FOLD[title]:FOLD_DEFAULT.includes(title);head.classList.add('cardhead');c.classList.add('foldable');c.classList.toggle('shut',shut);
-  const chev=document.createElement('span');chev.className='chev';chev.setAttribute('aria-hidden','true');chev.textContent='⌄';head.appendChild(chev);
-  head.setAttribute('role','button');head.tabIndex=0;head.setAttribute('aria-expanded',String(!shut));
-  const tog=e=>{if(e.target.closest('button,a,input,select,textarea')&&e.target.closest('.cardhead')===head&&!e.target.closest('.chev'))return;const now=!c.classList.contains('shut');c.classList.toggle('shut',now);head.setAttribute('aria-expanded',String(!now));FOLD[title]=now;try{localStorage.setItem('l27-fold',JSON.stringify(FOLD))}catch(x){}};
-  head.addEventListener('click',tog);head.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===head){e.preventDefault();tog(e)}})})}
+  const nm=title==='countdown'?'countdown details':title;const chev=document.createElement('button');chev.type='button';chev.className='chev';chev.textContent='⌄';chev.setAttribute('aria-expanded',String(!shut));chev.setAttribute('aria-label',(shut?'Show ':'Hide ')+nm);head.appendChild(chev);
+  const tog=e=>{if(e.target.closest('button,a,input,select,textarea,label')&&!e.target.closest('.chev'))return;const now=!c.classList.contains('shut');c.classList.toggle('shut',now);chev.setAttribute('aria-expanded',String(!now));chev.setAttribute('aria-label',(now?'Show ':'Hide ')+nm);FOLD[title]=now;try{localStorage.setItem('l27-fold',JSON.stringify(FOLD))}catch(x){}};
+  head.addEventListener('click',tog)})}
 let SCAT='food';
 /* ---------- workouts: full home programs ---------- */
 const HOW={
