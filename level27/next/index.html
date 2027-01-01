@@ -669,7 +669,7 @@ function detailMoney(){const T=today(),mk=monthKey(T),mm=monthMoney(mk);const do
  const ms=[2,1,0].map(i=>{let k=mk;for(let j=0;j<i;j++)k=prevMk(k);return k});h+=dsec('Last 3 months',ms.map(k=>{const x=monthMoney(k);return `<div class="ex"><span>${esc(MON[+k.slice(5)-1])} ${k.slice(0,4)}</span><b>${x.total?`${fmt(x.total)} in, ${fmt(x.spent)} spent, ${fmt(x.left)} left`:'–'}</b></div>`}).join(''));
  dsheet('Money in '+MON[+mk.slice(5)-1],h)}
 function detailWorkout(){const T=today();const L=Object.values(S.days).filter(d=>d.date&&d.workout?.done).sort((a,b)=>a.date<b.date?1:-1);const bp=Math.max(0,...L.map(d=>+d.workout.push||0)),bl=Math.max(0,...L.map(d=>+d.workout.pull||0));
- const d28=lastN(28),tr=d28.filter(isTrain),dn=tr.filter(x=>day(x).workout?.done).length;const mk=monthKey(T);
+ const d28=lastN(28).filter(x=>x>=(S.settings.created||'')&&x<=today()),tr=d28.filter(isTrain),dn=tr.filter(x=>day(x).workout?.done).length;const mk=monthKey(T);
  let h=sgrid([['This month',L.filter(d=>monthKey(d.date)===mk).length,'sessions'],['Last 4 weeks',`${dn} of ${tr.length}`,'training days done'],['Best push-ups',bp||'–'],['Best rows',bl||'–'],['Week',progWeek(),'of your plan']]);
  const pts=L.filter(d=>d.workout.push).slice(0,12).reverse();if(pts.length)h+=dsec('Push-ups, best set',bars(pts.map(d=>+d.workout.push),pts.map(d=>short(d.date)),{label:'Push-ups by session',color:'var(--body)'}));
  h+=dsec('Your week',[2,3,4,5].map(w=>{const p=PLAN[w];return `<details class="wxwarm"><summary class="small"><b>${esc(DOW[w])}: ${esc(p.n)}</b></summary><ul class="small">${p.x.map(([n,dz])=>`<li><b>${esc(n)}</b>, ${esc(dz)}${HOW[n]?`. ${esc(HOW[n].how)}`:''}</li>`).join('')}</ul></details>`}).join(''));
