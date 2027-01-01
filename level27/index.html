@@ -383,8 +383,9 @@ function render(auto){if(auto&&($('#obgo')&&!S.settings||dirty())){pending=true;
  if(S.mode==='auth'){$('#view').innerHTML=authHTML();bindAuth();$('#fab').hidden=true;$('#tabs').hidden=true;return}
  if(!S.settings){$('#view').innerHTML=h+onboardHTML();bindOnboard();$('#fab').hidden=true;$('#tabs').hidden=true;return}
  $('#fab').hidden=false;$('#tabs').hidden=false;
+ if(S.mode==='sb'&&location.host!==NEW_HOME&&!DEMO)h+=`<div class="banner"><div class="grow"><b>Level 27 has a new address</b><div class="small">It's now at ${NEW_HOME}. Tap to open it there with all your data, then install it from that page.</div></div><button class="pri" id="movego">Move this device</button></div>`;
  h+=({today:todayHTML,plan:planHTML,body:bodyHTML,money:moneyHTML,you:youHTML})[TAB]();
- $('#view').innerHTML=h;bind();detailCards($('#view'));checkBadges();}
+ $('#view').innerHTML=h;{const mg=$('#movego');if(mg)mg.onclick=moveHome}bind();detailCards($('#view'));checkBadges();}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render(true)},50));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;if(TAB==='money'&&needPin()){askPin()}render();scrollTo(0,0);snap()});
 function snap(){window.claude?.hot?.snapshot?.(()=>({TAB,SUB}))}
@@ -403,6 +404,10 @@ function bindAuth(){const lm=t=>{const e=$('#lmsg');if(e)e.textContent=t};$('#lf
  if(r.error){msg(r.error.message);return}if(!r.data.session){msg('Check your email to confirm your account, then sign in here.');return}$('#apw').value='';document.activeElement?.blur();sbStart(r.data.session)};
  $('#af').onsubmit=e=>{e.preventDefault();go(false)};$('#aup').onclick=()=>go(true)}
 function loadQR(){return window.qrcode?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement('script');t.src='qr.js';t.onload=ok;t.onerror=no;setTimeout(no,4000);document.head.appendChild(t)})}
+const NEW_HOME='level27.ticklyegypt.com';
+async function moveHome(){const b=$('#movego');if(b){b.disabled=true;b.textContent='Moving...'}const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(24));const pw=Array.from(r,x=>A[x%A.length]).join('');
+ const u=await SB.auth.updateUser({password:pw});if(u.error){toast('Couldn\'t move: '+u.error.message);if(b){b.disabled=false;b.textContent='Move this device'}return}
+ const code=btoa(unescape(encodeURIComponent(SBUSER.email+'|'+pw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');location.href='https://'+NEW_HOME+'/#link='+code}
 async function linkSheet(){const go=async()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(24));const pw=Array.from(r,x=>A[x%A.length]).join('');
   const u=await SB.auth.updateUser({password:pw});if(u.error){toast('Couldn\'t make a link code: '+u.error.message);return}
   const code=btoa(unescape(encodeURIComponent(SBUSER.email+'|'+pw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const link=location.origin+location.pathname+'#link='+code;
